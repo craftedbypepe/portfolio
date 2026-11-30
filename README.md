@@ -1,58 +1,65 @@
-# portfolio
+# Portfolio 27
 
-Monorepo for four AI product case studies. Each project has its own web app, API and live URL, and they share one design system and one AI toolkit.
+A design-led collection of interactive AI product experiences, sharing a trusted generative UI runtime and engineering foundation.
 
-| Project                | Folder                  | Status                         |
-| ---------------------- | ----------------------- | ------------------------------ |
-| Race Engineering Agent | `apps/race-engineering` | Phase 4 · Technical foundation |
-| Sketch → 3D            | —                       | Planned                        |
-| London Museum Planner  | —                       | Planned                        |
-| Tokensmith             | —                       | Planned                        |
+## Active projects
 
-## Layout
+| Project        | Focus                                               | Implementation status                           |
+| -------------- | --------------------------------------------------- | ----------------------------------------------- |
+| Mosaic         | Creative discovery and design history               | First foundation consumer                       |
+| Atelier        | Automotive design atlas                             | Planned                                         |
+| Atria          | London museum discovery and itinerary planning      | Planned                                         |
+| Habitat        | Lifestyle and geographic intelligence               | Planned                                         |
+| Forma          | Sketch-to-3D spatial studio                         | Engine planning; recognition validation pending |
+| Portfolio Site | Adaptive case studies and professional presentation | Planned                                         |
 
-```txt
-apps/<project>/web    Vite + React app
-apps/<project>/api    Express API (Vercel Functions)
-packages/config       TypeScript, ESLint and Vitest presets
-packages/ui           design system: tokens, components, Storybook
-packages/ai-core      runtime checker, guardrails, demo mode, evals
-packages/telemetry    Race Engineering data model and lap tools
+Race Engineering is a legacy prototype, not an active portfolio project. Tokensmith is experimental and outside the active delivery scope.
+
+## Architecture
+
+React, TypeScript, Vite, React Router, Zustand, shadcn/ui and Tailwind CSS form the presentation layer. A custom Zod-based runtime validates model-proposed UI specifications before trusted React components render them. Express serves domain tools and AI integration. Mastra and AI SDK are the selected orchestration stack; integration validation remains pending.
+
+See [architecture](docs/portfolio-architecture.md) and [agent instructions](AGENTS.md).
+
+## Repository layout
+
+```text
+apps/race-engineering/   Existing legacy prototype
+packages/config/        Shared tooling presets
+packages/ui/            Design system and Storybook
+packages/ai-core/       Existing AI helpers and demo mode
+packages/telemetry/     Legacy Race-specific data and tools
 ```
 
-## Getting started
+Planned: one web/API pair per active product, plus shared generative UI and server-core packages. These are target boundaries, not claims of completed scaffolding.
+
+## Development
+
+Use Bun 1.3.10 (the root manifest pin).
 
 ```sh
-bun install
-bun run dev         # all apps in demo mode, no keys needed
+bun install --frozen-lockfile
+bun run dev
+bun run build
 bun run test
 bun run lint
 bun run type-check
+bun run format:check
 ```
 
-## PR screenshots
+The existing demo workflow is intended to run without API keys. New products must preserve that capability. Never commit credentials or enable paid model calls without authorization.
 
-Every PR that changes UI shows screenshots at the standard viewports (mobile 390×844, tablet 834×1194,
-laptop 1280×800, wide 1536×960; defined in `packages/ui/src/breakpoints.ts`).
+## UI review
+
+Capture screenshots at 390×844, 834×1194, 1280×800 and 1536×960 for UI changes. Build the relevant app or Storybook first.
 
 ```sh
-# 1. Build what you want to capture (app or Storybook), then:
-bun run screenshots --serve apps/race-engineering/web/dist --spa --out .screenshots/pr-12 --shot home=/
-bun run screenshots --serve packages/ui/storybook-static --out .screenshots/pr-12 \
-  --shot sample="/iframe.html?id=sketch-primitives--sample-screen&viewMode=story" --dark
-
-# 2. Upload to the pr-assets branch and add the table to the PR description:
+bun run screenshots --serve packages/ui/storybook-static --out .screenshots/pr-12 --shot sample="/iframe.html?id=sketch-primitives--sample-screen&viewMode=story" --dark
 bun run screenshots:publish 12 .screenshots/pr-12 --ticket SIE-72
 ```
 
-Images live on the `pr-assets` branch (never merged). `.screenshots/` is git-ignored.
+The existing screenshot workflow uses the pr-assets branch; do not merge it.
 
-## Principles
+## License
 
-- Facts come from deterministic tools; the AI picks, explains and is checked.
-- Demo mode works without any keys and costs nothing.
-- No secrets or raw recordings in git (pre-commit secret scan).
-
-## Licence
-
-Code: MIT (see `LICENSE`). Session data has its own licences; see `apps/race-engineering/web/public/data/NOTICE.md`.
+Code: MIT (see LICENSE). Third-party datasets and assets have separate terms. Legacy session data: apps/race-engineering/web/public/data/NOTICE.md. Public availability does not imply reuse permission.
