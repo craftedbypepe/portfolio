@@ -4,14 +4,14 @@ A design-led collection of interactive AI product experiences, sharing a trusted
 
 ## Active projects
 
-| Project | Focus | Implementation status |
-| --- | --- | --- |
-| Mosaic | Creative discovery and design history | First foundation consumer |
-| Atelier | Automotive design atlas | Planned |
-| Atria | London museum discovery and itinerary planning | Planned |
-| Habitat | Lifestyle and geographic intelligence | Planned |
-| Forma | Sketch-to-3D spatial studio | Engine planning; recognition validation pending |
-| Portfolio Site | Adaptive case studies and professional presentation | Planned |
+| Project        | Focus                                               | Implementation status                           |
+| -------------- | --------------------------------------------------- | ----------------------------------------------- |
+| Mosaic         | Creative discovery and design history               | First foundation consumer                       |
+| Atelier        | Automotive design atlas                             | Planned                                         |
+| Atria          | London museum discovery and itinerary planning      | Planned                                         |
+| Habitat        | Lifestyle and geographic intelligence               | Planned                                         |
+| Forma          | Sketch-to-3D spatial studio                         | Engine planning; recognition validation pending |
+| Portfolio Site | Adaptive case studies and professional presentation | Planned                                         |
 
 Race Engineering is a legacy prototype, not an active portfolio project. Tokensmith is experimental and outside the active delivery scope.
 
