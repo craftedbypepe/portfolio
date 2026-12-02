@@ -28,6 +28,10 @@ const checks = {
     if (typeof m.Surface !== 'function') throw new Error('Surface missing');
     return `${Object.keys(m).length} exports`;
   },
+  '@portfolio/demo': (m) => {
+    if (m.FIXTURE_FORMAT !== 'p27-recorded/1') throw new Error('unexpected fixture format');
+    return `${Object.keys(m).length} exports`;
+  },
   '@portfolio/ai-core': async (m) => {
     const key = await m.demoKey({ model: 'm', promptVersion: 'v', payload: { a: 1 } });
     if (!/^[0-9a-f]{16}$/.test(key)) throw new Error(`bad demoKey ${key}`);

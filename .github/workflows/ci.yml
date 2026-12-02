@@ -44,4 +44,6 @@ jobs:
       - name: Evals (deterministic + recorded only, $0, no keys)
         run: bun run eval
       - run: bun run build
+      - name: Recorded demo fixtures (integrity and expiry)
+        run: bun run fixtures:check
       - run: bun run build-storybook
