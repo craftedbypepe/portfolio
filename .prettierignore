@@ -5,3 +5,4 @@ storybook-static
 coverage
 bun.lock
 packages/*/src/test/parity.json
+dist-vercel
