@@ -1,0 +1,5 @@
+{
+  "extends": "@portfolio/config/tsconfig.react.json",
+  "compilerOptions": { "types": ["vite/client", "node", "bun"] },
+  "include": ["src", "scripts", "vite.config.ts", "vitest.config.ts"]
+}

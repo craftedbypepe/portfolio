@@ -1,0 +1,255 @@
+// Mosaic domain contracts (Phase 4 harness, SIE-149): fact schemas, registry extensions and deterministic tools.
+// Facts come only from tools over the fact set; the composer and the model never invent them.
+import { createRuntime, defineComponent, type Source } from '@portfolio/genui';
+import { matchEntity, normaliseName } from '@portfolio/evals';
+import { z } from 'zod';
+import factsJson from '../data/facts.json' with { type: 'json' };
+
+export const EntitySchema = z.strictObject({
+  id: z.string(),
+  kind: z.enum(['movement', 'person', 'tradition', 'school']),
+  name: z.string(),
+  ids: z.array(z.string()),
+  dates: z.string(),
+  summary: z.string(),
+  sourceId: z.string(),
+});
+export const WorkSchema = z.strictObject({
+  id: z.string(),
+  title: z.string(),
+  makerId: z.string(),
+  maker: z.string(),
+  year: z.number().int(),
+  material: z.string(),
+  groupId: z.string(),
+  /** Rights tier (PRD PC-01): 1 open both layers … 4 restricted. Phase 4 ships no images at any tier. */
+  tier: z.number().int().min(1).max(4),
+  rightsLabel: z.string(),
+  sourceId: z.string(),
+});
+export const RelationSchema = z.strictObject({
+  id: z.string(),
+  from: z.string(),
+  to: z.string(),
+  label: z.string(),
+  /** F-06: documented links have a source; thematic links are interpretation and must say so. */
+  kind: z.enum(['documented', 'thematic']),
+  tier: z.enum(['VERIFIED', 'REPORTED']),
+  sourceId: z.string(),
+});
+export const FactSetSchema = z.strictObject({
+  note: z.string(),
+  sources: z.array(
+    z.strictObject({
+      id: z.string(),
+      provider: z.string(),
+      title: z.string(),
+      licence: z.string(),
+      retrievedAt: z.iso.date(),
+    }),
+  ),
+  entities: z.array(EntitySchema),
+  works: z.array(WorkSchema),
+  relations: z.array(RelationSchema),
+});
+export type Entity = z.infer<typeof EntitySchema>;
+export type Work = z.infer<typeof WorkSchema>;
+export type Relation = z.infer<typeof RelationSchema>;
+export type FactSet = z.infer<typeof FactSetSchema>;
+
+export const FACTS: FactSet = FactSetSchema.parse(factsJson);
+
+// ---------- registry extensions (text-first on the sketch theme; no images in Phase 4) ----------
+
+export const EntityProfile = defineComponent({
+  type: 'EntityProfile',
+  version: '0.1.0',
+  description: 'One creative, movement or tradition with dates, summary and source.',
+  useWhen: 'understand or discover a single entity.',
+  avoidWhen: 'Several entities side by side (use ComparisonTable).',
+  role: 'primary',
+  children: 'none',
+  actions: ['select', 'compare_add', 'save'],
+  props: (c) =>
+    z.strictObject({
+      entityId: c.itemId,
+      name: c.label,
+      kind: c.label,
+      dates: c.label,
+      summary: c.text,
+      sourceRef: c.sourceRef,
+    }),
+});
+
+export const WorkGallery = defineComponent({
+  type: 'WorkGallery',
+  version: '0.1.0',
+  description:
+    'Works with maker, year, material and rights tier. Text cards until image rights are cleared.',
+  useWhen: 'Show works for an entity or theme.',
+  avoidWhen: 'No works in the fact set.',
+  role: 'primary',
+  children: 'none',
+  actions: ['select', 'compare_add', 'save', 'open_detail'],
+  props: (c) =>
+    z.strictObject({
+      title: c.label,
+      works: z
+        .array(
+          z.strictObject({
+            id: c.itemId,
+            title: c.label,
+            maker: c.label,
+            year: z.number().int().min(1000).max(2100),
+            material: c.label,
+            tier: z.number().int().min(1).max(4),
+            rightsLabel: c.label,
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .min(1)
+        .max(24),
+    }),
+});
+
+export const RelationList = defineComponent({
+  type: 'RelationList',
+  version: '0.1.0',
+  description:
+    'Relationships between entities, each labelled documented or thematic (text alternative to a graph).',
+  useWhen: 'connect intent.',
+  avoidWhen: 'No relationship records.',
+  role: 'primary',
+  children: 'none',
+  actions: ['select'],
+  props: (c) =>
+    z.strictObject({
+      title: c.label,
+      relations: z
+        .array(
+          z.strictObject({
+            id: c.itemId,
+            from: c.label,
+            to: c.label,
+            label: c.label,
+            kind: z.enum(['documented', 'thematic']),
+            tier: z.enum(['VERIFIED', 'REPORTED']),
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .max(24),
+      emptyText: c.text.optional(),
+    }),
+  // F-06: a "documented" link must rest on a deterministic tool fact.
+  check: (p, sources) =>
+    p.relations.flatMap((r, i) =>
+      r.kind === 'documented' && sources.get(r.sourceRef)?.trust !== 'tool_fact'
+        ? [
+            {
+              code: 'documented_without_tool_source',
+              path: `relations.${i}`,
+              msg: 'documented links need a tool_fact source',
+            },
+          ]
+        : [],
+    ),
+});
+
+export const ExhibitionBoard = defineComponent({
+  type: 'ExhibitionBoard',
+  version: '0.1.0',
+  description:
+    'A curated exhibition: a theme and works, each with a rationale labelled documented, thematic or interpretation.',
+  useWhen: 'curate or refine an exhibition.',
+  avoidWhen: 'Fewer than two works.',
+  role: 'primary',
+  children: 'none',
+  actions: ['refine', 'select'],
+  props: (c) =>
+    z.strictObject({
+      theme: c.label,
+      exhibits: z
+        .array(
+          z.strictObject({
+            id: c.itemId,
+            title: c.label,
+            maker: c.label,
+            year: z.number().int(),
+            rationale: c.text,
+            claimKind: z.enum(['documented', 'thematic', 'interpretation']),
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .min(2)
+        .max(12),
+    }),
+});
+
+export const MOSAIC_EXTENSIONS = [EntityProfile, WorkGallery, RelationList, ExhibitionBoard];
+export const mosaicRuntime = () =>
+  createRuntime({
+    extensions: MOSAIC_EXTENSIONS,
+    internalRoute: /^\/mosaic(\/[a-z0-9-]{1,64}){0,4}$/,
+  });
+
+// ---------- deterministic tools over the fact set ----------
+
+export const toSource = (sourceId: string): Source => {
+  const s = FACTS.sources.find((x) => x.id === sourceId);
+  if (!s) throw new Error(`Unknown fixture source ${sourceId}`);
+  return {
+    id: s.id,
+    tool: 'mosaic_facts',
+    title: `${s.title} (Phase 4 fixture, unverified)`,
+    retrievedAt: `${s.retrievedAt}T00:00:00Z`,
+    trust: 'tool_fact',
+    availability: 'available',
+  };
+};
+
+/** FE-01: matches names robustly; several hits mean the request is ambiguous. */
+export function findEntities(query: string): Entity[] {
+  const q = normaliseName(query);
+  if (!q) return [];
+  const exact = FACTS.entities.filter((e) => matchEntity({ name: query }, { name: e.name }).match);
+  if (exact.length) return exact;
+  return FACTS.entities.filter(
+    (e) => normaliseName(e.name).split(' ').includes(q) || normaliseName(e.name).includes(q),
+  );
+}
+
+export const getEntity = (id: string) => FACTS.entities.find((e) => e.id === id) ?? null;
+export const worksFor = (id: string) =>
+  FACTS.works.filter((w) => w.makerId === id || w.groupId === id);
+export const relationsFor = (id: string) =>
+  FACTS.relations.filter((r) => r.from === id || r.to === id);
+
+/** Documented links only, in either direction. An empty list is an answer ("no documented link"), not an error. */
+export const documentedLinks = (a: string, b: string) =>
+  FACTS.relations.filter(
+    (r) =>
+      r.kind === 'documented' && ((r.from === a && r.to === b) || (r.from === b && r.to === a)),
+  );
+
+export const TOOLS = {
+  find_entities: {
+    input: z.strictObject({ query: z.string().min(1).max(80) }),
+    run: ({ query }: { query: string }) => findEntities(query),
+  },
+  get_entity: {
+    input: z.strictObject({ id: z.string().max(64) }),
+    run: ({ id }: { id: string }) => getEntity(id),
+  },
+  works_for: {
+    input: z.strictObject({ id: z.string().max(64) }),
+    run: ({ id }: { id: string }) => worksFor(id),
+  },
+  relations_for: {
+    input: z.strictObject({ id: z.string().max(64) }),
+    run: ({ id }: { id: string }) => relationsFor(id),
+  },
+  documented_links: {
+    input: z.strictObject({ a: z.string().max(64), b: z.string().max(64) }),
+    run: ({ a, b }: { a: string; b: string }) => documentedLinks(a, b),
+  },
+} as const;

@@ -1,0 +1,24 @@
+{
+  "format": "p27-recorded/1",
+  "key": "c3380d32bcf5b7e4",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "mosaic-compose-v0",
+    "payload": {
+      "focus": null,
+      "selection": [],
+      "theme": "Honest materials and reduced form"
+    },
+    "question": "Book me a ticket to the Bauhaus"
+  },
+  "mode": "recorded",
+  "recordedAt": "2026-12-01",
+  "expiresAt": "2027-03-01",
+  "generator": {
+    "kind": "scripted",
+    "note": "Mosaic Phase 4 harness: Mastra tool loop with the deterministic stand-in composer over the fixture fact set. Not model output."
+  },
+  "provenance": [],
+  "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":3,\"intent\":{\"label\":\"unsupported\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Mosaic explores design history from its sources. It cannot book tickets, check weather or generate new designs.\",\"alternatives\":[{\"id\":\"bauhaus\",\"label\":\"Explore the Bauhaus\"},{\"id\":\"breuer\",\"label\":\"Learn about Marcel Breuer\"}]}}}\n{\"a\":{\"id\":\"a_alt\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Try instead\"}}\n{\"end\":true}\n",
+  "timingMs": [120, 45, 45, 45]
+}

@@ -46,4 +46,6 @@ jobs:
       - run: bun run build
       - name: Recorded demo fixtures (integrity and expiry)
         run: bun run fixtures:check
+      - name: Mosaic browser smoke (built app, Chrome, axe, 4 viewports)
+        run: bun run --filter @portfolio/mosaic-web smoke
       - run: bun run build-storybook

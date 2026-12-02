@@ -6,7 +6,7 @@ A design-led collection of interactive AI product experiences, sharing a trusted
 
 | Project        | Focus                                               | Implementation status                           |
 | -------------- | --------------------------------------------------- | ----------------------------------------------- |
-| Mosaic         | Creative discovery and design history               | First foundation consumer                       |
+| Mosaic         | Creative discovery and design history               | Phase 4 technical harness (recorded, no keys)   |
 | Atelier        | Automotive design atlas                             | Planned                                         |
 | Atria          | London museum discovery and itinerary planning      | Planned                                         |
 | Habitat        | Lifestyle and geographic intelligence               | Planned                                         |
@@ -24,6 +24,9 @@ See [architecture](docs/portfolio-architecture.md) and [agent instructions](AGEN
 ## Repository layout
 
 ```text
+apps/mosaic/core/       Mosaic domain contracts, tools, router, composer, eval suite
+apps/mosaic/api/        Mosaic harness API (Express + Mastra, stand-in composer)
+apps/mosaic/web/        Mosaic harness web app (recorded demo, browser smoke)
 packages/config/        Shared tooling presets
 packages/ui/            Design system and Storybook
 packages/genui/         Generative UI runtime: registry, validation, NDJSON stream, events, React renderer

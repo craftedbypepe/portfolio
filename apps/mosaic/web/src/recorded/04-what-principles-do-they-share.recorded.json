@@ -1,0 +1,31 @@
+{
+  "format": "p27-recorded/1",
+  "key": "914480abba7dbfd9",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "mosaic-compose-v0",
+    "payload": {
+      "focus": "breuer",
+      "selection": ["breuer", "japanese-furniture"],
+      "theme": null
+    },
+    "question": "What principles do they share?"
+  },
+  "mode": "recorded",
+  "recordedAt": "2026-12-01",
+  "expiresAt": "2027-03-01",
+  "generator": {
+    "kind": "scripted",
+    "note": "Mosaic Phase 4 harness: Mastra tool loop with the deterministic stand-in composer over the fixture fact set. Not model output."
+  },
+  "provenance": [
+    {
+      "sourceId": "src_fx_relations",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    }
+  ],
+  "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":4,\"intent\":{\"label\":\"connect\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_relations\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: documented relationship records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"intro\",\"relations\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"Documented links come from relationship records; the shared principle is an interpretation and is labelled thematic.\",\"tone\":\"interpretation\"}}}\n{\"n\":{\"id\":\"relations\",\"type\":\"RelationList\",\"props\":{\"title\":\"Shared principles and documented bridges\",\"relations\":[{\"id\":\"r1\",\"from\":\"Marcel Breuer\",\"to\":\"Bauhaus\",\"label\":\"studied and taught at\",\"kind\":\"documented\",\"tier\":\"VERIFIED\",\"sourceRef\":\"src_fx_relations\"},{\"id\":\"r2\",\"from\":\"Marcel Breuer\",\"to\":\"Walter Gropius\",\"label\":\"worked with\",\"kind\":\"documented\",\"tier\":\"VERIFIED\",\"sourceRef\":\"src_fx_relations\"},{\"id\":\"r3\",\"from\":\"Marcel Breuer\",\"to\":\"Johannes Itten\",\"label\":\"student of\",\"kind\":\"documented\",\"tier\":\"REPORTED\",\"sourceRef\":\"src_fx_relations\"},{\"id\":\"r4\",\"from\":\"Charlotte Perriand\",\"to\":\"Sori Yanagi\",\"label\":\"worked with in Japan\",\"kind\":\"documented\",\"tier\":\"VERIFIED\",\"sourceRef\":\"src_fx_relations\"},{\"id\":\"r5\",\"from\":\"Bauhaus\",\"to\":\"Japanese furniture\",\"label\":\"shared principle: honest materials and reduced form\",\"kind\":\"thematic\",\"tier\":\"REPORTED\",\"sourceRef\":\"src_fx_relations\"}]}}}\n{\"end\":true}\n",
+  "timingMs": [120, 45, 45, 45, 45, 45]
+}
