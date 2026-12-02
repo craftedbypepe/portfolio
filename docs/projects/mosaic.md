@@ -46,7 +46,7 @@ components stay in `apps/mosaic/*`.
 ### Vercel deployment (configured, not yet deployed)
 
 `apps/mosaic/vercel.json` defines one Vercel project with two services (Vercel Services, beta): `web` (Vite, public
-at `/`) and `api` (Express, public at `/api/*`, entry `api/vercel.mjs`, which loads a single self-contained ESM bundle built by `bun run build:vercel`). Both install
+at `/`) and `api` (Express, public at `/api/*`, served from `api/dist-vercel/app.mjs`, one self-contained ESM bundle built by `bun run build:vercel`; Vercel's default `dist/` output is not used because the function loads its `.js` files as CommonJS). Both install
 and build from the repo root because they depend on workspace packages. There are no service bindings: the web
 harness plays the recorded journey bundled into the page and never calls the API. Project settings: name `mosaic`,
 Root Directory `apps/mosaic`, Hobby. The only environment variable is `SESSION_SECRET`; no provider keys, caps,

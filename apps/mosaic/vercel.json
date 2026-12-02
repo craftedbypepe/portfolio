@@ -6,7 +6,8 @@
       "framework": "express",
       "entrypoint": "vercel.mjs",
       "installCommand": "cd ../../.. && bun install --frozen-lockfile",
-      "buildCommand": "cd ../../.. && bunx turbo run build --filter=@portfolio/mosaic-api && cd apps/mosaic/api && bun run build:vercel"
+      "buildCommand": "cd ../../.. && bunx turbo run build --filter=@portfolio/mosaic-api^... && cd apps/mosaic/api && bun run build:vercel",
+      "outputDirectory": "dist-vercel"
     },
     "web": {
       "root": "web",
