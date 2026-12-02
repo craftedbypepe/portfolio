@@ -35,6 +35,21 @@
         "typescript-eslint": "^8.73.0",
       },
     },
+    "packages/evals": {
+      "name": "@portfolio/evals",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
     "packages/genui": {
       "name": "@portfolio/genui",
       "version": "0.0.0",
@@ -372,6 +387,8 @@
     "@portfolio/ai-core": ["@portfolio/ai-core@workspace:packages/ai-core"],
 
     "@portfolio/config": ["@portfolio/config@workspace:packages/config"],
+
+    "@portfolio/evals": ["@portfolio/evals@workspace:packages/evals"],
 
     "@portfolio/genui": ["@portfolio/genui@workspace:packages/genui"],
 
