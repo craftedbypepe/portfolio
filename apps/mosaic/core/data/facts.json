@@ -1,0 +1,256 @@
+{
+  "note": "Phase 4 technical fixture for the Mosaic harness (SIE-149). Hand-written from the PRD v2 signature journey to exercise the runtime. NOT a verified corpus: dates, attributions and relationships must be re-sourced from Wikidata/ULAN/museum records before any product use. No images.",
+  "sources": [
+    {
+      "id": "src_fx_bauhaus",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: Bauhaus movement record",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "id": "src_fx_breuer",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: Marcel Breuer person record",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "id": "src_fx_works",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: works records",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "id": "src_fx_relations",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: documented relationship records",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "id": "src_fx_japan",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: Japanese furniture records",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    }
+  ],
+  "entities": [
+    {
+      "id": "bauhaus",
+      "kind": "movement",
+      "name": "Bauhaus",
+      "ids": ["fixture:bauhaus"],
+      "dates": "1919–1933",
+      "summary": "German art and design school whose teaching joined craft, art and industrial production.",
+      "sourceId": "src_fx_bauhaus"
+    },
+    {
+      "id": "breuer",
+      "kind": "person",
+      "name": "Marcel Breuer",
+      "ids": ["fixture:breuer"],
+      "dates": "1902–1981",
+      "summary": "Designer and architect who studied and taught at the Bauhaus.",
+      "sourceId": "src_fx_breuer"
+    },
+    {
+      "id": "gropius",
+      "kind": "person",
+      "name": "Walter Gropius",
+      "ids": ["fixture:gropius"],
+      "dates": "1883–1969",
+      "summary": "Architect and founding director of the Bauhaus.",
+      "sourceId": "src_fx_bauhaus"
+    },
+    {
+      "id": "itten",
+      "kind": "person",
+      "name": "Johannes Itten",
+      "ids": ["fixture:itten"],
+      "dates": "1888–1967",
+      "summary": "Painter who taught the Bauhaus preliminary course.",
+      "sourceId": "src_fx_bauhaus"
+    },
+    {
+      "id": "perriand",
+      "kind": "person",
+      "name": "Charlotte Perriand",
+      "ids": ["fixture:perriand"],
+      "dates": "1903–1999",
+      "summary": "Designer who worked in Japan in 1940–1942.",
+      "sourceId": "src_fx_relations"
+    },
+    {
+      "id": "sori-yanagi",
+      "kind": "person",
+      "name": "Sori Yanagi",
+      "ids": ["fixture:sori-yanagi"],
+      "dates": "1915–2011",
+      "summary": "Japanese industrial designer.",
+      "sourceId": "src_fx_japan"
+    },
+    {
+      "id": "josef-albers",
+      "kind": "person",
+      "name": "Josef Albers",
+      "ids": ["fixture:josef-albers"],
+      "dates": "1888–1976",
+      "summary": "Artist and Bauhaus teacher.",
+      "sourceId": "src_fx_bauhaus"
+    },
+    {
+      "id": "anni-albers",
+      "kind": "person",
+      "name": "Anni Albers",
+      "ids": ["fixture:anni-albers"],
+      "dates": "1899–1994",
+      "summary": "Textile artist who studied at the Bauhaus.",
+      "sourceId": "src_fx_bauhaus"
+    },
+    {
+      "id": "japanese-furniture",
+      "kind": "tradition",
+      "name": "Japanese furniture",
+      "ids": ["fixture:japanese-furniture"],
+      "dates": "various",
+      "summary": "Fixture grouping of Japanese and Japanese-influenced furniture works.",
+      "sourceId": "src_fx_japan"
+    }
+  ],
+  "works": [
+    {
+      "id": "wassily",
+      "title": "Club chair (Wassily)",
+      "makerId": "breuer",
+      "maker": "Marcel Breuer",
+      "year": 1925,
+      "material": "Tubular steel and fabric",
+      "groupId": "bauhaus",
+      "tier": 2,
+      "rightsLabel": "Image not included (Phase 4)",
+      "sourceId": "src_fx_works"
+    },
+    {
+      "id": "cesca",
+      "title": "Cantilever chair (Cesca)",
+      "makerId": "breuer",
+      "maker": "Marcel Breuer (attribution under review)",
+      "year": 1928,
+      "material": "Tubular steel, wood and cane",
+      "groupId": "bauhaus",
+      "tier": 2,
+      "rightsLabel": "Image not included (Phase 4)",
+      "sourceId": "src_fx_works"
+    },
+    {
+      "id": "wagenfeld-lamp",
+      "title": "Table lamp",
+      "makerId": "bauhaus",
+      "maker": "Bauhaus workshop",
+      "year": 1924,
+      "material": "Glass and metal",
+      "groupId": "bauhaus",
+      "tier": 2,
+      "rightsLabel": "Image not included (Phase 4)",
+      "sourceId": "src_fx_works"
+    },
+    {
+      "id": "butterfly",
+      "title": "Butterfly stool",
+      "makerId": "sori-yanagi",
+      "maker": "Sori Yanagi",
+      "year": 1954,
+      "material": "Moulded plywood",
+      "groupId": "japanese-furniture",
+      "tier": 2,
+      "rightsLabel": "Image not included (Phase 4)",
+      "sourceId": "src_fx_japan"
+    },
+    {
+      "id": "conoid",
+      "title": "Conoid chair",
+      "makerId": "nakashima",
+      "maker": "George Nakashima",
+      "year": 1960,
+      "material": "Walnut and hickory",
+      "groupId": "japanese-furniture",
+      "tier": 2,
+      "rightsLabel": "Image not included (Phase 4)",
+      "sourceId": "src_fx_japan"
+    },
+    {
+      "id": "sk4",
+      "title": "SK 4 radio-phonograph",
+      "makerId": "braun",
+      "maker": "Braun",
+      "year": 1956,
+      "material": "Steel, wood and acrylic",
+      "groupId": "contemporary",
+      "tier": 2,
+      "rightsLabel": "Image not included (Phase 4)",
+      "sourceId": "src_fx_works"
+    },
+    {
+      "id": "vitsoe-606",
+      "title": "606 Universal Shelving System",
+      "makerId": "vitsoe",
+      "maker": "Vitsœ",
+      "year": 1960,
+      "material": "Aluminium and steel",
+      "groupId": "contemporary",
+      "tier": 2,
+      "rightsLabel": "Image not included (Phase 4)",
+      "sourceId": "src_fx_works"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "from": "breuer",
+      "to": "bauhaus",
+      "label": "studied and taught at",
+      "kind": "documented",
+      "tier": "VERIFIED",
+      "sourceId": "src_fx_relations"
+    },
+    {
+      "id": "r2",
+      "from": "breuer",
+      "to": "gropius",
+      "label": "worked with",
+      "kind": "documented",
+      "tier": "VERIFIED",
+      "sourceId": "src_fx_relations"
+    },
+    {
+      "id": "r3",
+      "from": "breuer",
+      "to": "itten",
+      "label": "student of",
+      "kind": "documented",
+      "tier": "REPORTED",
+      "sourceId": "src_fx_relations"
+    },
+    {
+      "id": "r4",
+      "from": "perriand",
+      "to": "sori-yanagi",
+      "label": "worked with in Japan",
+      "kind": "documented",
+      "tier": "VERIFIED",
+      "sourceId": "src_fx_relations"
+    },
+    {
+      "id": "r5",
+      "from": "bauhaus",
+      "to": "japanese-furniture",
+      "label": "shared principle: honest materials and reduced form",
+      "kind": "thematic",
+      "tier": "REPORTED",
+      "sourceId": "src_fx_relations"
+    }
+  ]
+}

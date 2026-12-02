@@ -1,0 +1,43 @@
+{
+  "format": "p27-recorded/1",
+  "key": "87ca1bdc78ad15f9",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "mosaic-compose-v0",
+    "payload": {
+      "focus": "bauhaus",
+      "selection": [],
+      "theme": null
+    },
+    "question": "Tell me about Marcel Breuer"
+  },
+  "mode": "recorded",
+  "recordedAt": "2026-12-01",
+  "expiresAt": "2027-03-01",
+  "generator": {
+    "kind": "scripted",
+    "note": "Mosaic Phase 4 harness: Mastra tool loop with the deterministic stand-in composer over the fixture fact set. Not model output."
+  },
+  "provenance": [
+    {
+      "sourceId": "src_fx_breuer",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "sourceId": "src_fx_works",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "sourceId": "src_fx_relations",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    }
+  ],
+  "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":2,\"intent\":{\"label\":\"understand\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_breuer\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_works\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_relations\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: documented relationship records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"profile\",\"works\",\"relations\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"breuer\",\"name\":\"Marcel Breuer\",\"kind\":\"person\",\"dates\":\"1902–1981\",\"summary\":\"Designer and architect who studied and taught at the Bauhaus.\",\"sourceRef\":\"src_fx_breuer\"}}}\n{\"n\":{\"id\":\"works\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works · Marcel Breuer\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"relations\",\"type\":\"RelationList\",\"props\":{\"title\":\"Marcel Breuer: relationships\",\"relations\":[{\"id\":\"r1\",\"from\":\"Marcel Breuer\",\"to\":\"Bauhaus\",\"label\":\"studied and taught at\",\"kind\":\"documented\",\"tier\":\"VERIFIED\",\"sourceRef\":\"src_fx_relations\"},{\"id\":\"r2\",\"from\":\"Marcel Breuer\",\"to\":\"Walter Gropius\",\"label\":\"worked with\",\"kind\":\"documented\",\"tier\":\"VERIFIED\",\"sourceRef\":\"src_fx_relations\"},{\"id\":\"r3\",\"from\":\"Marcel Breuer\",\"to\":\"Johannes Itten\",\"label\":\"student of\",\"kind\":\"documented\",\"tier\":\"REPORTED\",\"sourceRef\":\"src_fx_relations\"}]}}}\n{\"a\":{\"id\":\"a_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"a\":{\"id\":\"a_select\",\"kind\":\"select\",\"componentId\":\"works\",\"label\":\"Select\"}}\n{\"end\":true}\n",
+  "timingMs": [120, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45]
+}

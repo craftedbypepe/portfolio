@@ -69,6 +69,12 @@ try {
           await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
         }
         await page.evaluate(() => document.fonts.ready);
+        // Apps that replay state on load mark <html data-ready="false"> until settled (e.g. Mosaic ?play=N).
+        await page.waitForFunction(
+          () => document.documentElement.dataset['ready'] !== 'false',
+          undefined,
+          { timeout: 30_000 },
+        );
         const file = join(outDir, `${name}-${vp.name}${theme === 'dark' ? '-dark' : ''}.png`);
         await page.screenshot({ path: file, fullPage: true });
         console.log(file);

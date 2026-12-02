@@ -11,7 +11,6 @@ import {
   CardTitle,
   Eyebrow,
   Placeholder,
-  Table,
   TableBody,
   TableCell,
   TableHead,
@@ -207,7 +206,8 @@ export const CORE_RENDERERS: RendererMap = {
         tabIndex={0}
         className="overflow-x-auto"
       >
-        <Table>
+        {/* A plain table: ui's Table adds its own non-focusable scroll container inside this region. */}
+        <table className="w-full caption-bottom text-sm">
           <TableHeader>
             <TableRow>
               <TableHead scope="col">Attribute</TableHead>
@@ -236,7 +236,7 @@ export const CORE_RENDERERS: RendererMap = {
               </TableRow>
             ))}
           </TableBody>
-        </Table>
+        </table>
       </div>
       <ActionButtons node={node} ctx={ctx} />
     </section>
