@@ -23,6 +23,14 @@ jobs:
 
   checks:
     runs-on: ubuntu-latest
+    # Local Redis so the Upstash Lua scripts (cost reservations, surface store) run for real in tests.
+    services:
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+    env:
+      REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2

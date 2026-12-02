@@ -1,0 +1,33 @@
+{
+  "name": "@portfolio/server-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Server-only safety: atomic layered cost reservations, rate and concurrency limits, sessions, replay protection, Turnstile, safe URLs and env config.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@portfolio/genui": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@portfolio/config": "workspace:*",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}
