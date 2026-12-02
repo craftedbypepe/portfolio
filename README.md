@@ -28,6 +28,7 @@ packages/config/        Shared tooling presets
 packages/ui/            Design system and Storybook
 packages/genui/         Generative UI runtime: registry, validation, NDJSON stream, events, React renderer
 packages/evals/         Eval harness: case contract, FE mechanics, scorecards, agreement, replication
+packages/server-core/   Server-only: atomic cost caps, limits, sessions, replay, Turnstile, safe URLs
 packages/ai-core/       Model tiering and demo-mode request keys
 packages/node-smoke/    Imports every built shared package from plain Node (CI guard)
 ```

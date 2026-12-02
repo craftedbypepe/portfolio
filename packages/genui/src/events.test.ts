@@ -38,7 +38,8 @@ describe('SurfaceStore events (SF-04)', () => {
   it.each([
     ['envelope_invalid', { v: 2 }],
     ['unknown_surface', { surfaceId: 'other' }],
-    ['unauthorized_session', { sessionId: 'ses_someoneelse99' }],
+    // Another session cannot even see this surface: lookups are scoped by session.
+    ['unknown_surface', { sessionId: 'ses_someoneelse99' }],
     ['stale_revision', { revision: 0 }],
     ['future_revision', { revision: 2 }],
     ['undeclared_action', { actionId: 'a_delete' }],
@@ -56,6 +57,18 @@ describe('SurfaceStore events (SF-04)', () => {
     const verdicts = await Promise.all([store.handle(e), store.handle(e), store.handle(e)]);
     expect(verdicts.filter((v) => v.accepted)).toHaveLength(1);
     expect(verdicts.filter((v) => !v.accepted && v.code === 'duplicate_event')).toHaveLength(2);
+  });
+
+  it('keeps two sessions with the same surface id apart', async () => {
+    const store = await setup();
+    await store.put('ses_othervisitor1', { ...validSpec(), revision: 5 });
+    expect((await store.handle(event())).accepted).toBe(true);
+    expect(
+      (await store.handle(event({ sessionId: 'ses_othervisitor1', revision: 5 }))).accepted,
+    ).toBe(true);
+    expect(
+      await store.handle(event({ sessionId: 'ses_othervisitor1', revision: 1 })),
+    ).toMatchObject({ code: 'stale_revision' });
   });
 
   it('a rejected event does not burn its id', async () => {

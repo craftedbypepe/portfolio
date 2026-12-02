@@ -11,7 +11,8 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": [],
+      "env": ["REDIS_URL"]
     },
     "eval": {
       "dependsOn": ["^build"],

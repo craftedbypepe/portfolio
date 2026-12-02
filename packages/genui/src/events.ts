@@ -43,7 +43,8 @@ export interface SurfaceRecord {
 }
 
 export interface SurfaceStateStore {
-  get(surfaceId: string): Promise<SurfaceRecord | null>;
+  /** Surfaces are scoped to a session: surface ids come from the model and repeat across visitors. */
+  get(sessionId: string, surfaceId: string): Promise<SurfaceRecord | null>;
   /** Stores a new revision. Must reject (throw) a revision that is not strictly greater than the current one. */
   put(record: SurfaceRecord): Promise<void>;
   /** Atomically marks an event id as seen. Returns false if it was already seen. */
@@ -55,14 +56,15 @@ export class MemorySurfaceStateStore implements SurfaceStateStore {
   private readonly events = new Map<string, number>();
   constructor(private readonly now: () => number = Date.now) {}
 
-  async get(surfaceId: string) {
-    return this.surfaces.get(surfaceId) ?? null;
+  async get(sessionId: string, surfaceId: string) {
+    return this.surfaces.get(`${sessionId}:${surfaceId}`) ?? null;
   }
   async put(record: SurfaceRecord) {
-    const cur = this.surfaces.get(record.spec.surfaceId);
+    const key = `${record.sessionId}:${record.spec.surfaceId}`;
+    const cur = this.surfaces.get(key);
     if (cur && record.spec.revision <= cur.spec.revision)
       throw new Error(`non-monotonic revision ${record.spec.revision} <= ${cur.spec.revision}`);
-    this.surfaces.set(record.spec.surfaceId, record);
+    this.surfaces.set(key, record);
   }
   async claimEvent(eventId: string, ttlS: number) {
     const exp = this.events.get(eventId);
@@ -99,8 +101,8 @@ export class SurfaceStore {
     return this.store.put({ sessionId, spec });
   }
 
-  async current(surfaceId: string) {
-    return (await this.store.get(surfaceId))?.spec;
+  async current(sessionId: string, surfaceId: string) {
+    return (await this.store.get(sessionId, surfaceId))?.spec;
   }
 
   async handle(raw: unknown): Promise<Verdict> {
@@ -112,7 +114,7 @@ export class SurfaceStore {
         detail: p.error.issues.map((i) => `${i.path.join('.')}:${i.code}`).join(','),
       };
     const e = p.data;
-    const rec = await this.store.get(e.surfaceId);
+    const rec = await this.store.get(e.sessionId, e.surfaceId);
     if (!rec) return { accepted: false, code: 'unknown_surface' };
     if (rec.sessionId !== e.sessionId) return { accepted: false, code: 'unauthorized_session' };
     if (e.revision < rec.spec.revision)
