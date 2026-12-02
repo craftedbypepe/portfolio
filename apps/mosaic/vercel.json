@@ -4,7 +4,7 @@
     "api": {
       "root": "api",
       "framework": "express",
-      "entrypoint": "dist/vercel.js",
+      "entrypoint": "vercel.mjs",
       "installCommand": "cd ../../.. && bun install --frozen-lockfile",
       "buildCommand": "cd ../../.. && bunx turbo run build --filter=@portfolio/mosaic-api"
     },
