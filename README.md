@@ -17,7 +17,7 @@ Race Engineering was permanently removed from the roadmap and from this reposito
 
 ## Architecture
 
-React, TypeScript, Vite, React Router, Zustand, shadcn/ui and Tailwind CSS form the presentation layer. A custom Zod-based runtime validates model-proposed UI specifications before trusted React components render them. Express serves domain tools and AI integration. Mastra and AI SDK are the selected orchestration stack; integration validation remains pending.
+React, TypeScript, Vite, React Router, Zustand, shadcn/ui and Tailwind CSS form the presentation layer. A custom Zod-based runtime validates model-proposed UI specifications before trusted React components render them. Express serves domain tools and AI integration. Mastra and AI SDK are the selected orchestration stack; the Phase 4 integration spike passed on scripted models (see docs/spikes/sf-06-mastra-integration.md). Live models are not enabled.
 
 See [architecture](docs/portfolio-architecture.md) and [agent instructions](AGENTS.md).
 
@@ -29,6 +29,7 @@ packages/ui/            Design system and Storybook
 packages/genui/         Generative UI runtime: registry, validation, NDJSON stream, events, React renderer
 packages/evals/         Eval harness: case contract, FE mechanics, scorecards, agreement, replication
 packages/server-core/   Server-only: atomic cost caps, limits, sessions, replay, Turnstile, safe URLs
+packages/agent/         Mastra + AI SDK orchestration bridged to genui NDJSON inside Express
 packages/ai-core/       Model tiering and demo-mode request keys
 packages/node-smoke/    Imports every built shared package from plain Node (CI guard)
 ```
