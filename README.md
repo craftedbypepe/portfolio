@@ -26,6 +26,7 @@ See [architecture](docs/portfolio-architecture.md) and [agent instructions](AGEN
 ```text
 packages/config/        Shared tooling presets
 packages/ui/            Design system and Storybook
+packages/genui/         Generative UI runtime: registry, validation, NDJSON stream, events, React renderer
 packages/ai-core/       Model tiering and demo-mode request keys
 packages/node-smoke/    Imports every built shared package from plain Node (CI guard)
 ```
