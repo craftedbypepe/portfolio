@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "api": {
+      "root": "api",
+      "framework": "express",
+      "entrypoint": "dist/vercel.js",
+      "installCommand": "cd ../../.. && bun install --frozen-lockfile",
+      "buildCommand": "cd ../../.. && bunx turbo run build --filter=@portfolio/mosaic-api"
+    },
+    "web": {
+      "root": "web",
+      "framework": "vite",
+      "installCommand": "cd ../../.. && bun install --frozen-lockfile",
+      "buildCommand": "cd ../../.. && bunx turbo run build --filter=@portfolio/mosaic-web",
+      "outputDirectory": "dist"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}
