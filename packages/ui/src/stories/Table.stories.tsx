@@ -18,28 +18,28 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const rows = [
-  { pos: 1, driver: 'Mo', gap: 'Leader' },
-  { pos: 2, driver: 'Tom', gap: '+0.8' },
-  { pos: 3, driver: 'ColdTyres', gap: '+1.4' },
+  { pos: 1, work: 'Sample chair', year: '1925' },
+  { pos: 2, work: 'Sample stool', year: '1954' },
+  { pos: 3, work: 'Sample lamp', year: '1924' },
 ];
 
-export const TimingTower: Story = {
+export const SimpleTable: Story = {
   render: () => (
     <Table className="max-w-sm">
-      <TableCaption>Lap 8 · VSC</TableCaption>
+      <TableCaption>Sample data</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>Pos</TableHead>
-          <TableHead>Driver</TableHead>
-          <TableHead className="text-right">Gap</TableHead>
+          <TableHead>Work</TableHead>
+          <TableHead className="text-right">Year</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.pos}>
             <TableCell>{row.pos}</TableCell>
-            <TableCell>{row.driver}</TableCell>
-            <TableCell className="text-right font-mono">{row.gap}</TableCell>
+            <TableCell>{row.work}</TableCell>
+            <TableCell className="text-right font-mono">{row.year}</TableCell>
           </TableRow>
         ))}
       </TableBody>

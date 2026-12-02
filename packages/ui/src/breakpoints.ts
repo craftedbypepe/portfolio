@@ -10,7 +10,7 @@ export const SCREENSHOT_VIEWPORTS = [
     name: 'mobile',
     width: 390,
     height: 844,
-    note: 'Common phone. Race Engineering is view-only here.',
+    note: 'Common phone.',
   },
   { name: 'tablet', width: 834, height: 1194, note: 'Tablet portrait, just above md.' },
   { name: 'laptop', width: 1280, height: 800, note: 'Main target, xl.' },

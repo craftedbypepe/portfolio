@@ -1,13 +1,17 @@
 # Third-party data and licences
 
-This repository contains **no third-party source code** beyond normal npm dependencies (see each `package.json`).
+The current tree contains **no third-party source code or datasets** beyond normal npm dependencies (see each `package.json` and `bun.lock`). Add a row here, and to the Notion Licensing & Paid Resources Register, before committing any dataset, image or fixture derived from a third-party source.
 
-| Data                                                                                            | Used for                                                                  | Licence             | Credit                                                          |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------- |
-| F1 25 session recordings from [SpeedHQ/RaceIQ](https://github.com/SpeedHQ/RaceIQ)               | Race Engineering: lap comparison (converted files only)                   | AGPL-3.0, data only | "Data: F1 25 session recordings from SpeedHQ/RaceIQ (AGPL-3.0)" |
-| Race exports from [linuz90/f1-telemetry-viewer](https://github.com/linuz90/f1-telemetry-viewer) | Race Engineering: strategy and replay (Sakhir, Spa; converted files only) | MIT                 | linuz90/f1-telemetry-viewer                                     |
-| [OpenF1](https://openf1.org)                                                                    | Documented fallback only, not shipped                                     | CC BY-NC-SA 4.0     | OpenF1                                                          |
+| Data   | Used for | Licence | Credit |
+| ------ | -------- | ------- | ------ |
+| (none) |          |         |        |
 
-- Converted session files replace player names with fictional handles. Raw recordings are never committed.
-- The recording reader and packet parsers are our own code, written from EA's public F1 25 UDP specification. No RaceIQ code is copied or adapted; `scripts/check-licence-guard.sh` checks this in CI.
+## Historical note: Race Engineering (removed 2026-12-01, SIE-142)
+
+The retired Race Engineering prototype lives only in git history (commits up to `85f4d98`). Those commits contain converted session data with its own terms, which still apply to anyone who checks out that history:
+
+- F1 25 session recordings from [SpeedHQ/RaceIQ](https://github.com/SpeedHQ/RaceIQ): AGPL-3.0, data only. Credit: "Data: F1 25 session recordings from SpeedHQ/RaceIQ (AGPL-3.0)".
+- Race exports from [linuz90/f1-telemetry-viewer](https://github.com/linuz90/f1-telemetry-viewer): MIT.
 - Unofficial project. Not affiliated with, endorsed by or connected to Formula 1, the FIA, EA Sports, Codemasters or any team.
+
+No RaceIQ code was ever copied; `scripts/check-licence-guard.sh` still enforces that in CI.

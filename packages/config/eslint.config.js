@@ -17,6 +17,18 @@ export default tseslint.config(
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
+      // Mastra's ee/ directories are under a separate enterprise licence, not Apache-2.0 (SF-06 item 6).
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@mastra/*/ee', '@mastra/*/ee/*', '@mastra/*/*/ee', '@mastra/*/*/ee/*'],
+              message: 'Mastra ee/ code is not Apache-2.0; do not import it.',
+            },
+          ],
+        },
+      ],
     },
   },
   {

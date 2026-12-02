@@ -23,6 +23,14 @@ jobs:
 
   checks:
     runs-on: ubuntu-latest
+    # Local Redis so the Upstash Lua scripts (cost reservations, surface store) run for real in tests.
+    services:
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+    env:
+      REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -33,7 +41,11 @@ jobs:
       - run: bun run lint
       - run: bun run type-check
       - run: bun run test
-      - name: Evals (recorded answers, $0, no keys)
+      - name: Evals (deterministic + recorded only, $0, no keys)
         run: bun run eval
       - run: bun run build
+      - name: Recorded demo fixtures (integrity and expiry)
+        run: bun run fixtures:check
+      - name: Mosaic browser smoke (built app, Chrome, axe, 4 viewports)
+        run: bun run --filter @portfolio/mosaic-web smoke
       - run: bun run build-storybook

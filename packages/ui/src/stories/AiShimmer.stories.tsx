@@ -4,7 +4,7 @@ import { Shimmer } from '../components/ai-elements/shimmer';
 const meta = {
   title: 'AI Elements/Shimmer',
   component: Shimmer,
-  args: { children: 'Comparing laps…' },
+  args: { children: 'Comparing works…' },
 } satisfies Meta<typeof Shimmer>;
 
 export default meta;

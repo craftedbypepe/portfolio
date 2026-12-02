@@ -1,0 +1,18 @@
+{
+  "name": "@portfolio/node-smoke",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Imports every shared package's built output from plain Node, as an external consumer would (SF-15 item 5).",
+  "scripts": {
+    "test": "node smoke.mjs"
+  },
+  "dependencies": {
+    "@portfolio/ai-core": "workspace:*",
+    "@portfolio/demo": "workspace:*",
+    "@portfolio/genui": "workspace:*",
+    "@portfolio/ui": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

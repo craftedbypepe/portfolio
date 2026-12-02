@@ -5,7 +5,7 @@
 //     --shot <name>=<path> [--shot <name>=<path> ...] [--dark]
 //
 // Examples:
-//   App:       --serve apps/race-engineering/web/dist --spa --shot home=/
+//   App:       --serve apps/mosaic/web/dist --spa --shot home=/
 //   Storybook: --serve packages/ui/storybook-static --shot sample="/iframe.html?id=sketch-primitives--sample-screen&viewMode=story"
 //
 // Uses the installed Google Chrome through playwright-core (no browser download). Images are written as
@@ -69,6 +69,12 @@ try {
           await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
         }
         await page.evaluate(() => document.fonts.ready);
+        // Apps that replay state on load mark <html data-ready="false"> until settled (e.g. Mosaic ?play=N).
+        await page.waitForFunction(
+          () => document.documentElement.dataset['ready'] !== 'false',
+          undefined,
+          { timeout: 30_000 },
+        );
         const file = join(outDir, `${name}-${vp.name}${theme === 'dark' ? '-dark' : ''}.png`);
         await page.screenshot({ path: file, fullPage: true });
         console.log(file);

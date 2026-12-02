@@ -1,0 +1,4 @@
+@import '@portfolio/ui/styles.css';
+/* Shared runtime components are styled with the same utilities; scan their sources too. */
+@source '../../../../packages/genui/src';
+@source '../../../../packages/demo/src';

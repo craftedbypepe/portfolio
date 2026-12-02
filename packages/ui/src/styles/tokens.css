@@ -31,7 +31,7 @@
   --danger: oklch(0.57 0.18 30);
   --danger-subtle: oklch(0.94 0.04 30);
 
-  /* Data colours (charts and the track map): time gained / lost, reference lap, highlight */
+  /* Data colours (charts and diagrams): positive / negative, reference series, highlight */
   --gain: var(--success);
   --loss: var(--danger);
   --reference: var(--info);

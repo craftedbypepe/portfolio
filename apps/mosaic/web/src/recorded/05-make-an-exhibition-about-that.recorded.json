@@ -1,0 +1,37 @@
+{
+  "format": "p27-recorded/1",
+  "key": "eb6788fcba24f523",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "mosaic-compose-v0",
+    "payload": {
+      "focus": "breuer",
+      "selection": ["breuer", "japanese-furniture"],
+      "theme": "Honest materials and reduced form"
+    },
+    "question": "Make an exhibition about that"
+  },
+  "mode": "recorded",
+  "recordedAt": "2026-12-01",
+  "expiresAt": "2027-03-01",
+  "generator": {
+    "kind": "scripted",
+    "note": "Mosaic Phase 4 harness: Mastra tool loop with the deterministic stand-in composer over the fixture fact set. Not model output."
+  },
+  "provenance": [
+    {
+      "sourceId": "src_fx_works",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "sourceId": "src_fx_japan",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    }
+  ],
+  "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":5,\"intent\":{\"label\":\"curate\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_works\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_japan\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"board\"]}}\n{\"n\":{\"id\":\"board\",\"type\":\"ExhibitionBoard\",\"props\":{\"theme\":\"Honest materials and reduced form\",\"exhibits\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"rationale\":\"Tubular steel and fabric, 1925.\",\"claimKind\":\"documented\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"rationale\":\"Tubular steel, wood and cane, 1928.\",\"claimKind\":\"documented\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"rationale\":\"Moulded plywood, 1954.\",\"claimKind\":\"documented\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"rationale\":\"Walnut and hickory, 1960.\",\"claimKind\":\"documented\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"a\":{\"id\":\"a_refine\",\"kind\":\"refine\",\"componentId\":\"board\",\"label\":\"Make it more contemporary\"}}\n{\"end\":true}\n",
+  "timingMs": [120, 45, 45, 45, 45, 45, 45]
+}

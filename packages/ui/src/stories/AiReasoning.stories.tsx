@@ -14,7 +14,9 @@ export const Finished: Story = {
     <Reasoning className="max-w-xl" duration={4} defaultOpen>
       <ReasoningTrigger />
       <ReasoningContent>
-        {'Compared corner losses for laps 2 and 3. T12, T8–T11 and T2 are the three largest.'}
+        {
+          'Looked up both subjects, then compared the attributes that have a source. Two values are unknown.'
+        }
       </ReasoningContent>
     </Reasoning>
   ),

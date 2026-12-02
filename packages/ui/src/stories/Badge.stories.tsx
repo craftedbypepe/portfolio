@@ -16,4 +16,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Secondary: Story = { args: { variant: 'secondary', children: 'Demo mode' } };
 export const Outline: Story = { args: { variant: 'outline', children: 'VSC' } };
-export const Destructive: Story = { args: { variant: 'destructive', children: 'Invalid lap' } };
+export const Destructive: Story = {
+  args: { variant: 'destructive', children: 'Unsupported claim' },
+};
