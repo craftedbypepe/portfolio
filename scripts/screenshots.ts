@@ -5,7 +5,7 @@
 //     --shot <name>=<path> [--shot <name>=<path> ...] [--dark]
 //
 // Examples:
-//   App:       --serve apps/race-engineering/web/dist --spa --shot home=/
+//   App:       --serve apps/mosaic/web/dist --spa --shot home=/
 //   Storybook: --serve packages/ui/storybook-static --shot sample="/iframe.html?id=sketch-primitives--sample-screen&viewMode=story"
 //
 // Uses the installed Google Chrome through playwright-core (no browser download). Images are written as

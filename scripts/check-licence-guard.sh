@@ -1,5 +1,6 @@
 #!/bin/sh
-# Fails if RaceIQ source code (AGPL-3.0) ever lands in this repo. We use RaceIQ recordings as data only.
+# Fails if RaceIQ source code (AGPL-3.0) ever lands in this repo. The retired Race Engineering prototype used
+# RaceIQ recordings as data only (still in git history); the guard stays as a clean-room check.
 # Patterns: package names and identifiers from RaceIQ's source, and the filenames of reference copies.
 set -eu
 cd "$(dirname "$0")/.."

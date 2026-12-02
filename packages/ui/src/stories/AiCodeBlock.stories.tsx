@@ -6,7 +6,7 @@ const meta = {
   component: CodeBlock,
   args: {
     language: 'json',
-    code: JSON.stringify({ corner: 'T12', timeLostS: 0.267 }, null, 2),
+    code: JSON.stringify({ id: 'sample-001', kind: 'fact', sourceRef: 'src_sample' }, null, 2),
   },
 } satisfies Meta<typeof CodeBlock>;
 
