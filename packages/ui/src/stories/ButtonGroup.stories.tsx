@@ -13,9 +13,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <ButtonGroup>
-      <Button variant="outline">Lap 2</Button>
-      <Button variant="outline">Lap 3</Button>
-      <Button variant="outline">Lap 4</Button>
+      <Button variant="outline">Gallery</Button>
+      <Button variant="outline">Timeline</Button>
+      <Button variant="outline">Graph</Button>
     </ButtonGroup>
   ),
 };

@@ -55,7 +55,7 @@ export const Type: Story = {
       {typeSteps.map((step) => (
         <div key={step} className="flex items-baseline gap-4">
           <code className="text-muted-foreground w-24 shrink-0 text-xs">--type-{step}</code>
-          <span style={{ fontSize: `var(--type-${step})` }}>Lap 3 · 1:18.792</span>
+          <span style={{ fontSize: `var(--type-${step})` }}>Bauhaus · 1919–1933</span>
         </div>
       ))}
       <div className="flex items-baseline gap-4">

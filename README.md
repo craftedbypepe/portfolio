@@ -13,7 +13,7 @@ A design-led collection of interactive AI product experiences, sharing a trusted
 | Forma          | Sketch-to-3D spatial studio                         | Engine planning; recognition validation pending |
 | Portfolio Site | Adaptive case studies and professional presentation | Planned                                         |
 
-Race Engineering is a legacy prototype, not an active portfolio project. Tokensmith is experimental and outside the active delivery scope.
+Race Engineering was permanently removed from the roadmap and from this repository on 2026-12-01 (SIE-142); it survives only in git history. Tokensmith is experimental and outside the active delivery scope.
 
 ## Architecture
 
@@ -24,11 +24,9 @@ See [architecture](docs/portfolio-architecture.md) and [agent instructions](AGEN
 ## Repository layout
 
 ```text
-apps/race-engineering/   Existing legacy prototype
 packages/config/        Shared tooling presets
 packages/ui/            Design system and Storybook
-packages/ai-core/       Existing AI helpers and demo mode
-packages/telemetry/     Legacy Race-specific data and tools
+packages/ai-core/       Model tiering and demo-mode request keys
 ```
 
 Planned: one web/API pair per active product, plus shared generative UI and server-core packages. These are target boundaries, not claims of completed scaffolding.
@@ -62,4 +60,4 @@ The existing screenshot workflow uses the pr-assets branch; do not merge it.
 
 ## License
 
-Code: MIT (see LICENSE). Third-party datasets and assets have separate terms. Legacy session data: apps/race-engineering/web/public/data/NOTICE.md. Public availability does not imply reuse permission.
+Code: MIT (see LICENSE). Third-party datasets and assets have separate terms; see THIRD_PARTY.md, which also keeps the historical notice for Race data in git history. Public availability does not imply reuse permission.

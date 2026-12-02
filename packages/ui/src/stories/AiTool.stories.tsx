@@ -18,11 +18,11 @@ type Story = StoryObj<typeof meta>;
 export const CompletedToolCall: Story = {
   render: () => (
     <Tool defaultOpen className="max-w-xl">
-      <ToolHeader title="cornerLosses" type="tool-cornerLosses" state="output-available" />
+      <ToolHeader title="lookupEntity" type="tool-lookupEntity" state="output-available" />
       <ToolContent>
-        <ToolInput input={{ session: 'mexico-race', lapA: 2, lapB: 3 }} />
+        <ToolInput input={{ query: 'Bauhaus', kind: 'movement' }} />
         <ToolOutput
-          output={{ corner: 'T12', timeLostS: 0.267, minSpeedKmh: [124, 126] }}
+          output={{ id: 'sample-001', label: 'Sample movement', sources: 2 }}
           errorText={undefined}
         />
       </ToolContent>
