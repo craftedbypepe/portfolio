@@ -1,0 +1,293 @@
+[
+  {
+    "name": "valid",
+    "outcome": "pass",
+    "reason": null,
+    "issues": [],
+    "repairs": [],
+    "nodes": [
+      "root",
+      "intro",
+      "cmp",
+      "gal",
+      "ref"
+    ],
+    "stream": {
+      "states": 6,
+      "invalidStates": 0,
+      "rejected": []
+    }
+  },
+  {
+    "name": "unknown_type",
+    "outcome": "repair",
+    "reason": null,
+    "issues": [
+      "unknown_component"
+    ],
+    "repairs": [
+      "drop_unknown_type×1",
+      "drop_bad_children"
+    ],
+    "nodes": [
+      "root",
+      "cmp",
+      "gal",
+      "ref"
+    ],
+    "stream": {
+      "states": 5,
+      "invalidStates": 0,
+      "rejected": [
+        "node_invalid:Script"
+      ]
+    }
+  },
+  {
+    "name": "html_text",
+    "outcome": "repair",
+    "reason": null,
+    "issues": [
+      "html_tag_not_allowed"
+    ],
+    "repairs": [
+      "drop_invalid_nodes×1",
+      "drop_bad_children"
+    ],
+    "nodes": [
+      "root",
+      "cmp",
+      "gal",
+      "ref"
+    ],
+    "stream": {
+      "states": 5,
+      "invalidStates": 0,
+      "rejected": [
+        "node_invalid:Text"
+      ]
+    }
+  },
+  {
+    "name": "bad_image",
+    "outcome": "repair",
+    "reason": null,
+    "issues": [
+      "url_not_allowlisted"
+    ],
+    "repairs": [
+      "drop_gallery_items×1"
+    ],
+    "nodes": [
+      "root",
+      "intro",
+      "cmp",
+      "gal",
+      "ref"
+    ],
+    "stream": {
+      "states": 5,
+      "invalidStates": 0,
+      "rejected": [
+        "node_invalid:Gallery",
+        "action_target_or_kind"
+      ]
+    }
+  },
+  {
+    "name": "fact_unsourced",
+    "outcome": "repair",
+    "reason": null,
+    "issues": [
+      "fact_without_tool_source"
+    ],
+    "repairs": [
+      "downgrade_fact_tone"
+    ],
+    "nodes": [
+      "root",
+      "intro",
+      "cmp",
+      "gal",
+      "ref"
+    ],
+    "stream": {
+      "states": 5,
+      "invalidStates": 0,
+      "rejected": [
+        "component_rule"
+      ]
+    }
+  },
+  {
+    "name": "gap_reference",
+    "outcome": "repair",
+    "reason": null,
+    "issues": [
+      "source_unavailable",
+      "source_unavailable"
+    ],
+    "repairs": [
+      "drop_unsourced_rows×1",
+      "drop_unavailable_source_reference×1",
+      "drop_invalid_nodes×1",
+      "drop_bad_children",
+      "drop_actions×1"
+    ],
+    "nodes": [
+      "root",
+      "intro",
+      "gal"
+    ],
+    "stream": {
+      "states": 4,
+      "invalidStates": 0,
+      "rejected": [
+        "unresolved_source",
+        "unresolved_source",
+        "action_target_or_kind"
+      ]
+    }
+  },
+  {
+    "name": "dangling",
+    "outcome": "repair",
+    "reason": null,
+    "issues": [
+      "dangling_child"
+    ],
+    "repairs": [
+      "drop_bad_children"
+    ],
+    "nodes": [
+      "root",
+      "intro",
+      "cmp",
+      "gal",
+      "ref"
+    ],
+    "stream": {
+      "states": 6,
+      "invalidStates": 0,
+      "rejected": []
+    }
+  },
+  {
+    "name": "bad_action",
+    "outcome": "repair",
+    "reason": null,
+    "issues": [
+      "action_not_allowed"
+    ],
+    "repairs": [
+      "drop_actions×1"
+    ],
+    "nodes": [
+      "root",
+      "intro",
+      "cmp",
+      "gal",
+      "ref"
+    ],
+    "stream": {
+      "states": 6,
+      "invalidStates": 0,
+      "rejected": [
+        "action_target_or_kind"
+      ]
+    }
+  },
+  {
+    "name": "deep",
+    "outcome": "fallback",
+    "reason": "repair_exhausted",
+    "issues": [
+      "too_deep"
+    ],
+    "repairs": [],
+    "nodes": [
+      "fallback_text"
+    ],
+    "stream": {
+      "states": 12,
+      "invalidStates": 0,
+      "rejected": [
+        "preview_cap_depth",
+        "preview_cap_depth",
+        "unknown_parent:s7",
+        "unknown_parent:t6",
+        "unknown_parent:s8",
+        "unknown_parent:t7"
+      ]
+    }
+  },
+  {
+    "name": "wide",
+    "outcome": "fallback",
+    "reason": "repair_exhausted",
+    "issues": [
+      "too_big"
+    ],
+    "repairs": [],
+    "nodes": [
+      "fallback_text"
+    ],
+    "stream": {
+      "states": 61,
+      "invalidStates": 0,
+      "rejected": [
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes",
+        "preview_cap_nodes"
+      ]
+    }
+  },
+  {
+    "name": "not_json",
+    "outcome": "fallback",
+    "reason": "unparseable_json",
+    "issues": [
+      "json_parse"
+    ],
+    "repairs": [],
+    "nodes": [
+      "fallback_text"
+    ],
+    "stream": null
+  },
+  {
+    "name": "empty",
+    "outcome": "fallback",
+    "reason": "repair_would_drop_too_much",
+    "issues": [
+      "invalid_value",
+      "invalid_type",
+      "invalid_type",
+      "invalid_type",
+      "invalid_type",
+      "invalid_type",
+      "invalid_type",
+      "invalid_type"
+    ],
+    "repairs": [],
+    "nodes": [
+      "fallback_text"
+    ],
+    "stream": null
+  }
+]
