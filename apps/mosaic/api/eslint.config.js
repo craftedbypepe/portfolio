@@ -1,3 +1,3 @@
 import base from '@portfolio/config/eslint';
 
-export default base;
+export default [{ ignores: ['dist-vercel/**'] }, ...base];
