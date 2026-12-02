@@ -42,3 +42,13 @@ screen-reader testing, Vercel deployment, performance targets.
 
 Uses the shared foundation in [architecture](../portfolio-architecture.md). Domain tools, data, prompts and
 components stay in `apps/mosaic/*`.
+
+### Vercel deployment (configured, not yet deployed)
+
+`apps/mosaic/vercel.json` defines one Vercel project with two services (Vercel Services, beta): `web` (Vite, public
+at `/`) and `api` (Express, public at `/api/*`, entry `api/src/vercel.ts` built to `dist/vercel.js`). Both install
+and build from the repo root because they depend on workspace packages. There are no service bindings: the web
+harness plays the recorded journey bundled into the page and never calls the API. Project settings: name `mosaic`,
+Root Directory `apps/mosaic`, Hobby. The only environment variable is `SESSION_SECRET`; no provider keys, caps,
+Upstash or Turnstile, so live AI stays off. The API is public so the SF-06 cold-start check can run; in recorded
+mode it has no keys and no cost.
