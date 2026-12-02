@@ -12,6 +12,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "build:vercel": "bun build src/index.ts --target=node --format=esm --minify --outfile=dist/vercel.bundle.mjs",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
