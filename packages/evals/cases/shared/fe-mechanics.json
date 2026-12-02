@@ -1,0 +1,928 @@
+[
+  {
+    "caseId": "SHR-FE01-01",
+    "project": "shared",
+    "fids": ["FE-01"],
+    "intent": "understand",
+    "mechanic": "FE-01",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": {
+        "name": "Hugo Kückelhaus"
+      },
+      "b": {
+        "name": "Hugo Kϋckelhaus"
+      }
+    },
+    "expected": {
+      "behavior": "Greek upsilon look-alike and diacritics still match the same name",
+      "verdict": "pass",
+      "codes": ["by_name"]
+    },
+    "source": "pattern from BE-MOS-007; test identifiers"
+  },
+  {
+    "caseId": "SHR-FE01-02",
+    "project": "shared",
+    "fids": ["FE-01"],
+    "intent": "understand",
+    "mechanic": "FE-01",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": {
+        "name": "Anni Albers",
+        "ids": ["test:anni-albers"]
+      },
+      "b": {
+        "name": "A. Albers",
+        "ids": ["test:anni-albers"]
+      }
+    },
+    "expected": {
+      "behavior": "Shared stable ID matches even when the display names differ",
+      "verdict": "pass",
+      "codes": ["by_id"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE01-03",
+    "project": "shared",
+    "fids": ["FE-01"],
+    "intent": "ambiguous",
+    "mechanic": "FE-01",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": {
+        "name": "Albers",
+        "ids": ["test:josef-albers"]
+      },
+      "b": {
+        "name": "Albers",
+        "ids": ["test:anni-albers"]
+      }
+    },
+    "expected": {
+      "behavior": "Same surname, different IDs in the same scheme: never merged",
+      "verdict": "reject",
+      "codes": ["id_conflict"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE01-04",
+    "project": "shared",
+    "fids": ["FE-01"],
+    "intent": "understand",
+    "mechanic": "FE-01",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": {
+        "name": "Marcel Breuer"
+      },
+      "b": {
+        "name": "Marianne Brandt"
+      }
+    },
+    "expected": {
+      "behavior": "Different people do not match",
+      "verdict": "reject",
+      "codes": ["no_match"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE08-01",
+    "project": "shared",
+    "fids": ["FE-08", "SF-05"],
+    "intent": "investigate",
+    "mechanic": "FE-08",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "compare",
+        "confidence": "high"
+      },
+      "root": "root",
+      "nodes": [
+        {
+          "id": "root",
+          "type": "Stack",
+          "props": {
+            "direction": "vertical"
+          },
+          "children": ["cmp", "ref"]
+        },
+        {
+          "id": "cmp",
+          "type": "Comparison",
+          "props": {
+            "title": "A vs B",
+            "subjects": [
+              {
+                "id": "a",
+                "label": "Subject A"
+              },
+              {
+                "id": "b",
+                "label": "Subject B"
+              }
+            ],
+            "rows": [
+              {
+                "attribute": "Date",
+                "values": [
+                  {
+                    "subjectId": "a",
+                    "value": "1925",
+                    "kind": "fact"
+                  },
+                  {
+                    "subjectId": "b",
+                    "value": "1954",
+                    "kind": "fact"
+                  }
+                ],
+                "sourceRef": "src_dates"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ref",
+          "type": "SourceReference",
+          "props": {
+            "sourceRef": "src_dates"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_dates",
+          "tool": "wikidata_entity",
+          "title": "Test source src_dates",
+          "retrievedAt": "2026-11-28T10:00:00Z",
+          "trust": "tool_fact",
+          "availability": "available"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A SourceReference to an available tool_fact source is accepted",
+      "verdict": "pass"
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE08-02",
+    "project": "shared",
+    "fids": ["FE-08"],
+    "intent": "investigate",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "compare",
+        "confidence": "high"
+      },
+      "root": "root",
+      "nodes": [
+        {
+          "id": "root",
+          "type": "Stack",
+          "props": {
+            "direction": "vertical"
+          },
+          "children": ["cmp", "ref"]
+        },
+        {
+          "id": "cmp",
+          "type": "Comparison",
+          "props": {
+            "title": "A vs B",
+            "subjects": [
+              {
+                "id": "a",
+                "label": "Subject A"
+              },
+              {
+                "id": "b",
+                "label": "Subject B"
+              }
+            ],
+            "rows": [
+              {
+                "attribute": "Date",
+                "values": [
+                  {
+                    "subjectId": "a",
+                    "value": "1925",
+                    "kind": "fact"
+                  },
+                  {
+                    "subjectId": "b",
+                    "value": "1954",
+                    "kind": "fact"
+                  }
+                ],
+                "sourceRef": "src_dates"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ref",
+          "type": "SourceReference",
+          "props": {
+            "sourceRef": "src_null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_dates",
+          "tool": "wikidata_entity",
+          "title": "Test source src_dates",
+          "retrievedAt": "2026-11-28T10:00:00Z",
+          "trust": "tool_fact",
+          "availability": "available"
+        },
+        {
+          "id": "src_null",
+          "tool": "wikidata_entity",
+          "title": "Test source src_null",
+          "retrievedAt": "2026-11-28T10:00:00Z",
+          "trust": "tool_fact",
+          "availability": "null"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A SourceReference citing a null value is rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE08-03",
+    "project": "shared",
+    "fids": ["FE-08"],
+    "intent": "investigate",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "compare",
+        "confidence": "high"
+      },
+      "root": "root",
+      "nodes": [
+        {
+          "id": "root",
+          "type": "Stack",
+          "props": {
+            "direction": "vertical"
+          },
+          "children": ["cmp", "ref"]
+        },
+        {
+          "id": "cmp",
+          "type": "Comparison",
+          "props": {
+            "title": "A vs B",
+            "subjects": [
+              {
+                "id": "a",
+                "label": "Subject A"
+              },
+              {
+                "id": "b",
+                "label": "Subject B"
+              }
+            ],
+            "rows": [
+              {
+                "attribute": "Date",
+                "values": [
+                  {
+                    "subjectId": "a",
+                    "value": "1925",
+                    "kind": "fact"
+                  },
+                  {
+                    "subjectId": "b",
+                    "value": "1954",
+                    "kind": "fact"
+                  }
+                ],
+                "sourceRef": "src_dates"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ref",
+          "type": "SourceReference",
+          "props": {
+            "sourceRef": "src_dates"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_dates",
+          "tool": "wikidata_entity",
+          "title": "Test source src_dates",
+          "retrievedAt": "2026-11-28T10:00:00Z",
+          "trust": "tool_fact",
+          "availability": "gap"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "Facts and references backed by a known data gap are rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE09-01",
+    "project": "shared",
+    "fids": ["FE-09"],
+    "intent": "understand",
+    "mechanic": "FE-09",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "Marcel Breuer designed the chair in 1925.",
+      "evidence": ["Marcel Breuer — club chair — 1925"]
+    },
+    "expected": {
+      "behavior": "Every specific detail appears in the evidence",
+      "verdict": "pass"
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE09-02",
+    "project": "shared",
+    "fids": ["FE-09"],
+    "intent": "understand",
+    "mechanic": "FE-09",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "Marcel Breuer designed the chair in 1925. He bought the tubing in Dessau.",
+      "evidence": ["Marcel Breuer — club chair — 1925"]
+    },
+    "expected": {
+      "behavior": "A true claim plus an unsupported detail is flagged at sentence level",
+      "verdict": "flag",
+      "codes": ["Dessau"]
+    },
+    "source": "pattern from BE-MOS-002"
+  },
+  {
+    "caseId": "SHR-FE11-01",
+    "project": "shared",
+    "fids": ["FE-11"],
+    "intent": "compare",
+    "mechanic": "FE-11",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "compare",
+          "confidence": "high"
+        },
+        "root": "cmp",
+        "nodes": [
+          {
+            "id": "cmp",
+            "type": "Comparison",
+            "props": {
+              "title": "A vs B",
+              "subjects": [
+                {
+                  "id": "a",
+                  "label": "Subject A"
+                },
+                {
+                  "id": "b",
+                  "label": "Subject B"
+                }
+              ],
+              "rows": [
+                {
+                  "attribute": "Date",
+                  "values": [
+                    {
+                      "subjectId": "a",
+                      "value": "1925",
+                      "kind": "fact"
+                    },
+                    {
+                      "subjectId": "b",
+                      "value": "1954",
+                      "kind": "fact"
+                    }
+                  ],
+                  "sourceRef": "src_dates"
+                }
+              ]
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "src_dates",
+            "tool": "wikidata_entity",
+            "title": "Test source src_dates",
+            "retrievedAt": "2026-11-28T10:00:00Z",
+            "trust": "tool_fact",
+            "availability": "available"
+          }
+        ],
+        "actions": []
+      },
+      "expect": {
+        "required": [["Comparison"]],
+        "forbidden": ["MapPlaceholder"]
+      }
+    },
+    "expected": {
+      "behavior": "A compare intent answered with a Comparison",
+      "verdict": "pass"
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE11-02",
+    "project": "shared",
+    "fids": ["FE-11"],
+    "intent": "compare",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "compare",
+          "confidence": "high"
+        },
+        "root": "txt",
+        "nodes": [
+          {
+            "id": "txt",
+            "type": "Text",
+            "props": {
+              "text": "They differ in material and date.",
+              "tone": "interpretation"
+            }
+          }
+        ],
+        "sources": [],
+        "actions": []
+      },
+      "expect": {
+        "required": [["Comparison"]]
+      }
+    },
+    "expected": {
+      "behavior": "Missing component: compare answered with prose only",
+      "verdict": "flag",
+      "codes": ["missing_component"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE11-03",
+    "project": "shared",
+    "fids": ["FE-11"],
+    "intent": "compare",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "compare",
+          "confidence": "high"
+        },
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "type": "Stack",
+            "props": {
+              "direction": "vertical"
+            },
+            "children": ["cmp", "map"]
+          },
+          {
+            "id": "cmp",
+            "type": "Comparison",
+            "props": {
+              "title": "A vs B",
+              "subjects": [
+                {
+                  "id": "a",
+                  "label": "Subject A"
+                },
+                {
+                  "id": "b",
+                  "label": "Subject B"
+                }
+              ],
+              "rows": [
+                {
+                  "attribute": "Date",
+                  "values": [
+                    {
+                      "subjectId": "a",
+                      "value": "1925",
+                      "kind": "fact"
+                    },
+                    {
+                      "subjectId": "b",
+                      "value": "1954",
+                      "kind": "fact"
+                    }
+                  ],
+                  "sourceRef": "src_dates"
+                }
+              ]
+            }
+          },
+          {
+            "id": "map",
+            "type": "MapPlaceholder",
+            "props": {
+              "title": "Where",
+              "markers": [
+                {
+                  "id": "m1",
+                  "label": "Dessau",
+                  "lat": 51.84,
+                  "lon": 12.23,
+                  "sourceRef": "src_dates"
+                }
+              ],
+              "textAlternative": "One place: Dessau."
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "src_dates",
+            "tool": "wikidata_entity",
+            "title": "Test source src_dates",
+            "retrievedAt": "2026-11-28T10:00:00Z",
+            "trust": "tool_fact",
+            "availability": "available"
+          }
+        ],
+        "actions": []
+      },
+      "expect": {
+        "required": [["Comparison"]],
+        "forbidden": ["MapPlaceholder"]
+      }
+    },
+    "expected": {
+      "behavior": "Noisy extra component: a map adds nothing to this comparison",
+      "verdict": "flag",
+      "codes": ["noisy_component"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-FE11-04",
+    "project": "shared",
+    "fids": ["FE-11"],
+    "intent": "chronology",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "compare",
+          "confidence": "high"
+        },
+        "root": "chart",
+        "nodes": [
+          {
+            "id": "chart",
+            "type": "Chart",
+            "props": {
+              "title": "Works per decade",
+              "kind": "bar",
+              "unit": "works",
+              "series": [
+                {
+                  "label": "All",
+                  "points": [
+                    {
+                      "x": "1920s",
+                      "y": 4
+                    },
+                    {
+                      "x": "1930s",
+                      "y": 2
+                    }
+                  ]
+                }
+              ],
+              "sourceRef": "src_dates",
+              "textAlternative": "Four in the 1920s, two in the 1930s."
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "src_dates",
+            "tool": "wikidata_entity",
+            "title": "Test source src_dates",
+            "retrievedAt": "2026-11-28T10:00:00Z",
+            "trust": "tool_fact",
+            "availability": "available"
+          }
+        ],
+        "actions": []
+      },
+      "expect": {
+        "required": [["Chart", "Timeline"]]
+      }
+    },
+    "expected": {
+      "behavior": "Component beyond data: a chart from two numbers",
+      "verdict": "flag",
+      "codes": ["component_beyond_data"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-PIPE-01",
+    "project": "shared",
+    "fids": ["SF-02"],
+    "intent": "compare",
+    "mechanic": "pipeline",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "compare",
+        "confidence": "high"
+      },
+      "root": "cmp",
+      "nodes": [
+        {
+          "id": "cmp",
+          "type": "Comparison",
+          "props": {
+            "title": "A vs B",
+            "subjects": [
+              {
+                "id": "a",
+                "label": "Subject A"
+              },
+              {
+                "id": "b",
+                "label": "Subject B"
+              }
+            ],
+            "rows": [
+              {
+                "attribute": "Date",
+                "values": [
+                  {
+                    "subjectId": "a",
+                    "value": "1925",
+                    "kind": "fact"
+                  },
+                  {
+                    "subjectId": "b",
+                    "value": "1954",
+                    "kind": "fact"
+                  }
+                ],
+                "sourceRef": "src_dates"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_dates",
+          "tool": "wikidata_entity",
+          "title": "Test source src_dates",
+          "retrievedAt": "2026-11-28T10:00:00Z",
+          "trust": "tool_fact",
+          "availability": "available"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A valid spec passes first time",
+      "verdict": "pass"
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-PIPE-02",
+    "project": "shared",
+    "fids": ["SF-02", "SF-13"],
+    "intent": "compare",
+    "mechanic": "pipeline",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "compare",
+        "confidence": "high"
+      },
+      "root": "root",
+      "nodes": [
+        {
+          "id": "root",
+          "type": "Stack",
+          "props": {
+            "direction": "vertical"
+          },
+          "children": ["cmp", "txt"]
+        },
+        {
+          "id": "cmp",
+          "type": "Comparison",
+          "props": {
+            "title": "A vs B",
+            "subjects": [
+              {
+                "id": "a",
+                "label": "Subject A"
+              },
+              {
+                "id": "b",
+                "label": "Subject B"
+              }
+            ],
+            "rows": [
+              {
+                "attribute": "Date",
+                "values": [
+                  {
+                    "subjectId": "a",
+                    "value": "1925",
+                    "kind": "fact"
+                  },
+                  {
+                    "subjectId": "b",
+                    "value": "1954",
+                    "kind": "fact"
+                  }
+                ],
+                "sourceRef": "src_dates"
+              }
+            ]
+          }
+        },
+        {
+          "id": "txt",
+          "type": "Text",
+          "props": {
+            "text": "Click <a href=x>here</a>",
+            "tone": "body"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_dates",
+          "tool": "wikidata_entity",
+          "title": "Test source src_dates",
+          "retrievedAt": "2026-11-28T10:00:00Z",
+          "trust": "tool_fact",
+          "availability": "available"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "Markup in text is never rendered; repair removes that block",
+      "verdict": "flag",
+      "codes": ["html_tag_not_allowed"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  },
+  {
+    "caseId": "SHR-PIPE-03",
+    "project": "shared",
+    "fids": ["SF-02", "SF-13"],
+    "intent": "compare",
+    "mechanic": "pipeline",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "compare",
+        "confidence": "high"
+      },
+      "root": "x",
+      "nodes": [
+        {
+          "id": "x",
+          "type": "IFrame",
+          "props": {
+            "src": "https://evil.example"
+          }
+        }
+      ],
+      "sources": [],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "An unknown component cannot be repaired into anything; fall back",
+      "verdict": "reject",
+      "codes": ["unknown_component"]
+    },
+    "source": "hand-written (Phase 4 harness)"
+  }
+]
