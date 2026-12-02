@@ -32,5 +32,5 @@ item (Vercel cold start) is not tested, because deploying needs the owner's go-a
 ## Not covered (owner decisions or later phases)
 
 - Real provider packages (`@ai-sdk/anthropic`, …), keys and any live call: Stage B / live approval.
-- Vercel deployment, cold start, streaming duration: needs a preview deploy (the current Vercel project still
-  points at the removed Race app).
+- Vercel deployment, cold start, streaming duration: needs a preview deploy. The old `race-engineering` Vercel
+  project and its domain were deleted by the owner on 2026-12-02; no Vercel project is connected to this repo yet.
