@@ -17,7 +17,7 @@ export const Default: Story = {
         <Button variant="outline">Show data coverage</Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="text-sm text-muted-foreground">
-        Lap 3 covers 0–4,300 m with no gaps over 10 m.
+        12 of 14 facts have a source; 2 are marked unknown.
       </CollapsibleContent>
     </Collapsible>
   ),

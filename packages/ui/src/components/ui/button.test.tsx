@@ -4,8 +4,8 @@ import { Button } from './button';
 
 describe('Button', () => {
   it('renders a button with the default variant classes', () => {
-    render(<Button>Compare laps</Button>);
-    const button = screen.getByRole('button', { name: 'Compare laps' });
+    render(<Button>Compare works</Button>);
+    const button = screen.getByRole('button', { name: 'Compare works' });
     expect(button.className).toContain('bg-primary');
   });
 

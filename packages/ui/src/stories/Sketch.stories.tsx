@@ -37,10 +37,10 @@ export const Panels: Story = {
 export const Stats: Story = {
   render: () => (
     <div className="grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
-      <Stat label="Lap 2" value="1:19.328" />
-      <Stat label="Lap 3" value="1:19.997" />
-      <Stat label="Delta" value="+0.669" tone="loss" />
-      <Stat label="Best sector" value="−0.120" tone="gain" />
+      <Stat label="Works" value="24" />
+      <Stat label="Creatives" value="9" />
+      <Stat label="Unsourced" value="2" tone="loss" />
+      <Stat label="Documented links" value="7" tone="gain" />
     </div>
   ),
 };
@@ -48,14 +48,14 @@ export const Stats: Story = {
 export const Annotations: Story = {
   render: () => (
     <div className="flex max-w-md flex-col gap-5">
-      <Annotation index={1} title="T12 area · 0.267 s lost" leader>
-        Minimum speed 2 km/h lower (124 vs 126 km/h).
+      <Annotation index={1} title="Material · documented" leader>
+        Both pieces use a single bent frame; dates come from museum records.
       </Annotation>
-      <Annotation index={2} title="T8–T11 · 0.265 s lost" leader>
-        Exit speed 6 km/h lower. Linked section, treat as one.
+      <Annotation index={2} title="Teaching link · documented" leader>
+        Student and teacher at the same school, recorded in an authority file.
       </Annotation>
-      <Annotation index={3} title="T2 area · 0.201 s lost" leader>
-        Minimum speed 83 vs 95 km/h.
+      <Annotation index={3} title="Shared restraint · thematic" leader>
+        An interpretation, not a recorded influence.
       </Annotation>
     </div>
   ),
@@ -73,17 +73,18 @@ export const SemanticColours: Story = {
       <div className="grid grid-cols-2 gap-4">
         <div
           className="text-gain bg-hatch h-16 border"
-          aria-label="Time gained (hatched)"
+          aria-label="Documented (hatched)"
           role="img"
         />
         <div
           className="text-loss bg-hatch-cross h-16 border"
-          aria-label="Time lost (cross-hatched)"
+          aria-label="Unsupported (cross-hatched)"
           role="img"
         />
       </div>
       <p className="text-muted-foreground text-sm">
-        Gain and loss use colour plus a pattern, so the lap delta still reads in black and white.
+        Positive and negative states use colour plus a pattern, so they still read in black and
+        white.
       </p>
     </div>
   ),
@@ -92,8 +93,8 @@ export const SemanticColours: Story = {
 export const Placeholders: Story = {
   render: () => (
     <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
-      <Placeholder label="Track map" className="h-48" />
-      <Placeholder label="Timing tower" className="h-48" />
+      <Placeholder label="Relation graph" className="h-48" />
+      <Placeholder label="Image unavailable" className="h-48" />
     </div>
   ),
 };
@@ -101,10 +102,10 @@ export const Placeholders: Story = {
 export const ButtonsAndLabels: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      <Eyebrow>Ready for the next session?</Eyebrow>
+      <Eyebrow>Where next?</Eyebrow>
       <div className="flex flex-wrap gap-3">
         <Button variant="outline">
-          Compare laps <ArrowUpRight />
+          Compare works <ArrowUpRight />
         </Button>
         <Button>Ask a follow-up</Button>
         <Button variant="ghost">Open evidence</Button>
@@ -113,7 +114,7 @@ export const ButtonsAndLabels: Story = {
   ),
 };
 
-// A sketch of the lap-comparison screen, composed only from shared components.
+// A sketch of a comparison screen, composed only from shared components.
 const trace = (offset: number) =>
   Array.from({ length: 60 }, (_, i) => {
     const x = (i / 59) * 100;
@@ -122,40 +123,40 @@ const trace = (offset: number) =>
   }).join(' ');
 
 export const SampleScreen: Story = {
-  name: 'Sample screen: lap comparison',
+  name: 'Sample screen: comparison',
   parameters: { layout: 'fullscreen' },
   render: () => (
     <div className="mx-auto max-w-5xl">
       <header className="flex items-center justify-between border-b px-6 py-4">
-        <p className="font-semibold tracking-tight">RACE ENGINEER</p>
+        <p className="font-semibold tracking-tight">PORTFOLIO 27</p>
         <nav className="label-mono flex gap-6">
-          <span>Session</span>
+          <span>Discover</span>
           <span className="underline underline-offset-8">Compare</span>
-          <span className="text-muted-foreground">Strategy</span>
-          <span className="text-muted-foreground">Replay</span>
+          <span className="text-muted-foreground">Connect</span>
+          <span className="text-muted-foreground">Curate</span>
         </nav>
         <Badge variant="outline">Demo mode</Badge>
       </header>
       <div className="grid md:grid-cols-[1fr_2fr]">
         <aside className="flex flex-col gap-6 border-b p-6 md:border-r md:border-b-0">
           <div>
-            <Eyebrow>Session</Eyebrow>
-            <p className="mt-1 text-sm">Mexico City · Race · 3 cars</p>
+            <Eyebrow>Selection</Eyebrow>
+            <p className="mt-1 text-sm">2 subjects · 6 works · sample data</p>
           </div>
           <div className="grid grid-cols-2 gap-6">
-            <Stat label="Lap 2" value="1:19.3" />
-            <Stat label="Lap 3" value="+0.669" tone="loss" />
+            <Stat label="Facts" value="12" />
+            <Stat label="Unknown" value="3" tone="loss" />
           </div>
           <div className="flex flex-col gap-4">
-            <Eyebrow>Where the time went</Eyebrow>
-            <Annotation index={1} title="T12 area · 0.267 s">
-              Min speed 2 km/h lower.
+            <Eyebrow>What differs</Eyebrow>
+            <Annotation index={1} title="Material">
+              Tubular steel vs bent plywood.
             </Annotation>
-            <Annotation index={2} title="T8–T11 · 0.265 s">
-              Exit speed 6 km/h lower.
+            <Annotation index={2} title="Period">
+              1925–1926 vs 1954.
             </Annotation>
-            <Annotation index={3} title="T2 area · 0.201 s">
-              Min speed 83 vs 95 km/h.
+            <Annotation index={3} title="Principle · thematic">
+              Lightness through a single continuous form.
             </Annotation>
           </div>
           <Button variant="outline" className="self-start">
@@ -163,9 +164,9 @@ export const SampleScreen: Story = {
           </Button>
         </aside>
         <main className="flex flex-col gap-6 p-6">
-          <h1 className="text-4xl font-semibold">Lap 2 vs lap 3</h1>
-          <Placeholder label="Track map · time gained / lost" className="h-64" />
-          <LineChartFrame title="Speed · km/h" xLabel="Distance · m" yLabel="0–330">
+          <h1 className="text-4xl font-semibold">Subject A vs subject B</h1>
+          <Placeholder label="Works side by side" className="h-64" />
+          <LineChartFrame title="Works per decade" xLabel="Decade" yLabel="Count">
             <svg
               aria-hidden
               viewBox="0 0 100 100"

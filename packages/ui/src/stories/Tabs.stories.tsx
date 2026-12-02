@@ -11,15 +11,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Tabs defaultValue="debrief" className="max-w-md">
+    <Tabs defaultValue="overview" className="max-w-md">
       <TabsList>
-        <TabsTrigger value="debrief">Debrief</TabsTrigger>
-        <TabsTrigger value="strategy">Strategy</TabsTrigger>
-        <TabsTrigger value="replay">Replay</TabsTrigger>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="works">Works</TabsTrigger>
+        <TabsTrigger value="sources">Sources</TabsTrigger>
       </TabsList>
-      <TabsContent value="debrief">Top 3 areas where time is lost.</TabsContent>
-      <TabsContent value="strategy">Stints, lap-time trends and stops.</TabsContent>
-      <TabsContent value="replay">Lap-by-lap timing tower with radio calls.</TabsContent>
+      <TabsContent value="overview">A short, sourced summary.</TabsContent>
+      <TabsContent value="works">Works with their rights labels.</TabsContent>
+      <TabsContent value="sources">Every source behind the facts shown.</TabsContent>
     </Tabs>
   ),
 };

@@ -25,7 +25,7 @@ AI proposes composition, never executable code. Deterministic tools own facts an
 
 ## Shared packages
 
-Existing: config, ui, ai-core, telemetry (legacy only).
+Existing: config, ui, ai-core. Race Engineering and telemetry were removed (SIE-142).
 Planned: genui (registry, validation, stream and event contracts), server-core (security, session, atomic caps).
 Build the first vertical slice in Mosaic and extract reusable code after proving the integration.
 
