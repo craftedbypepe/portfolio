@@ -45,7 +45,7 @@ const event = (sessionId: string, revision: number, eventId: string) => ({
 
 describe.skipIf(!REDIS_URL)('UpstashSurfaceStateStore on real Redis (runs in CI)', () => {
   it('enforces monotonic revisions, session scoping and replay protection', async () => {
-    resp ??= await RespClient.connect(REDIS_URL as string);
+    resp ??= await RespClient.connect(REDIS_URL as string, 2);
     await resp.send(['FLUSHDB']);
     const store = new SurfaceStore(
       createRuntime().registry,

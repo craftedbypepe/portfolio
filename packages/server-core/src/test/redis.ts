@@ -47,14 +47,20 @@ export class RespClient {
       }
     });
   }
-  static connect(url: string): Promise<RespClient> {
+  /**
+   * Connects and selects `db`. Test files run in parallel, so each must use its own database: a shared one
+   * lets one file's FLUSHDB wipe another's keys mid-test.
+   */
+  static async connect(url: string, db: number): Promise<RespClient> {
     const u = new URL(url);
-    return new Promise((resolve, reject) => {
+    const client = await new Promise<RespClient>((resolve, reject) => {
       const s = createConnection({ host: u.hostname, port: Number(u.port || 6379) }, () =>
         resolve(new RespClient(s)),
       );
       s.once('error', reject);
     });
+    await client.send(['SELECT', db]);
+    return client;
   }
   send(cmd: (string | number)[]): Promise<Reply> {
     const parts = cmd.map(String);

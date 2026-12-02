@@ -24,7 +24,7 @@ if (REDIS_URL)
   implementations.push([
     'upstash (Lua on real Redis)',
     async () => {
-      resp ??= await RespClient.connect(REDIS_URL);
+      resp ??= await RespClient.connect(REDIS_URL, 1);
       await resp.send(['FLUSHDB']);
       return new UpstashCostLedger(
         upstashClient('https://fake-upstash.test', 'test-token', upstashFetch(resp)),
