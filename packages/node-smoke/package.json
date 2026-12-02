@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@portfolio/ai-core": "workspace:*",
+    "@portfolio/demo": "workspace:*",
     "@portfolio/genui": "workspace:*",
     "@portfolio/ui": "workspace:*",
     "react": "^19.3.1",

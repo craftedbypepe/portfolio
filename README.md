@@ -30,6 +30,7 @@ packages/genui/         Generative UI runtime: registry, validation, NDJSON stre
 packages/evals/         Eval harness: case contract, FE mechanics, scorecards, agreement, replication
 packages/server-core/   Server-only: atomic cost caps, limits, sessions, replay, Turnstile, safe URLs
 packages/agent/         Mastra + AI SDK orchestration bridged to genui NDJSON inside Express
+packages/demo/          Recorded demo mode: versioned NDJSON fixtures, playback, expiry, mode label
 packages/ai-core/       Model tiering and demo-mode request keys
 packages/node-smoke/    Imports every built shared package from plain Node (CI guard)
 ```
@@ -42,6 +43,7 @@ Use Bun 1.3.10 (the root manifest pin).
 
 ```sh
 bun install --frozen-lockfile
+bun run fixtures:check   # recorded demo fixtures: integrity and expiry
 bun run dev
 bun run build
 bun run test
