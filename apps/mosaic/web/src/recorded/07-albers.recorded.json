@@ -1,0 +1,24 @@
+{
+  "format": "p27-recorded/1",
+  "key": "626f47a65e66acf5",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "mosaic-compose-v0",
+    "payload": {
+      "focus": null,
+      "selection": [],
+      "theme": null
+    },
+    "question": "Albers"
+  },
+  "mode": "recorded",
+  "recordedAt": "2026-12-01",
+  "expiresAt": "2027-03-01",
+  "generator": {
+    "kind": "scripted",
+    "note": "Mosaic Phase 4 harness: Mastra tool loop with the deterministic stand-in composer over the fixture fact set. Not model output."
+  },
+  "provenance": [],
+  "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"clarify\",\"confidence\":\"high\"},\"root\":\"clarify\"}}\n{\"n\":{\"id\":\"clarify\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Albers do you mean?\",\"options\":[{\"id\":\"josef-albers\",\"label\":\"Josef Albers (1888–1976)\"},{\"id\":\"anni-albers\",\"label\":\"Anni Albers (1899–1994)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"a_pick\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify\",\"label\":\"Choose\"}}\n{\"end\":true}\n",
+  "timingMs": [120, 45, 45, 45]
+}

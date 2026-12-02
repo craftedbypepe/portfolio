@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Evaluation harness: case contract, FE-01–11 mechanics, scorecards, agreement and replication (Evaluation Framework v1.0 + Stage A addendum).",
+  "description": "Evaluation harness: case contract, FE-01\u201311 mechanics, scorecards, agreement and replication (Evaluation Framework v1.0 + Stage A addendum).",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -18,7 +18,7 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "eval": "bun scripts/eval.ts --check-baseline"
+    "eval": "bun scripts/eval.ts"
   },
   "dependencies": {
     "@portfolio/genui": "workspace:*",

@@ -1,0 +1,37 @@
+{
+  "format": "p27-recorded/1",
+  "key": "cbbc67ca3d893a71",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "mosaic-compose-v0",
+    "payload": {
+      "focus": "breuer",
+      "selection": [],
+      "theme": null
+    },
+    "question": "Compare with Japanese furniture"
+  },
+  "mode": "recorded",
+  "recordedAt": "2026-12-01",
+  "expiresAt": "2027-03-01",
+  "generator": {
+    "kind": "scripted",
+    "note": "Mosaic Phase 4 harness: Mastra tool loop with the deterministic stand-in composer over the fixture fact set. Not model output."
+  },
+  "provenance": [
+    {
+      "sourceId": "src_fx_works",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    },
+    {
+      "sourceId": "src_fx_japan",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    }
+  ],
+  "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":3,\"intent\":{\"label\":\"compare\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_works\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_japan\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"cmp\",\"works_a\",\"works_b\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"Comparison\",\"props\":{\"title\":\"Marcel Breuer vs Japanese furniture\",\"subjects\":[{\"id\":\"breuer\",\"label\":\"Marcel Breuer\"},{\"id\":\"japanese-furniture\",\"label\":\"Japanese furniture\"}],\"rows\":[{\"attribute\":\"Works in this set\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"1925–1928\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"1954–1960\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"},{\"attribute\":\"Main materials\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Tubular steel and fabric; Tubular steel, wood and cane\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Moulded plywood; Walnut and hickory\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"works_a\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works · Marcel Breuer\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"works_b\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works · Japanese furniture\",\"works\":[{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"material\":\"Moulded plywood\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"material\":\"Walnut and hickory\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"a\":{\"id\":\"a_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Compare another attribute\"}}\n{\"end\":true}\n",
+  "timingMs": [120, 45, 45, 45, 45, 45, 45, 45, 45]
+}

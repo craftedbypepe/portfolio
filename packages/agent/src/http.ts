@@ -27,9 +27,15 @@ export interface ComposeDeps {
   surfaces: SurfaceStore;
   sessionSecret: string;
   /** The agent for this request. Recorded/mocked in Phase 4; live models need owner approval. */
-  agent: (req: ComposeRequest, previous: UISpec | null) => Agent;
-  /** Builds the model input from the request and the current surface (context for follow-ups). */
-  input: (req: ComposeRequest, previous: UISpec | null) => Parameters<Agent['stream']>[0];
+  agent: (req: ComposeRequest, previous: UISpec | null, sessionId: string) => Agent;
+  /** Builds the model input from the request, the current surface and the session (context for follow-ups). */
+  input: (
+    req: ComposeRequest,
+    previous: UISpec | null,
+    sessionId: string,
+  ) => Parameters<Agent['stream']>[0];
+  /** Called with the authoritative spec after a stream settles (pass or repair), to update session state. */
+  onSettled?: (sessionId: string, req: ComposeRequest, spec: UISpec) => void | Promise<void>;
   maxSteps?: number;
   now?: () => number;
   log?: (event: Record<string, unknown>) => void;
@@ -46,7 +52,9 @@ const fail = (res: Response, status: number, error: string) => res.status(status
 
 export function composeRouter(deps: ComposeDeps): Router {
   const router = express.Router();
-  router.use(express.text({ type: '*/*', limit: '16kb' }));
+  // Read every body as text and parse it ourselves (parseInput). A predicate, not '*/*': Bun's node:http
+  // compatibility layer did not match the wildcard, which left bodies empty.
+  router.use(express.text({ type: () => true, limit: '16kb' }));
 
   router.post('/compose', async (req, res) => {
     const sessionId = sessionOf(deps, req);
@@ -74,8 +82,8 @@ export function composeRouter(deps: ComposeDeps): Router {
 
     const assembler = deps.runtime.assembler();
     for await (let line of composeStream({
-      agent: deps.agent(body, previous),
-      input: deps.input(body, previous),
+      agent: deps.agent(body, previous, sessionId),
+      input: deps.input(body, previous, sessionId),
       signal: ctrl.signal,
       maxSteps: deps.maxSteps ?? MAX_STEPS,
       onEvent: (e) => deps.log?.({ route: 'compose', ...e }),
@@ -91,7 +99,10 @@ export function composeRouter(deps: ComposeDeps): Router {
       surfaceId: body.surfaceId,
       revision,
     });
-    if (settled.outcome !== 'fallback') await deps.surfaces.put(sessionId, settled.spec);
+    if (settled.outcome !== 'fallback') {
+      await deps.surfaces.put(sessionId, settled.spec);
+      await deps.onSettled?.(sessionId, body, settled.spec);
+    }
     deps.log?.({
       route: 'compose',
       outcome: settled.outcome,
