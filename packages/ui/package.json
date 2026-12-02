@@ -19,7 +19,7 @@
     "src/styles"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

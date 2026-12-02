@@ -6,5 +6,5 @@
     },
     "exactOptionalPropertyTypes": false
   },
-  "include": ["src", ".storybook", "vitest.config.ts"]
+  "include": ["src", ".storybook", "vitest.config.ts", "vite.lib.config.ts"]
 }
