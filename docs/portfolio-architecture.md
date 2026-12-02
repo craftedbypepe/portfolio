@@ -1,40 +1,69 @@
 # Portfolio 27 architecture
 
-## Target architecture (conditional planning approval)
+Status as of 2026-12-01: the Phase 4 shared foundation (S1–S6) and the Mosaic technical harness are implemented in
+PRs #8–#15 (SIE-141). Live AI is **off**: no provider package or key exists, and cap amounts are not approved.
 
-Browser: React + React Router + Zustand + shadcn/ui + Tailwind.
-API: Express on Vercel Functions. Agent: Mastra + AI SDK (integration pending).
-Shared runtime: Zod registry, flat UISpec, NDJSON units, cumulative validation, trusted React renderer, typed revision events.
+## Runtime flow
 
 ```mermaid
 flowchart TD
- U[User] --> R[React shell]
- R --> E[Typed events]
- E --> X[Express API]
- X --> M[Mastra and AI SDK]
- M <--> D[Domain tools and source facts]
- M <--> L[Model provider]
- M --> N[NDJSON stream]
- N --> Z[Zod and semantic validation]
- Z --> V[Trusted renderer]
- V --> R
- X --> C[Upstash caps and session state]
+ U[User] --> W[React app: React Router + Zustand + sketch theme]
+ W -->|local filter/sort/back: no agent call| W
+ W -->|recorded mode| F[demo: versioned NDJSON fixtures]
+ W -->|live mode, not enabled| X[Express API]
+ X --> S[server-core: session, Turnstile, rate and concurrency limits, atomic cost reservation]
+ S --> A[agent: Mastra on AI SDK, bounded tool loop]
+ A <--> T[Domain tools over sourced facts]
+ A --> N[NDJSON units, server-framed]
+ F --> G
+ N --> G[genui: cumulative stream guard, validation, bounded repair, fallback]
+ G --> R[Trusted React renderer]
+ R --> E[Typed events] --> V[SurfaceStore: session, revision, action, payload, replay]
 ```
 
-AI proposes composition, never executable code. Deterministic tools own facts and calculations. Reject unknown components, invalid events and unresolved sources. Preserve last good surface on failure. Local interactions stay local.
+The model proposes composition as data, never code. Tools own facts. Unknown components, unsafe URLs, unsourced facts
+and invalid events are rejected; failures keep the last valid surface.
 
-## Shared packages
+## Packages
 
-Existing: config, ui, ai-core. Race Engineering and telemetry were removed (SIE-142).
-Planned: genui (registry, validation, stream and event contracts), server-core (security, session, atomic caps).
-Build the first vertical slice in Mosaic and extract reusable code after proving the integration.
+| Package                      | Responsibility                                                                                           | Runs in       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- | ------------- |
+| `packages/config`            | TypeScript and ESLint presets (incl. the Mastra `ee/` import ban)                                        | tooling       |
+| `packages/ui`                | shadcn/ui, AI Elements, sketch theme, tokens, Storybook; Vite library build                              | browser, Node |
+| `packages/genui`             | Registry + extensions, UISpec validation, repair, NDJSON stream guard, events, React renderer (`/react`) | browser, Node |
+| `packages/evals`             | Case contract, FE mechanics, scorecards, agreement, packets, replication, `runSuite`                     | Node          |
+| `packages/server-core`       | Atomic layered cost ledger (Upstash Lua), LiveGate, limits, sessions, Turnstile, safe URLs, env config   | server only   |
+| `packages/agent`             | Mastra + AI SDK bridged to NDJSON; Express compose/events router; scripted models (`/testing`)           | server only   |
+| `packages/demo`              | Recorded fixtures: format, integrity, playback, expiry; `ModeBadge` (`/react`)                           | browser, Node |
+| `packages/ai-core`           | `MODELS` tiering, `demoKey`, `stableStringify`                                                           | browser, Node |
+| `packages/node-smoke`        | Imports built packages from plain Node (CI guard)                                                        | CI            |
+| `apps/mosaic/{core,api,web}` | First consumer: domain contracts, harness API, harness web app                                           | —             |
 
-## Validation gates
+Each future product follows the Mosaic shape: `apps/<product>/core` (domain contracts, tools, registry extensions,
+eval suite), `api` (Express + agent) and `web` (React app). Shared code is extracted only after a second consumer
+needs it.
 
-- Verify lockfile and ESM packaging; run browser/Node parity.
-- Validate Mastra and AI SDK transport on recorded fixtures.
-- Test atomic caps and replay protection before live AI.
-- Live-model evaluation requires separate budget approval.
-- Accessibility, source licensing and hosting eligibility must be resolved before applicable release gates.
+## Validation gates (status)
 
-OpenUI, A2UI and AG-UI are not required dependencies. No shared database or authentication platform planned for v1.
+| Gate                                             | Status                                                                 |
+| ------------------------------------------------ | ---------------------------------------------------------------------- |
+| Lockfile and ESM packaging; Node parity          | Done (S1; node-smoke in CI)                                            |
+| Mastra + AI SDK transport on recorded fixtures   | Done (S2 spike); Vercel cold start untested                            |
+| Atomic caps and replay protection before live AI | Done in code and on real Redis in CI; amounts unapproved               |
+| Live-model evaluation                            | Not authorised (Stage B)                                               |
+| Accessibility                                    | axe in CI on the Mosaic harness at 4 viewports; screen reader untested |
+| Source licensing, hosting eligibility            | Owner decisions pending (G1)                                           |
+
+## Environment variables (server only; never in git)
+
+| Variable                                                                      | Used by       | Notes                                                   |
+| ----------------------------------------------------------------------------- | ------------- | ------------------------------------------------------- |
+| `LIVE_AI_ENABLED`                                                             | server-core   | `true` requests live mode; still needs everything below |
+| `SESSION_SECRET`                                                              | server-core   | ≥ 32 characters                                         |
+| `TURNSTILE_SECRET_KEY`                                                        | server-core   | Cloudflare Turnstile server key                         |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` (or `KV_REST_API_URL` / `_TOKEN`)         | server-core   | counters, ledger, surfaces                              |
+| `COST_CAP_APP_DAY_USD`, `COST_CAP_APP_MONTH_USD`, `COST_CAP_GLOBAL_MONTH_USD` | server-core   | **No defaults.** All three or live stays off            |
+| `REDIS_URL`                                                                   | tests only    | real-Redis Lua tests (CI service container)             |
+| `CHROME_PATH`                                                                 | browser smoke | optional override                                       |
+
+OpenUI, A2UI, AG-UI and CopilotKit are not dependencies. No shared database or authentication platform in v1.
