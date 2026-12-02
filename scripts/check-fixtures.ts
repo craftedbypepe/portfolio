@@ -2,7 +2,7 @@
 // Fails on any integrity problem or expired fixture; warns about fixtures expiring within 30 days.
 // Each app also validates its fixtures against its own registry in its tests.
 //   bun scripts/check-fixtures.ts [--now 2026-12-01]
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { checkFixture, fixtureStatus } from '@portfolio/demo';
 
@@ -19,7 +19,8 @@ const walk = (dir: string) => {
     else if (e.name.endsWith('.recorded.json')) found.push(p);
   }
 };
-for (const top of ['apps', 'packages']) walk(join(root, top));
+// `apps/` may not exist at all (git keeps no empty folders), so skip missing roots.
+for (const top of ['apps', 'packages']) if (existsSync(join(root, top))) walk(join(root, top));
 
 let failed = 0;
 for (const file of found.sort()) {
