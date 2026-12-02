@@ -27,6 +27,7 @@ See [architecture](docs/portfolio-architecture.md) and [agent instructions](AGEN
 packages/config/        Shared tooling presets
 packages/ui/            Design system and Storybook
 packages/ai-core/       Model tiering and demo-mode request keys
+packages/node-smoke/    Imports every built shared package from plain Node (CI guard)
 ```
 
 Planned: one web/API pair per active product, plus shared generative UI and server-core packages. These are target boundaries, not claims of completed scaffolding.
