@@ -1,0 +1,37 @@
+{
+  "name": "@portfolio/mosaic-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mosaic domain contracts for the Phase 4 harness: fact schemas, registry extensions, deterministic tools, router, composer and the signature journey.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "eval": "bun scripts/eval.ts"
+  },
+  "dependencies": {
+    "@portfolio/ai-core": "workspace:*",
+    "@portfolio/evals": "workspace:*",
+    "@portfolio/genui": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@portfolio/config": "workspace:*",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

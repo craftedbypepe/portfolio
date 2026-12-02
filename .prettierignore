@@ -4,4 +4,4 @@ dist
 storybook-static
 coverage
 bun.lock
-apps/*/web/public/data
+packages/*/src/test/parity.json

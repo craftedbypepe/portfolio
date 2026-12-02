@@ -4,7 +4,7 @@ import { Button } from '../components/ui/button';
 const meta = {
   title: 'Components/Button',
   component: Button,
-  args: { children: 'Compare laps' },
+  args: { children: 'Compare works' },
   argTypes: {
     variant: {
       control: 'select',

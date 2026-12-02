@@ -65,7 +65,7 @@ const toneClass: Record<NonNullable<StatProps['tone']>, string> = {
   warning: 'text-warning',
 };
 
-/** A labelled figure, e.g. "LAP TIME / 1:19.328". */
+/** A labelled figure, e.g. "WORKS / 24". */
 export const Stat = ({ label, value, tone = 'default', className, ...props }: StatProps) => (
   <div className={cn('flex flex-col gap-2', className)} {...props}>
     <Eyebrow className="border-hairline-soft border-b pb-2">{label}</Eyebrow>
@@ -151,7 +151,7 @@ export const Placeholder = ({ label, className, ...props }: PlaceholderProps) =>
 );
 
 export interface LineChartFrameProps extends Omit<ComponentProps<'figure'>, 'title'> {
-  /** Mono title in the top-left corner, e.g. "SPEED · KM/H". */
+  /** Mono title in the top-left corner, e.g. "WORKS · PER DECADE". */
   title: ReactNode;
   xLabel?: ReactNode;
   yLabel?: ReactNode;

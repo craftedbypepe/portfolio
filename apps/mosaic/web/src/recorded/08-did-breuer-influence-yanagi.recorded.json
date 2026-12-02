@@ -1,0 +1,31 @@
+{
+  "format": "p27-recorded/1",
+  "key": "3bf2a21224275c56",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "mosaic-compose-v0",
+    "payload": {
+      "focus": null,
+      "selection": [],
+      "theme": null
+    },
+    "question": "Did Breuer influence Yanagi?"
+  },
+  "mode": "recorded",
+  "recordedAt": "2026-12-01",
+  "expiresAt": "2027-03-01",
+  "generator": {
+    "kind": "scripted",
+    "note": "Mosaic Phase 4 harness: Mastra tool loop with the deterministic stand-in composer over the fixture fact set. Not model output."
+  },
+  "provenance": [
+    {
+      "sourceId": "src_fx_relations",
+      "provider": "Phase 4 fixture",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-01"
+    }
+  ],
+  "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":2,\"intent\":{\"label\":\"connect\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_relations\",\"tool\":\"mosaic_facts\",\"title\":\"Fixture: documented relationship records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"note\",\"relations\"]}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"No documented link between Marcel Breuer and Sori Yanagi was found in our sources.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"relations\",\"type\":\"RelationList\",\"props\":{\"title\":\"Marcel Breuer and Sori Yanagi\",\"relations\":[],\"emptyText\":\"No documented link found in our sources.\"}}}\n{\"end\":true}\n",
+  "timingMs": [120, 45, 45, 45, 45, 45]
+}

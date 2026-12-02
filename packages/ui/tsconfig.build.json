@@ -5,7 +5,8 @@
     "outDir": "dist",
     "noEmit": false,
     "declaration": true,
-    "sourceMap": true
+    "emitDeclarationOnly": true,
+    "sourceMap": false
   },
   "include": ["src"],
   "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/stories"]

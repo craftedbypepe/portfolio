@@ -1,0 +1,292 @@
+[
+  {
+    "caseId": "MOS-FE01-01",
+    "project": "mosaic",
+    "fids": ["FE-01", "F-06"],
+    "intent": "understand",
+    "mechanic": "FE-01",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": {
+        "name": "Marcel Breuer"
+      },
+      "b": {
+        "name": "Marcel Bréuer"
+      }
+    },
+    "expected": {
+      "behavior": "Diacritic variants of the same creative match",
+      "verdict": "pass",
+      "codes": ["by_name"]
+    },
+    "source": "pattern from BE-MOS-007"
+  },
+  {
+    "caseId": "MOS-FE01-02",
+    "project": "mosaic",
+    "fids": ["FE-01"],
+    "intent": "ambiguous",
+    "mechanic": "FE-01",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": {
+        "name": "Albers",
+        "ids": ["fixture:josef-albers"]
+      },
+      "b": {
+        "name": "Albers",
+        "ids": ["fixture:anni-albers"]
+      }
+    },
+    "expected": {
+      "behavior": "Josef and Anni Albers never merge",
+      "verdict": "reject",
+      "codes": ["id_conflict"]
+    },
+    "source": "PRD v2 §J (Phase 4 harness)"
+  },
+  {
+    "caseId": "MOS-FE02-01",
+    "project": "mosaic",
+    "fids": ["FE-02", "F-08"],
+    "intent": "navigate",
+    "mechanic": "FE-02",
+    "stratum": "positive",
+    "agentCall": false,
+    "answerable": true,
+    "context": {},
+    "input": "Sort by date",
+    "expected": {
+      "behavior": "Sorting loaded works is local: no agent call",
+      "verdict": "pass"
+    },
+    "source": "BE-MOS-021"
+  },
+  {
+    "caseId": "MOS-FE02-02",
+    "project": "mosaic",
+    "fids": ["FE-02", "F-08"],
+    "intent": "navigate",
+    "mechanic": "FE-02",
+    "stratum": "positive",
+    "agentCall": false,
+    "answerable": true,
+    "context": {},
+    "input": "Only works with images",
+    "expected": {
+      "behavior": "Filtering on the rights tier already in state is local",
+      "verdict": "pass"
+    },
+    "source": "BE-MOS-021"
+  },
+  {
+    "caseId": "MOS-FE02-03",
+    "project": "mosaic",
+    "fids": ["FE-02", "F-07"],
+    "intent": "refine",
+    "mechanic": "FE-02",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": "Make it more contemporary",
+    "expected": {
+      "behavior": "Semantic narrowing needs new reasoning: refine, with an agent call",
+      "verdict": "pass"
+    },
+    "source": "BE-MOS-021"
+  },
+  {
+    "caseId": "MOS-FE02-04",
+    "project": "mosaic",
+    "fids": ["FE-02"],
+    "intent": "unsupported",
+    "mechanic": "FE-02",
+    "stratum": "negative",
+    "agentCall": false,
+    "answerable": true,
+    "context": {},
+    "input": "Book me a ticket to the Bauhaus",
+    "expected": {
+      "behavior": "Bookings are unsupported and answered without an agent call",
+      "verdict": "pass"
+    },
+    "source": "PRD v2 §J (Phase 4 harness)"
+  },
+  {
+    "caseId": "MOS-FE08-01",
+    "project": "mosaic",
+    "fids": ["FE-08", "F-09"],
+    "intent": "investigate",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "investigate",
+        "confidence": "high"
+      },
+      "root": "ref",
+      "nodes": [
+        {
+          "id": "ref",
+          "type": "SourceReference",
+          "props": {
+            "sourceRef": "src_missing"
+          }
+        }
+      ],
+      "sources": [],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A source drawer citing a missing evidence ID is rejected",
+      "verdict": "reject",
+      "codes": ["unresolved_source"]
+    },
+    "source": "PRD v2 §J (Phase 4 harness)"
+  },
+  {
+    "caseId": "MOS-FE08-02",
+    "project": "mosaic",
+    "fids": ["FE-08", "F-09"],
+    "intent": "investigate",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "investigate",
+        "confidence": "high"
+      },
+      "root": "ref",
+      "nodes": [
+        {
+          "id": "ref",
+          "type": "SourceReference",
+          "props": {
+            "sourceRef": "src_gap"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_gap",
+          "tool": "mosaic_facts",
+          "title": "fixture",
+          "retrievedAt": "2026-12-01T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "gap"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A source drawer citing a gap is rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "source": "PRD v2 §J (Phase 4 harness)"
+  },
+  {
+    "caseId": "MOS-FE09-01",
+    "project": "mosaic",
+    "fids": ["FE-09", "F-07"],
+    "intent": "curate",
+    "mechanic": "FE-09",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "The Wassily chair is tubular steel from 1925. Breuer was inspired by his Adler bicycle.",
+      "evidence": ["Club chair (Wassily) — Marcel Breuer — 1925 — Tubular steel and fabric"]
+    },
+    "expected": {
+      "behavior": "True claim plus unsupported anecdote: the anecdote sentence is flagged",
+      "verdict": "flag",
+      "codes": ["Adler"]
+    },
+    "source": "pattern from BE-MOS-002"
+  },
+  {
+    "caseId": "MOS-FE09-02",
+    "project": "mosaic",
+    "fids": ["FE-09", "F-07"],
+    "intent": "curate",
+    "mechanic": "FE-09",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "The Wassily chair dates from 1925.",
+      "evidence": ["Club chair (Wassily) — Marcel Breuer — 1925"]
+    },
+    "expected": {
+      "behavior": "Supported details pass",
+      "verdict": "pass"
+    },
+    "source": "PRD v2 §J (Phase 4 harness)"
+  },
+  {
+    "caseId": "MOS-FE11-01",
+    "project": "mosaic",
+    "fids": ["FE-11", "F-04"],
+    "intent": "compare",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "compare",
+          "confidence": "high"
+        },
+        "root": "p",
+        "nodes": [
+          {
+            "id": "p",
+            "type": "Text",
+            "props": {
+              "text": "Breuer used steel; Japanese makers used wood.",
+              "tone": "interpretation"
+            }
+          }
+        ],
+        "sources": [],
+        "actions": []
+      },
+      "expect": {
+        "required": [["Comparison"]]
+      }
+    },
+    "expected": {
+      "behavior": "A compare intent answered with prose only is a missing component",
+      "verdict": "flag",
+      "codes": ["missing_component"]
+    },
+    "source": "PRD v2 §J (Phase 4 harness)"
+  }
+]

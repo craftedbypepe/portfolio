@@ -22,6 +22,7 @@ SOFTWARE.
 
 ---
 
-This licence covers the source code in this repository. It does not cover the
-session data in apps/race-engineering/web/public/data, which has its own
-licence notice in that folder.
+This licence covers the source code in this repository. Third-party data and
+assets keep their own terms; see THIRD_PARTY.md. Earlier commits contain
+Race Engineering session data under its own licence notice (see the
+historical note in THIRD_PARTY.md); that data is not part of the current tree.

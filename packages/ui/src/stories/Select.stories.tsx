@@ -17,14 +17,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Select defaultValue="3">
-      <SelectTrigger className="w-48" aria-label="Reference lap">
-        <SelectValue placeholder="Reference lap" />
+    <Select defaultValue="date">
+      <SelectTrigger className="w-48" aria-label="Sort by">
+        <SelectValue placeholder="Sort by" />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="2">Lap 2 · 1:18.123</SelectItem>
-        <SelectItem value="3">Lap 3 · 1:18.792</SelectItem>
-        <SelectItem value="4">Lap 4 · 1:19.709</SelectItem>
+        <SelectItem value="date">Date</SelectItem>
+        <SelectItem value="maker">Maker</SelectItem>
+        <SelectItem value="material">Material</SelectItem>
       </SelectContent>
     </Select>
   ),

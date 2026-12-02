@@ -18,12 +18,7 @@
     "build": "tsc -p tsconfig.build.json",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run",
-    "eval": "bun scripts/eval.ts --check-baseline",
-    "eval:live": "bun scripts/eval.ts --live"
-  },
-  "dependencies": {
-    "zod": "^4.6.7"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@portfolio/config": "workspace:*",
