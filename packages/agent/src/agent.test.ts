@@ -14,7 +14,7 @@ import express from 'express';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { composeRouter, decide, STREAM_ERRORS } from './index.js';
+import { composeRouter, composeStream, decide, STREAM_ERRORS, type TokenUsage } from './index.js';
 import { scriptedModel, type ScriptedStep } from './testing.js';
 
 const SECRET = 's'.repeat(40);
@@ -258,5 +258,37 @@ describe('SF-06 Mastra + AI SDK + Express + genui', () => {
       code: 'duplicate_event',
     });
     expect((await post({ ...event, sessionId: 'ses_someoneelse99' })).status).toBe(403);
+  });
+
+  it('Stage B: reports token usage over all steps and passes fixed model settings to every call', async () => {
+    const scripted = scriptedModel([
+      { toolCalls: [{ name: 'lookup_work', input: { id: 'w1' } }] },
+      { text: answerText },
+    ]);
+    const agent = new Agent({
+      id: 'composer',
+      name: 'composer',
+      instructions: 'Compose UI as NDJSON units.',
+      model: scripted.model,
+      tools: { lookup_work: lookupWork },
+    });
+    let usage: TokenUsage | null | undefined;
+    for await (const _ of composeStream({
+      agent,
+      input: 'Tell me about the chair',
+      signal: new AbortController().signal,
+      modelSettings: { maxOutputTokens: 300, maxRetries: 0 },
+      onEvent: (e) => {
+        if (e.type === 'finish') usage = e.usage;
+      },
+    }));
+    // Scripted usage: 10 output tokens for the tool step, one per character for the text step.
+    expect(usage).toEqual({
+      inputTokens: 0,
+      outputTokens: 10 + answerText.length,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+    });
+    expect(scripted.model.doStreamCalls.map((c) => c.maxOutputTokens)).toEqual([300, 300]);
   });
 });
