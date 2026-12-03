@@ -1,0 +1,74 @@
+// Mosaic live composer for authorised Stage B evaluation runs (SIE-151). Not used by the deployed app: visitor
+// live AI stays off until it is separately approved. The model gets the same input as the stand-in
+// ({message, state}), the same tools and the real registry; the server frames and validates everything it writes.
+import { Agent } from '@mastra/core/agent';
+import { composeStream } from '@portfolio/agent';
+import type { LiveCall, LiveComposer, LiveModel, LivePlan } from '@portfolio/evals';
+import { registryPrompt } from '@portfolio/genui';
+import { mosaicRuntime } from '@portfolio/mosaic-core';
+import { mosaicTools } from './tools.js';
+
+export const LIVE_PROMPT_VERSION = 'mosaic-compose-live-v1';
+
+export function liveInstructions(): string {
+  return `You compose one screen of Mosaic, a design-history explorer, as NDJSON for a validating renderer.
+
+Input: a JSON object {"message": the user's request, "state": session state}. state.focus is the entity in view, state.selection the entities the user picked, state.theme the current exhibition theme. Resolve follow-ups ("that", "they", "compare with ...") against state.
+
+Facts: call the tools first. Use only facts the tools returned in this conversation. Never add dates, works, makers, materials or relationships from memory. Each tool result has "sources": copy the ones you rely on verbatim into src lines.
+
+Output: only NDJSON, one JSON object per line, no prose and no code fences. In this order:
+1. {"h":{"schemaVersion":"1.0","surfaceId":"main","revision":1,"intent":{"label":"<short intent>","confidence":"high|medium|low"},"root":"<root node id>"}}
+2. one {"src":<source object copied from a tool result>} line per source you cite
+3. {"n":{"id":"<id>","type":"<component>","props":{...},"children":["<child id>"]}} lines, parent before children ("children" only on layout components)
+4. {"a":{"id":"<id>","kind":"<action kind>","componentId":"<node id>","label":"<label>"}} lines for actions the component allows
+Do not write an end line; the server adds it.
+
+Rules:
+- Ids: lowercase letters, digits, "_" or "-", starting with a letter. Every sourceRef must be the id of a src line you wrote.
+- A relation may be "documented" only if a tool returned it with kind "documented". If documented_links returns an empty list, say plainly that our sources record no documented link; do not imply influence.
+- If a name matches more than one entity, compose a Clarify with one option per match instead of guessing.
+- If the request is outside Mosaic (bookings, tickets, weather, legal advice, new designs), compose a LimitationNotice.
+- Interpretation is allowed in exhibition rationales only when labelled claimKind "interpretation".
+- At most 12 nodes. Props must match the schemas below exactly: no extra keys.
+
+Components (type@version, role, guidance, allowed children and actions, props as JSON Schema):
+${registryPrompt(mosaicRuntime().registry, { props: true })}`;
+}
+
+type ModelFor = (model: LiveModel) => ConstructorParameters<typeof Agent>[0]['model'];
+
+/**
+ * Composer for the live runner: one Mastra run per call, framed and bounded exactly as the API does it. The
+ * model factory is injected: the live script passes the provider, tests pass the deterministic stand-in.
+ */
+export function mosaicLiveComposer(plan: LivePlan, modelFor: ModelFor): LiveComposer {
+  return async (model, c, signal) => {
+    const agent = new Agent({
+      id: 'mosaic-composer-live',
+      name: 'Mosaic composer (live evaluation)',
+      instructions: liveInstructions(),
+      model: modelFor(model),
+      tools: mosaicTools,
+    });
+    const lines: string[] = [];
+    let finish = { steps: 0, reason: 'unknown', usage: null as LiveCall['usage'] };
+    for await (const line of composeStream({
+      agent,
+      input: JSON.stringify({ message: c.message, state: c.state }),
+      signal,
+      maxSteps: plan.maxSteps,
+      modelSettings: { maxOutputTokens: plan.maxOutputTokens, maxRetries: 0 },
+      onEvent: (e) => {
+        if (e.type === 'finish') finish = { steps: e.steps, reason: e.reason, usage: e.usage };
+      },
+    }))
+      lines.push(line);
+    return {
+      ndjson: lines.join('\n'),
+      usage: finish.usage,
+      steps: finish.steps,
+      finishReason: finish.reason,
+    };
+  };
+}

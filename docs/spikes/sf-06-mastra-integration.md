@@ -31,6 +31,7 @@ Vercel cold start was measured on 2026-12-02 (item 5b); the 300 s streaming limi
 
 ## Not covered (owner decisions or later phases)
 
-- Real provider packages (`@ai-sdk/anthropic`, …), keys and any live call: Stage B / live approval.
+- Real provider calls: `@ai-sdk/anthropic` 4.0.106 was added on 2026-12-02 behind `@portfolio/agent/live`, for the
+  Stage B evaluation only (SIE-151). The deployed app does not import it. No live call has been made yet.
 - Streaming duration on Vercel: needs live mode. The app is deployed as Vercel project `portfolio-mosaic`
   (recorded mode); the old `race-engineering` project and its domain were deleted by the owner on 2026-12-02.

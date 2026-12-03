@@ -12,6 +12,10 @@
     "./testing": {
       "types": "./dist/testing.d.ts",
       "default": "./dist/testing.js"
+    },
+    "./live": {
+      "types": "./dist/live.d.ts",
+      "default": "./dist/live.js"
     }
   },
   "files": [
@@ -24,7 +28,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "4.0.106",
     "@mastra/core": "1.86.0",
+    "@portfolio/ai-core": "workspace:*",
     "@portfolio/genui": "workspace:*",
     "@portfolio/server-core": "workspace:*",
     "ai": "^7.0.179",
