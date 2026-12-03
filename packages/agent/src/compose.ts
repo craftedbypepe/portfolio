@@ -29,13 +29,34 @@ export interface ComposeOptions {
   input: Parameters<Agent['stream']>[0];
   signal: AbortSignal;
   maxSteps?: number;
+  /** Fixed per-call model settings (Stage B run controls: fixed max output tokens, no silent retries). */
+  modelSettings?: { maxOutputTokens?: number; maxRetries?: number };
   /** Observability hook (SF-16): tool names and outcomes, never arguments or results. */
   onEvent?: (
     e:
       | { type: 'tool'; name: string; ok: boolean }
-      | { type: 'finish'; reason: string; steps: number },
+      | { type: 'finish'; reason: string; steps: number; usage: TokenUsage | null },
   ) => void;
 }
+
+/** Tokens over every step of one run, as the provider reported them. Null when the stream never finished. */
+export interface TokenUsage {
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+}
+
+const usageOf = (u: unknown): TokenUsage | null => {
+  if (!u || typeof u !== 'object') return null;
+  const n = (k: string) => Number((u as Record<string, unknown>)[k] ?? 0) || 0;
+  return {
+    inputTokens: n('inputTokens'),
+    outputTokens: n('outputTokens'),
+    cacheReadTokens: n('cachedInputTokens'),
+    cacheWriteTokens: n('cacheCreationInputTokens'),
+  };
+};
 
 const UNIT_KEYS = new Set(['h', 'src', 'n', 'a']);
 
@@ -45,6 +66,7 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
   let buffer = '';
   let steps = 0;
   let finishReason = 'unknown';
+  let usage: TokenUsage | null = null;
   const accept = (line: string): string | null => {
     const t = line.trim();
     if (!t || t.length > MAX_LINE) return null;
@@ -59,7 +81,11 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
 
   let output: Awaited<ReturnType<Agent['stream']>>;
   try {
-    output = await opts.agent.stream(opts.input, { maxSteps, abortSignal: opts.signal });
+    output = await opts.agent.stream(opts.input, {
+      maxSteps,
+      abortSignal: opts.signal,
+      ...(opts.modelSettings ? { modelSettings: opts.modelSettings } : {}),
+    });
   } catch {
     yield JSON.stringify({ err: streamError(opts.signal.aborted ? 'cancelled' : 'model_error') });
     return;
@@ -102,6 +128,8 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
         case 'finish': {
           const step = chunk.payload?.['stepResult'] as { reason?: string } | undefined;
           finishReason = step?.reason ?? 'unknown';
+          // Mastra's final `finish` carries the usage summed over every step.
+          usage = usageOf((chunk.payload?.['output'] as { usage?: unknown } | undefined)?.usage);
           break;
         }
       }
@@ -113,7 +141,7 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
 
   const tail = accept(buffer);
   if (tail) yield tail;
-  opts.onEvent?.({ type: 'finish', reason: finishReason, steps });
+  opts.onEvent?.({ type: 'finish', reason: finishReason, steps, usage });
   if (opts.signal.aborted) yield JSON.stringify({ err: streamError('cancelled') });
   else if (finishReason === 'stop') yield JSON.stringify({ end: true });
   else if (finishReason === 'tool-calls' && steps >= maxSteps)

@@ -33,9 +33,28 @@ rights questions arise in Phase 4.
 - Browser: axe 0 violations after every step, no horizontal overflow, focus on new heading, at 390×844, 834×1194,
   1280×800 and 1536×960.
 
+### Stage B live evaluation (approved 2026-12-02, SIE-151; not run yet)
+
+The pilot plan is `apps/mosaic/core/evals/live/mosaic-pilot.plan.json`. It has 5 cases (2 of them negatives),
+3 runs each, on Claude Haiku 5.5 and Claude Sonnet 5.5, so 30 calls with a hard ceiling of $2. The live composer
+(`apps/mosaic/api/src/live.ts`, prompt `mosaic-compose-live-v1`) uses the same input, tools, framing and
+validation as the API, and the deployed app never imports it.
+
+```sh
+cd apps/mosaic/api
+bun run eval:live                                    # dry run: plan and worst case, no call, $0
+bun run eval:live --live --confirm mosaic-pilot-2026-12   # real calls; ANTHROPIC_API_KEY in your own shell
+```
+
+Before each call, the run reserves that call's worst-case cost and stops before the ceiling. It charges the cost
+of the tokens the provider reports, and stops if a call costs more than its reservation. Retries are off, and
+output tokens are capped at 3,000. Reports and the spend ledger are written to `evals/live/runs/<planId>/` and
+committed as evidence. A plan refuses to run if the prompt version or the fact set changed, or if it has already
+completed. Without `--live`, nothing is called.
+
 ### Not validated (later phases or owner decisions)
 
-Live model quality (Stage B), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,
+Live model quality (Stage B, approved but not run), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,
 screen-reader testing, performance targets.
 
 ## Architecture

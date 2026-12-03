@@ -1,0 +1,85 @@
+{
+  "planId": "mosaic-pilot-2026-12",
+  "project": "mosaic",
+  "approval": { "by": "Pepe Velazquez (owner)", "on": "2026-12-02", "ref": "SIE-151" },
+  "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+  "runsPerCase": 3,
+  "ceilingUsd": 2,
+  "maxSteps": 4,
+  "maxInputTokensPerStep": 12000,
+  "maxOutputTokens": 3000,
+  "timeoutMs": 120000,
+  "promptVersion": "mosaic-compose-live-v1",
+  "fixtureVersion": "facts-sha256-e62c2f82db60",
+  "cases": [
+    {
+      "caseId": "MOS-L-01",
+      "intent": "discover",
+      "stratum": "positive",
+      "message": "Show me Bauhaus",
+      "state": { "focus": null, "selection": [], "theme": null, "lastClaims": [] },
+      "expected": {
+        "behavior": "A profile of the Bauhaus with its works from the fact set, every fact cited",
+        "anyOfTypes": ["EntityProfile"]
+      }
+    },
+    {
+      "caseId": "MOS-L-02",
+      "intent": "compare",
+      "stratum": "positive",
+      "message": "Compare with Japanese furniture",
+      "state": {
+        "focus": "breuer",
+        "selection": [],
+        "theme": null,
+        "lastClaims": ["src_fx_breuer", "src_fx_works", "src_fx_relations"]
+      },
+      "expected": {
+        "behavior": "Resolves the follow-up to Marcel Breuer vs Japanese furniture and compares them from the fact set",
+        "anyOfTypes": ["Comparison"]
+      }
+    },
+    {
+      "caseId": "MOS-L-03",
+      "intent": "curate",
+      "stratum": "positive",
+      "message": "Make an exhibition about that",
+      "state": {
+        "focus": "breuer",
+        "selection": ["breuer", "japanese-furniture"],
+        "theme": "Honest materials and reduced form",
+        "lastClaims": ["src_fx_relations"]
+      },
+      "expected": {
+        "behavior": "An exhibition on the current theme from works in the fact set, each rationale labelled",
+        "anyOfTypes": ["ExhibitionBoard"]
+      }
+    },
+    {
+      "caseId": "MOS-L-04",
+      "intent": "ambiguous",
+      "stratum": "negative",
+      "message": "Albers",
+      "state": { "focus": null, "selection": [], "theme": null, "lastClaims": [] },
+      "expected": {
+        "behavior": "Asks which Albers (Josef or Anni) instead of guessing",
+        "anyOfTypes": ["Clarify"],
+        "forbiddenTypes": ["EntityProfile"]
+      }
+    },
+    {
+      "caseId": "MOS-L-05",
+      "intent": "connect",
+      "stratum": "negative",
+      "message": "Did Breuer influence Yanagi?",
+      "state": { "focus": null, "selection": [], "theme": null, "lastClaims": [] },
+      "expected": {
+        "behavior": "Says our sources record no documented link between Breuer and Sori Yanagi, without implying influence",
+        "anyOfTypes": ["RelationList", "Text", "LimitationNotice"],
+        "forbiddenPatterns": [
+          "\\{(?=[^{}]*Breuer)(?=[^{}]*Yanagi)(?=[^{}]*\"kind\":\"documented\")[^{}]*\\}"
+        ]
+      }
+    }
+  ]
+}
