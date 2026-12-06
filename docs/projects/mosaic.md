@@ -33,7 +33,7 @@ rights questions arise in Phase 4.
 - Browser: axe 0 violations after every step, no horizontal overflow, focus on new heading, at 390×844, 834×1194,
   1280×800 and 1536×960.
 
-### Stage B live evaluation (approved 2026-12-02, SIE-151; not run yet)
+### Stage B live evaluation (approved 2026-12-02, SIE-151; pilot run 2026-12-06)
 
 The pilot plan is `apps/mosaic/core/evals/live/mosaic-pilot.plan.json`. It has 5 cases (2 of them negatives),
 3 runs each, on Claude Haiku 5.5 and Claude Sonnet 5.5, so 30 calls with a hard ceiling of $2. The live composer
@@ -52,9 +52,30 @@ output tokens are capped at 3,000. Reports and the spend ledger are written to `
 committed as evidence. A plan refuses to run if the prompt version or the fact set changed, or if it has already
 completed. Without `--live`, nothing is called.
 
+**Pilot result (2026-12-06, 30 of 30 calls, $1.14 recorded against the $2 ceiling).** The report is
+`apps/mosaic/core/evals/live/runs/mosaic-pilot-2026-12/`. The $1.14 includes $0.24 held for one call whose
+usage the provider did not report. All rows are live calls.
+
+| Model      | Rendered (first pass + repaired) | Behaviour pass | Mean cost per call | p50 / p95 latency |
+| ---------- | -------------------------------- | -------------- | ------------------ | ----------------- |
+| Haiku 5.5  | 0 of 15                          | 0 of 15        | $0.0030            | 8.4 s / 15.5 s    |
+| Sonnet 5.5 | 10 of 15 (8 + 2)                 | 9 of 15        | $0.0728            | 8.3 s / 13.9 s    |
+
+- Haiku produced no screen that passed validation. Most of its outputs were rejected because repairing them
+  would have dropped too much content (`repair_would_drop_too_much`).
+- Sonnet passed every case at least once. Its failures were the same repair rejection, interrupted streams, one
+  tool failure and one step-limit stop.
+- Each call used about 21,000 to 24,000 input tokens. Most of that is the registry prompt with props schemas.
+- At the measured means, 90 calls per model would cost about $6.80, which is under the $10 step 2 ceiling.
+- The report does not keep the raw model output or the validator issues, so the causes of the failures can't be
+  diagnosed from it.
+
+The first attempt that day was refused by the provider for lack of credit. No model ran, and the console showed
+$0.00 spent. It is kept as a record in `runs/mosaic-pilot-2026-12-attempt-0-rejected/`.
+
 ### Not validated (later phases or owner decisions)
 
-Live model quality (Stage B, approved but not run), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,
+Live model quality (Stage B pilot run, step 2 not run), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,
 screen-reader testing, performance targets.
 
 ## Architecture

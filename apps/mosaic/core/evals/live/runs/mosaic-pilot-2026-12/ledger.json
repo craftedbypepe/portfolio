@@ -1,0 +1,12 @@
+{
+  "planId": "mosaic-pilot-2026-12",
+  "spentMicro": 1137306,
+  "runs": [
+    {
+      "startedAt": "2026-12-06T21:28:33.856Z",
+      "status": "complete",
+      "calls": 30,
+      "spentMicro": 1137306
+    }
+  ]
+}
