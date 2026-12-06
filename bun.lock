@@ -106,6 +106,7 @@
         "@ai-sdk/anthropic": "4.0.106",
         "@mastra/core": "1.86.0",
         "@portfolio/ai-core": "workspace:*",
+        "@portfolio/evals": "workspace:*",
         "@portfolio/genui": "workspace:*",
         "@portfolio/server-core": "workspace:*",
         "ai": "^7.0.179",
