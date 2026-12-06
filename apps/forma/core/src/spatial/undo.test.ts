@@ -60,45 +60,50 @@ const pool: Proposal[] = [
 ];
 
 describe('Stage A undo/redo (UND)', () => {
-  it('UND-01 command-log invariants under random accept/undo/redo (property)', () => {
-    const r = rng(4242);
-    const N = 300;
-    const base = baseline();
-    const h0 = H(base);
-    let bad = 0;
-    let steps = 0;
-    const notes: string[] = [];
-    for (let run = 0; run < N; run++) {
-      const doc = new SpatialDoc(base);
-      for (let k = 0; k < 12; k++) {
-        const x = r.next();
-        if (x < 0.5) {
-          const pv = preview(doc.state, r.pick(pool));
-          if (pv.ok) doc.accept(pv);
-        } else if (x < 0.8) doc.undo();
-        else doc.redo();
-        steps++;
-        const inv1 = H(replay(base, doc.log())) === H(doc.state); // state == replay(baseline, log)
-        const inv2 = doc.state.revision === doc.depth; // linear revision == log depth
-        const inv3 = validate(doc.state).every((i) => i.severity !== 'error'); // no committed state has errors
-        if (!(inv1 && inv2 && inv3)) {
-          bad++;
-          if (notes.length < 2)
-            notes.push(`run ${run} step ${k}: replay=${inv1} rev=${inv2} valid=${inv3}`);
+  // 300 sessions with a replay after every step: about 2 s locally and just over 5 s on CI runners.
+  it(
+    'UND-01 command-log invariants under random accept/undo/redo (property)',
+    { timeout: 30_000 },
+    () => {
+      const r = rng(4242);
+      const N = 300;
+      const base = baseline();
+      const h0 = H(base);
+      let bad = 0;
+      let steps = 0;
+      const notes: string[] = [];
+      for (let run = 0; run < N; run++) {
+        const doc = new SpatialDoc(base);
+        for (let k = 0; k < 12; k++) {
+          const x = r.next();
+          if (x < 0.5) {
+            const pv = preview(doc.state, r.pick(pool));
+            if (pv.ok) doc.accept(pv);
+          } else if (x < 0.8) doc.undo();
+          else doc.redo();
+          steps++;
+          const inv1 = H(replay(base, doc.log())) === H(doc.state); // state == replay(baseline, log)
+          const inv2 = doc.state.revision === doc.depth; // linear revision == log depth
+          const inv3 = validate(doc.state).every((i) => i.severity !== 'error'); // no committed state has errors
+          if (!(inv1 && inv2 && inv3)) {
+            bad++;
+            if (notes.length < 2)
+              notes.push(`run ${run} step ${k}: replay=${inv1} rev=${inv2} valid=${inv3}`);
+          }
         }
+        while (doc.canUndo) doc.undo();
+        if (H(doc.state) !== h0) bad++; // undo all == baseline
       }
-      while (doc.canUndo) doc.undo();
-      if (H(doc.state) !== h0) bad++; // undo all == baseline
-    }
-    row(
-      'UND-01',
-      'after every step of 300 random 12-step sessions: state = replay(baseline, log); revision = log depth; no committed state has validation errors; undo-all returns the exact baseline',
-      'case 11 covers one fixed 3-edit sequence; this checks the invariants for arbitrary interleavings, including split and reverse edits',
-      bad === 0,
-      `${bad} violations in ${steps} steps ${notes.join(' | ')}`,
-      steps,
-    );
-  });
+      row(
+        'UND-01',
+        'after every step of 300 random 12-step sessions: state = replay(baseline, log); revision = log depth; no committed state has validation errors; undo-all returns the exact baseline',
+        'case 11 covers one fixed 3-edit sequence; this checks the invariants for arbitrary interleavings, including split and reverse edits',
+        bad === 0,
+        `${bad} violations in ${steps} steps ${notes.join(' | ')}`,
+        steps,
+      );
+    },
+  );
 
   it('UND-02 redo is invalidated by a new edit (state, not just the flag)', () => {
     const doc = new SpatialDoc(baseline());
