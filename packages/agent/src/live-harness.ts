@@ -138,6 +138,7 @@ export function liveComposer(opts: {
     const lines: string[] = [];
     const text: string[] = [];
     let droppedLines = 0;
+    const toolErrors: { tool: string; message: string }[] = [];
     let finish = { steps: 0, reason: 'unknown', usage: null as LiveCall['usage'] };
     for await (const line of composeStream({
       agent,
@@ -149,6 +150,7 @@ export function liveComposer(opts: {
         text.push(l);
         if (!accepted) droppedLines++;
       },
+      onToolError: (tool, message) => toolErrors.push({ tool, message }),
       onEvent: (e) => {
         if (e.type === 'finish') finish = { steps: e.steps, reason: e.reason, usage: e.usage };
       },
@@ -161,6 +163,7 @@ export function liveComposer(opts: {
       finishReason: finish.reason,
       text: text.join('\n'),
       droppedLines,
+      toolErrors,
     };
   };
 }
