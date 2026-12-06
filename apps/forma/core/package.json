@@ -1,0 +1,30 @@
+{
+  "name": "@portfolio/forma-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Forma domain core: the deterministic spatial engine (canonical state, validation, typed edit commands, undo/redo), ported from the Stage A run.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --testTimeout=30000",
+    "bench": "bun scripts/bench.ts"
+  },
+  "devDependencies": {
+    "@portfolio/config": "workspace:*",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

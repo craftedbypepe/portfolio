@@ -13,6 +13,17 @@
         "typescript": "~6.0.3",
       },
     },
+    "apps/forma/core": {
+      "name": "@portfolio/forma-core",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
     "apps/mosaic/api": {
       "name": "@portfolio/mosaic-api",
       "version": "0.0.0",
@@ -570,6 +581,8 @@
     "@portfolio/demo": ["@portfolio/demo@workspace:packages/demo"],
 
     "@portfolio/evals": ["@portfolio/evals@workspace:packages/evals"],
+
+    "@portfolio/forma-core": ["@portfolio/forma-core@workspace:apps/forma/core"],
 
     "@portfolio/genui": ["@portfolio/genui@workspace:packages/genui"],
 
