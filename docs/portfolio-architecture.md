@@ -38,6 +38,7 @@ and invalid events are rejected; failures keep the last valid surface.
 | `packages/ai-core`           | `MODELS` tiering, `demoKey`, `stableStringify`                                                           | browser, Node |
 | `packages/node-smoke`        | Imports built packages from plain Node (CI guard)                                                        | CI            |
 | `apps/mosaic/{core,api,web}` | First consumer: domain contracts, harness API, harness web app                                           | —             |
+| `apps/forma/core`            | Forma spatial engine (Stage A port, SIE-119); no shared-package dependency, no UI or API yet             | browser, Node |
 
 Each future product follows the Mosaic shape: `apps/<product>/core` (domain contracts, tools, registry extensions,
 eval suite), `api` (Express + agent) and `web` (React app). Shared code is extracted only after a second consumer
