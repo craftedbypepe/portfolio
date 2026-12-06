@@ -60,7 +60,14 @@ describe('Mosaic live composer (stand-in model, $0)', () => {
   it('tool results carry citable sources, and the prompt carries the prop schemas', () => {
     const out = withSources([{ id: 'w', sourceId: 'src_fx_works' }]);
     expect(out.sources).toMatchObject([{ id: 'src_fx_works', trust: 'tool_fact' }]);
-    expect(liveInstructions()).toContain('ExhibitionBoard@0.1.0');
+    expect(liveInstructions()).toContain('- ExhibitionBoard (primary, version 0.1.0):');
     expect(liveInstructions()).toContain('"claimKind"');
+  });
+
+  it('the prompt never shows a type in a form the validator rejects (pilot finding, 2026-12-06)', () => {
+    // A model that copies "Clarify@1.0.0" as a type, or adds a "version" key, loses every node.
+    expect(liveInstructions()).not.toMatch(/\b[A-Z][A-Za-z]+@\d/);
+    expect(liveInstructions()).toContain('without the version');
+    expect(liveInstructions()).toContain('No other keys, such as "version"');
   });
 });

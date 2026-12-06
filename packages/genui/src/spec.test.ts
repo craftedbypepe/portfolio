@@ -340,7 +340,8 @@ describe('registry extensions (SF-08)', () => {
   });
 
   it('describes extensions to the model', () => {
-    expect(registryPrompt(ext.registry)).toContain('EntityProfile@0.1.0 (primary)');
+    expect(registryPrompt(ext.registry)).toContain('- EntityProfile (primary, version 0.1.0):');
+    expect(registryPrompt(ext.registry)).not.toContain('EntityProfile@');
     expect(registryPrompt(ext.registry)).not.toContain('Props:');
   });
 
