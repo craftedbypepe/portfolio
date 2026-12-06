@@ -1,6 +1,7 @@
 // Shared eval CLI behaviour for every suite (shared and per-project): run deterministic cases, write
 // timestamp-free results, print the per-dimension scorecard and compare the SHA-256 with a committed baseline.
-// `--live` always refuses: live-model evaluation (Stage B) needs separate owner approval.
+// `--live` refuses here: deterministic suites never call a model. Live runs go through runLiveSuite (live-cli.ts)
+// with an approved plan.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { negativeShare } from './stats.js';
@@ -18,7 +19,7 @@ export async function runSuite(opts: {
   const args = new Set(opts.argv);
   if (args.has('--live')) {
     console.error(
-      'Live evaluation is not authorised (Stage B needs owner spend approval). Nothing was called.',
+      "Deterministic suites never call a model. Live runs use the project's live script with an approved plan. Nothing was called.",
     );
     return 2;
   }

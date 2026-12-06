@@ -17,13 +17,15 @@
     "lint": "eslint .",
     "test": "vitest run",
     "dev": "bun --watch src/server.ts",
-    "record": "bun scripts/record.ts"
+    "record": "bun scripts/record.ts",
+    "eval:live": "bun scripts/live-eval.ts"
   },
   "dependencies": {
     "@mastra/core": "1.86.0",
     "@portfolio/agent": "workspace:*",
     "@portfolio/ai-core": "workspace:*",
     "@portfolio/demo": "workspace:*",
+    "@portfolio/evals": "workspace:*",
     "@portfolio/genui": "workspace:*",
     "@portfolio/mosaic-core": "workspace:*",
     "@portfolio/server-core": "workspace:*",

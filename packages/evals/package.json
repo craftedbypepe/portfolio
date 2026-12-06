@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Evaluation harness: case contract, FE-01\u201311 mechanics, scorecards, agreement and replication (Evaluation Framework v1.0 + Stage A addendum).",
+  "description": "Evaluation harness: case contract, FE-01–11 mechanics, scorecards, agreement, replication and the Stage B live runner (Evaluation Framework v1.0 + Stage A addendum).",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@portfolio/genui": "workspace:*",
+    "@portfolio/server-core": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {
