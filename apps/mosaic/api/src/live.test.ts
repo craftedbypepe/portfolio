@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { LivePlanSchema, runLive } from '@portfolio/evals';
 import { FACTS, mosaicRuntime } from '@portfolio/mosaic-core';
 import { describe, expect, it } from 'vitest';
-import { liveInstructions, mosaicLiveComposer } from './live.js';
+import { LIVE_PROMPT_VERSION, liveInstructions, mosaicLiveComposer } from './live.js';
 import { standInComposer } from './stand-in.js';
 import { withSources } from './tools.js';
 
@@ -19,6 +19,29 @@ const plan = LivePlanSchema.parse(
 );
 
 describe('Mosaic live composer (stand-in model, $0)', () => {
+  it('the re-pilot plan is approved, on prompt v2, with the same cases and its own $2 ceiling', () => {
+    const repilot = LivePlanSchema.parse(
+      JSON.parse(
+        readFileSync(
+          join(
+            import.meta.dirname,
+            '..',
+            '..',
+            'core',
+            'evals',
+            'live',
+            'mosaic-repilot.plan.json',
+          ),
+          'utf8',
+        ),
+      ),
+    );
+    expect(repilot.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    expect(repilot.approval).toMatchObject({ on: '2026-12-06', ref: 'SIE-151' });
+    expect(repilot.cases).toEqual(plan.cases);
+    expect(repilot.ceilingUsd).toBe(2);
+  });
+
   it('the pilot plan is 5 cases, 2 of them negative, on the approved pair', () => {
     expect(plan.cases).toHaveLength(5);
     expect(plan.cases.filter((c) => c.stratum === 'negative')).toHaveLength(2);
