@@ -4,14 +4,14 @@ A design-led collection of interactive AI product experiences, sharing a trusted
 
 ## Active projects
 
-| Project        | Focus                                               | Implementation status                           |
-| -------------- | --------------------------------------------------- | ----------------------------------------------- |
-| Mosaic         | Creative discovery and design history               | Phase 4 technical harness (recorded, no keys)   |
-| Atelier        | Automotive design atlas                             | Planned                                         |
-| Atria          | London museum discovery and itinerary planning      | Planned                                         |
-| Habitat        | Lifestyle and geographic intelligence               | Planned                                         |
-| Forma          | Sketch-to-3D spatial studio                         | Engine planning; recognition validation pending |
-| Portfolio Site | Adaptive case studies and professional presentation | Planned                                         |
+| Project        | Focus                                               | Implementation status                                     |
+| -------------- | --------------------------------------------------- | --------------------------------------------------------- |
+| Mosaic         | Creative discovery and design history               | Phase 4 technical harness (recorded, no keys)             |
+| Atelier        | Automotive design atlas                             | Planned                                                   |
+| Atria          | London museum discovery and itinerary planning      | Planned                                                   |
+| Habitat        | Lifestyle and geographic intelligence               | Planned                                                   |
+| Forma          | Sketch-to-3D spatial studio                         | Spatial engine ported (no UI or API); recognition blocked |
+| Portfolio Site | Adaptive case studies and professional presentation | Planned                                                   |
 
 Race Engineering was permanently removed from the roadmap and from this repository on 2026-12-01 (SIE-142); it survives only in git history. Tokensmith is experimental and outside the active delivery scope.
 
@@ -27,6 +27,7 @@ See [architecture](docs/portfolio-architecture.md) and [agent instructions](AGEN
 apps/mosaic/core/       Mosaic domain contracts, tools, router, composer, eval suite
 apps/mosaic/api/        Mosaic harness API (Express + Mastra, stand-in composer)
 apps/mosaic/web/        Mosaic harness web app (recorded demo, browser smoke)
+apps/forma/core/        Forma spatial engine: canonical state, validator, edit commands, undo/redo
 packages/config/        Shared tooling presets
 packages/ui/            Design system and Storybook
 packages/genui/         Generative UI runtime: registry, validation, NDJSON stream, events, React renderer
