@@ -291,4 +291,24 @@ describe('SF-06 Mastra + AI SDK + Express + genui', () => {
     });
     expect(scripted.model.doStreamCalls.map((c) => c.maxOutputTokens)).toEqual([300, 300]);
   });
+
+  it('Stage B: hands every model line to onLine, marking the ones the framing dropped', async () => {
+    const scripted = scriptedModel([
+      { text: 'Here is the screen:\n```json\n' + answerText.split('\n')[0] + '\n```\n' },
+    ]);
+    const agent = new Agent({
+      id: 'composer',
+      name: 'composer',
+      instructions: 'Compose UI as NDJSON units.',
+      model: scripted.model,
+    });
+    const seen: [string, boolean][] = [];
+    for await (const _ of composeStream({
+      agent,
+      input: 'Tell me about the chair',
+      signal: new AbortController().signal,
+      onLine: (line, accepted) => seen.push([line, accepted]),
+    }));
+    expect(seen.map(([, ok]) => ok)).toEqual([false, false, true, false]);
+  });
 });
