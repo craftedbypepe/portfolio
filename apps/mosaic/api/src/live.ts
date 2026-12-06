@@ -8,7 +8,9 @@ import { registryPrompt } from '@portfolio/genui';
 import { mosaicRuntime } from '@portfolio/mosaic-core';
 import { mosaicTools } from './tools.js';
 
-export const LIVE_PROMPT_VERSION = 'mosaic-compose-live-v1';
+// v2 (after the 2026-12-06 pilot): bare component types, one JSON object per line, no empty optional props,
+// sourceId → sourceRef spelled out.
+export const LIVE_PROMPT_VERSION = 'mosaic-compose-live-v2';
 
 export function liveInstructions(): string {
   return `You compose one screen of Mosaic, a design-history explorer, as NDJSON for a validating renderer.
@@ -24,6 +26,13 @@ Output: only NDJSON, one JSON object per line, no prose and no code fences. In t
 4. {"a":{"id":"<id>","kind":"<action kind>","componentId":"<node id>","label":"<label>"}} lines for actions the component allows
 Do not write an end line; the server adds it.
 
+Format rules (the validator rejects anything else):
+- Each unit is one JSON object on one line. Never spread an object over several lines, and never wrap output in code fences.
+- "type" is the component name exactly as listed below, without the version: write "Clarify", never the name with "@" and a version number after it.
+- A node has only "id", "type", "props" and, on layout components, "children". No other keys, such as "version".
+- Leave out an optional prop you have no value for. Never send an empty string or an empty list in its place.
+- Tool items carry "sourceId"; put that value in the prop named "sourceRef".
+
 Rules:
 - Ids: lowercase letters, digits, "_" or "-", starting with a letter. Every sourceRef must be the id of a src line you wrote.
 - A relation may be "documented" only if a tool returned it with kind "documented". If documented_links returns an empty list, say plainly that our sources record no documented link; do not imply influence.
@@ -32,7 +41,7 @@ Rules:
 - Interpretation is allowed in exhibition rationales only when labelled claimKind "interpretation".
 - At most 12 nodes. Props must match the schemas below exactly: no extra keys.
 
-Components (type@version, role, guidance, allowed children and actions, props as JSON Schema):
+Components (type, role and version, guidance, allowed children and actions, props as JSON Schema):
 ${registryPrompt(mosaicRuntime().registry, { props: true })}`;
 }
 
@@ -52,6 +61,8 @@ export function mosaicLiveComposer(plan: LivePlan, modelFor: ModelFor): LiveComp
       tools: mosaicTools,
     });
     const lines: string[] = [];
+    const text: string[] = [];
+    let droppedLines = 0;
     let finish = { steps: 0, reason: 'unknown', usage: null as LiveCall['usage'] };
     for await (const line of composeStream({
       agent,
@@ -59,6 +70,10 @@ export function mosaicLiveComposer(plan: LivePlan, modelFor: ModelFor): LiveComp
       signal,
       maxSteps: plan.maxSteps,
       modelSettings: { maxOutputTokens: plan.maxOutputTokens, maxRetries: 0 },
+      onLine: (line, accepted) => {
+        text.push(line);
+        if (!accepted) droppedLines++;
+      },
       onEvent: (e) => {
         if (e.type === 'finish') finish = { steps: e.steps, reason: e.reason, usage: e.usage };
       },
@@ -69,6 +84,8 @@ export function mosaicLiveComposer(plan: LivePlan, modelFor: ModelFor): LiveComp
       usage: finish.usage,
       steps: finish.steps,
       finishReason: finish.reason,
+      text: text.join('\n'),
+      droppedLines,
     };
   };
 }

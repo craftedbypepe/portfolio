@@ -215,6 +215,58 @@ describe('runLive', () => {
     ).toThrow();
   });
 
+  it('stops at the first call that fails before any step (bad key, no credit)', async () => {
+    const composer = vi.fn<LiveComposer>(async () => ({
+      ndjson: '{"err":{"code":"model_error","message":"The composer is unavailable right now."}}',
+      usage: null,
+      steps: 0,
+      finishReason: 'unknown',
+    }));
+    const r = await runLive({ ...base, composer });
+    expect(r.status).toBe('stopped_provider_error');
+    expect(composer).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps what the model wrote and why it failed, so failures can be diagnosed later', async () => {
+    const good = toNdjson(spec('Card'), { end: true });
+    const versioned = good.replace('"type":"Card"', '"type":"Card@1.0.0"');
+    const r = await runLive({
+      ...base,
+      plan: { ...plan, cases: [plan.cases[0]!], models: ['claude-haiku-5-5'], runsPerCase: 1 },
+      composer: async () => ({
+        ndjson: versioned,
+        text: `Sure:\n${versioned}`,
+        droppedLines: 1,
+        usage,
+        steps: 1,
+        finishReason: 'stop',
+      }),
+    });
+    const row = r.rows[0]!;
+    expect(row.problems).toEqual(['fallback: repair_would_drop_too_much']);
+    expect(row.diagnostics.firstPassIssues.map((i) => i.code)).toContain('unknown_component');
+    expect(row.diagnostics.repairs).toContain('drop_unknown_type×1');
+    expect(row.diagnostics.droppedLines).toBe(1);
+    expect(row.output.text).toContain('Card@1.0.0');
+    const md = liveMarkdown(r);
+    expect(md).toContain('## Diagnostics');
+    expect(md).toContain('unknown_component (nodes.0)');
+  });
+
+  it('names a missing header instead of calling it an interrupted stream', async () => {
+    const noHeader = toNdjson(spec('Card'), { end: true })
+      .split('\n')
+      .filter((l) => !l.startsWith('{"h"'))
+      .join('\n');
+    const r = await runLive({
+      ...base,
+      plan: { ...plan, cases: [plan.cases[0]!], models: ['claude-haiku-5-5'], runsPerCase: 1 },
+      composer: async () => ({ ndjson: noHeader, usage, steps: 1, finishReason: 'stop' }),
+    });
+    expect(r.rows[0]?.problems).toEqual(['fallback: no_valid_header']);
+    expect(r.rows[0]?.diagnostics.rejectedLines[0]?.reason).toBe('header_required');
+  });
+
   it('invalid output is a fallback, never a pass', async () => {
     const r = await runLive({
       ...base,

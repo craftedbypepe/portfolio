@@ -73,6 +73,24 @@ usage the provider did not report. All rows are live calls.
 The first attempt that day was refused by the provider for lack of credit. No model ran, and the console showed
 $0.00 spent. It is kept as a record in `runs/mosaic-pilot-2026-12-attempt-0-rejected/`.
 
+**Diagnosis after the pilot (free, no calls).** The pilot report did not keep model output, so the cause of the
+failures is not confirmed. The leading hypothesis, from replaying plausible outputs through the validator, is
+that the v1 prompt listed components as `Type@version` (for example `Clarify@1.0.0`). A model that copies that
+into a node's `type`, or adds a `version` key, loses every node, which gives exactly
+`repair_would_drop_too_much`, including on the short Clarify case. Changes since the pilot:
+
+- The prompt is now `mosaic-compose-live-v2`. Types are listed bare (`Clarify (primary, version 1.0.0)`), and
+  there are explicit format rules: one object per line, no extra node keys, no empty optional props, and
+  `sourceId` goes into `sourceRef`.
+- Reports now keep every model line (including the ones framing dropped), the rejected lines, the first-pass
+  validator issues and the repairs, with a Diagnostics table in the Markdown report.
+- A missing or invalid header is reported as `no_valid_header` instead of `interrupted`.
+- A run stops at the first call that fails before any step (for example a bad key or no credit), instead of
+  spending reservations on calls that would fail the same way.
+
+The completed v1 pilot plan no longer matches the prompt, so it refuses to run. A re-pilot needs a new plan and
+owner approval.
+
 ### Not validated (later phases or owner decisions)
 
 Live model quality (Stage B pilot run, step 2 not run), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,

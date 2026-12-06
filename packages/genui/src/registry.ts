@@ -199,14 +199,16 @@ export const allowsChild = (parent: ComponentDefinition, childType: string): boo
 
 /**
  * Prompt-facing registry summary: what the model is told it may compose. With `props`, each entry also carries
- * its props as JSON Schema (input side), so a live model knows the exact shapes the validator will accept.
+ * its props as JSON Schema (input side), so a live model knows the exact shapes the validator will accept. The
+ * type is written bare, as a node's `type` must be; the version is a separate label, so it is not copied into
+ * the type.
  */
 export function registryPrompt(registry: Registry, opts: { props?: boolean } = {}): string {
   return [...registry.components.values()]
     .map(({ def, schema }) => {
       const children =
         def.children === 'none' ? 'none' : def.children === 'any' ? 'any' : def.children.join('|');
-      const line = `- ${def.type}@${def.version} (${def.role}): ${def.description} Use: ${def.useWhen} Avoid: ${def.avoidWhen} Children: ${children} Actions: ${def.actions.join('|') || 'none'}`;
+      const line = `- ${def.type} (${def.role}, version ${def.version}): ${def.description} Use: ${def.useWhen} Avoid: ${def.avoidWhen} Children: ${children} Actions: ${def.actions.join('|') || 'none'}`;
       if (!opts.props) return line;
       const { $schema: _, ...props } = z.toJSONSchema(schema, {
         unrepresentable: 'any',

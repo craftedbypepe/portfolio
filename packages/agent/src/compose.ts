@@ -31,6 +31,11 @@ export interface ComposeOptions {
   maxSteps?: number;
   /** Fixed per-call model settings (Stage B run controls: fixed max output tokens, no silent retries). */
   modelSettings?: { maxOutputTokens?: number; maxRetries?: number };
+  /**
+   * Evaluation hook: every line the model wrote and whether the framing accepted it. It carries model output,
+   * so it is for Stage B reports only, never for logs.
+   */
+  onLine?: (line: string, accepted: boolean) => void;
   /** Observability hook (SF-16): tool names and outcomes, never arguments or results. */
   onEvent?: (
     e:
@@ -68,6 +73,11 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
   let finishReason = 'unknown';
   let usage: TokenUsage | null = null;
   const accept = (line: string): string | null => {
+    const unit = frame(line);
+    if (line.trim()) opts.onLine?.(line, unit !== null);
+    return unit;
+  };
+  const frame = (line: string): string | null => {
     const t = line.trim();
     if (!t || t.length > MAX_LINE) return null;
     try {

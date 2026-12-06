@@ -3,7 +3,13 @@
 // approved ceiling. The model call itself is injected (`LiveComposer`), so this file never imports a provider
 // and every rule here is tested at $0 with scripted models. Reports are labelled live and only ever hold rows
 // from real calls; recorded or scripted output is never written into them.
-import { settleStream, StreamAssembler, type Registry, type UISpec } from '@portfolio/genui';
+import {
+  settleStream,
+  StreamAssembler,
+  type Issue,
+  type Registry,
+  type UISpec,
+} from '@portfolio/genui';
 import {
   MemoryCostLedger,
   MICRO,
@@ -118,6 +124,10 @@ export interface LiveCall {
   usage: TokenUsage | null;
   steps: number;
   finishReason: string;
+  /** Everything the model wrote as text, including lines the framing dropped. For diagnosis only. */
+  text?: string;
+  /** How many of those lines the framing dropped (prose, fences, multi-line JSON). */
+  droppedLines?: number;
 }
 export type LiveComposer = (
   model: LiveModel,
@@ -145,9 +155,34 @@ export interface LiveRow {
   costMicro: number;
   costKnown: boolean;
   reservedMicro: number;
+  /** Why the output failed or needed repair, so a failure can be diagnosed without another call. */
+  diagnostics: LiveDiagnostics;
+  /** What the model wrote, and what reached the validator after framing. */
+  output: { text: string; ndjson: string };
 }
 
-export type LiveStatus = 'complete' | 'stopped_ceiling' | 'stopped_overrun';
+export interface LiveDiagnostics {
+  /** Lines the stream assembler rejected, with the reason (first 20). */
+  rejectedLines: { line: number; reason: string }[];
+  /** Validator issues on the assembled document before repair (first 20). */
+  firstPassIssues: Issue[];
+  /** Repairs applied, in order. */
+  repairs: string[];
+  /** Lines the model wrote that the server framing dropped (prose, fences, multi-line JSON). */
+  droppedLines: number;
+}
+
+/**
+ * complete: every planned call ran. stopped_ceiling: the next reservation did not fit. stopped_overrun: a call
+ * cost more than its reservation. stopped_provider_error: the provider failed before any step (bad key, no
+ * credit, outage), so further calls would fail the same way.
+ */
+export type LiveStatus =
+  'complete' | 'stopped_ceiling' | 'stopped_overrun' | 'stopped_provider_error';
+
+const MAX_OUTPUT_CHARS = 40_000;
+const clip = (s: string) =>
+  s.length > MAX_OUTPUT_CHARS ? `${s.slice(0, MAX_OUTPUT_CHARS)}\n[clipped]` : s;
 
 export interface LiveReport {
   mode: 'live';
@@ -180,17 +215,30 @@ export function scoreLive(
   c: LiveCase,
   ndjson: string,
   allowedSources: ReadonlySet<string>,
-): Pick<LiveRow, 'outcome' | 'repairs' | 'pass' | 'problems'> {
+): Pick<LiveRow, 'outcome' | 'repairs' | 'pass' | 'problems'> & {
+  diagnostics: Omit<LiveDiagnostics, 'droppedLines'>;
+} {
   const asm = new StreamAssembler(registry);
   for (const line of ndjson.split('\n').filter((l) => l.trim())) asm.push(line);
-  const settled = settleStream(registry, asm.finish(), null, { surfaceId: 'main', revision: 1 });
-  if (settled.outcome === 'fallback')
+  const finished = asm.finish();
+  const settled = settleStream(registry, finished, null, { surfaceId: 'main', revision: 1 });
+  const diagnostics = {
+    rejectedLines: finished.stats.rejected,
+    firstPassIssues: settled.firstPassIssues.slice(0, 20),
+    repairs: settled.repairs,
+  };
+  if (settled.outcome === 'fallback') {
+    // settle reports a missing or invalid header as "interrupted"; name it so the cause is visible.
+    const reason =
+      settled.reason === 'interrupted' && !finished.assembled ? 'no_valid_header' : settled.reason;
     return {
       outcome: 'fallback',
       repairs: settled.repairs.length,
       pass: false,
-      problems: [`fallback: ${settled.reason ?? 'unknown'}`],
+      problems: [`fallback: ${reason ?? 'unknown'}`],
+      diagnostics,
     };
+  }
   const spec = settled.spec as UISpec;
   const types = new Set(spec.nodes.map((n) => n.type));
   const props = JSON.stringify(spec.nodes.map((n) => n.props));
@@ -210,6 +258,7 @@ export function scoreLive(
     repairs: settled.repairs.length,
     pass: problems.length === 0,
     problems,
+    diagnostics,
   };
 }
 
@@ -268,7 +317,13 @@ export async function runLive(opts: LiveRunOptions): Promise<LiveReport> {
         spent += cost;
         const score = call.ndjson
           ? scoreLive(opts.registry, c, call.ndjson, opts.allowedSources)
-          : { outcome: 'error' as const, repairs: 0, pass: false, problems: ['no output'] };
+          : {
+              outcome: 'error' as const,
+              repairs: 0,
+              pass: false,
+              problems: ['no output'],
+              diagnostics: { rejectedLines: [], firstPassIssues: [], repairs: [] },
+            };
         const row: LiveRow = {
           caseId: c.caseId,
           model,
@@ -283,12 +338,19 @@ export async function runLive(opts: LiveRunOptions): Promise<LiveReport> {
           costMicro: cost,
           costKnown: actual !== null,
           reservedMicro: reserved,
+          diagnostics: { ...score.diagnostics, droppedLines: call.droppedLines ?? 0 },
+          output: { text: clip(call.text ?? ''), ndjson: clip(call.ndjson) },
         };
         rows.push(row);
         opts.onRow?.(row, prior + spent);
         // The worst-case estimate was wrong: stop and re-plan rather than trust the remaining headroom.
         if (actual !== null && actual > reserved) {
           status = 'stopped_overrun';
+          break run;
+        }
+        // Nothing ran: the provider refused before the first step. The next call would fail the same way.
+        if (call.usage === null && call.steps === 0) {
+          status = 'stopped_provider_error';
           break run;
         }
       }
@@ -409,6 +471,33 @@ export function liveMarkdown(report: LiveReport): string {
       (r) =>
         `| ${r.caseId} | ${r.model} | ${r.run} | ${r.outcome} | ${r.pass ? 'pass' : '**fail**'} | ${r.problems.join('; ').replace(/\|/g, '/') || '–'} | ${r.latencyMs} | ${r.usage?.inputTokens ?? '?'} | ${r.usage?.outputTokens ?? '?'} | ${usd(r.costMicro)}${r.costKnown ? '' : ' (unknown, held)'} |`,
     ),
+    ...diagnosticsMarkdown(report.rows),
   ];
   return lines.join('\n') + '\n';
+}
+
+const tally = (xs: readonly string[]) => {
+  const counts = new Map<string, number>();
+  for (const x of xs) counts.set(x, (counts.get(x) ?? 0) + 1);
+  return [...counts].map(([k, n]) => (n > 1 ? `${k} ×${n}` : k)).join(', ');
+};
+
+/** Why each failed or repaired call went wrong. The model's full output is in the JSON report. */
+function diagnosticsMarkdown(rows: readonly LiveRow[]): string[] {
+  const flagged = rows.filter((r) => r.outcome !== 'pass' || !r.pass);
+  if (!flagged.length) return [];
+  return [
+    '',
+    '## Diagnostics',
+    '',
+    'Rows that fell back, needed repair or failed a behaviour check. The full model output for every row is in the JSON report (`output.text`).',
+    '',
+    '| Case | Model | Run | Dropped lines | Rejected lines | First-pass issues | Repairs |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...flagged.map((r) => {
+      const d = r.diagnostics;
+      const cell = (s: string) => s.replace(/\|/g, '/') || '–';
+      return `| ${r.caseId} | ${r.model} | ${r.run} | ${d.droppedLines} | ${cell(tally(d.rejectedLines.map((x) => x.reason)))} | ${cell(tally(d.firstPassIssues.map((i) => `${i.code} (${i.path})`)))} | ${cell(tally(d.repairs))} |`;
+    }),
+  ];
 }
