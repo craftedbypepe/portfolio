@@ -45,14 +45,14 @@ needs it.
 
 ## Validation gates (status)
 
-| Gate                                             | Status                                                                              |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Lockfile and ESM packaging; Node parity          | Done (S1; node-smoke in CI)                                                         |
-| Mastra + AI SDK transport on recorded fixtures   | Done (S2 spike); Vercel cold start measured 2026-12-02 (SF-06 5b)                   |
-| Atomic caps and replay protection before live AI | Done in code and on real Redis in CI; amounts approved 2026-12-02, not set          |
-| Live-model evaluation                            | Stage B approved 2026-12-02 (SIE-151); runner and Mosaic pilot in code, not run yet |
-| Accessibility                                    | axe in CI on the Mosaic harness at 4 viewports; screen reader untested              |
-| Source licensing, hosting eligibility            | Owner decisions pending (G1)                                                        |
+| Gate                                             | Status                                                                                                                 |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Lockfile and ESM packaging; Node parity          | Done (S1; node-smoke in CI)                                                                                            |
+| Mastra + AI SDK transport on recorded fixtures   | Done (S2 spike); Vercel cold start measured 2026-12-02 (SF-06 5b)                                                      |
+| Atomic caps and replay protection before live AI | Done in code and on real Redis in CI; amounts approved 2026-12-02, not set                                             |
+| Live-model evaluation                            | Stage B approved 2026-12-02 (SIE-151); Mosaic pilot run 2026-12-06 (Sonnet 10/15 rendered, Haiku 0/15); step 2 not run |
+| Accessibility                                    | axe in CI on the Mosaic harness at 4 viewports; screen reader untested                                                 |
+| Source licensing, hosting eligibility            | Owner decisions pending (G1)                                                                                           |
 
 ## Environment variables (server only; never in git)
 
