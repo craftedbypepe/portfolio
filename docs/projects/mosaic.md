@@ -33,22 +33,86 @@ rights questions arise in Phase 4.
 - Browser: axe 0 violations after every step, no horizontal overflow, focus on new heading, at 390×844, 834×1194,
   1280×800 and 1536×960.
 
+### Stage B live evaluation (approved 2026-12-02, SIE-151; pilot run 2026-12-06)
+
+The pilot plan is `apps/mosaic/core/evals/live/mosaic-pilot.plan.json`. It has 5 cases (2 of them negatives),
+3 runs each, on Claude Haiku 5.5 and Claude Sonnet 5.5, so 30 calls with a hard ceiling of $2. The live composer
+(`apps/mosaic/api/src/live.ts`, prompt `mosaic-compose-live-v1`) uses the same input, tools, framing and
+validation as the API, and the deployed app never imports it.
+
+```sh
+cd apps/mosaic/api
+bun run eval:live                                    # dry run: plan and worst case, no call, $0
+bun run eval:live --live --confirm mosaic-pilot-2026-12   # real calls; ANTHROPIC_API_KEY in your own shell
+```
+
+Before each call, the run reserves that call's worst-case cost and stops before the ceiling. It charges the cost
+of the tokens the provider reports, and stops if a call costs more than its reservation. Retries are off, and
+output tokens are capped at 3,000. Reports and the spend ledger are written to `evals/live/runs/<planId>/` and
+committed as evidence. A plan refuses to run if the prompt version or the fact set changed, or if it has already
+completed. Without `--live`, nothing is called.
+
+**Pilot result (2026-12-06, 30 of 30 calls, $1.14 recorded against the $2 ceiling).** The report is
+`apps/mosaic/core/evals/live/runs/mosaic-pilot-2026-12/`. The $1.14 includes $0.24 held for one call whose
+usage the provider did not report. All rows are live calls.
+
+| Model      | Rendered (first pass + repaired) | Behaviour pass | Mean cost per call | p50 / p95 latency |
+| ---------- | -------------------------------- | -------------- | ------------------ | ----------------- |
+| Haiku 5.5  | 0 of 15                          | 0 of 15        | $0.0030            | 8.4 s / 15.5 s    |
+| Sonnet 5.5 | 10 of 15 (8 + 2)                 | 9 of 15        | $0.0728            | 8.3 s / 13.9 s    |
+
+- Haiku produced no screen that passed validation. Most of its outputs were rejected because repairing them
+  would have dropped too much content (`repair_would_drop_too_much`).
+- Sonnet passed every case at least once. Its failures were the same repair rejection, interrupted streams, one
+  tool failure and one step-limit stop.
+- Each call used about 21,000 to 24,000 input tokens. Most of that is the registry prompt with props schemas.
+- At the measured means, 90 calls per model would cost about $6.80, which is under the $10 step 2 ceiling.
+- The report does not keep the raw model output or the validator issues, so the causes of the failures can't be
+  diagnosed from it.
+
+The first attempt that day was refused by the provider for lack of credit. No model ran, and the console showed
+$0.00 spent. It is kept as a record in `runs/mosaic-pilot-2026-12-attempt-0-rejected/`.
+
+**Diagnosis after the pilot (free, no calls).** The pilot report did not keep model output, so the cause of the
+failures is not confirmed. The leading hypothesis, from replaying plausible outputs through the validator, is
+that the v1 prompt listed components as `Type@version` (for example `Clarify@1.0.0`). A model that copies that
+into a node's `type`, or adds a `version` key, loses every node, which gives exactly
+`repair_would_drop_too_much`, including on the short Clarify case. Changes since the pilot:
+
+- The prompt is now `mosaic-compose-live-v2`. Types are listed bare (`Clarify (primary, version 1.0.0)`), and
+  there are explicit format rules: one object per line, no extra node keys, no empty optional props, and
+  `sourceId` goes into `sourceRef`.
+- Reports now keep every model line (including the ones framing dropped), the rejected lines, the first-pass
+  validator issues and the repairs, with a Diagnostics table in the Markdown report.
+- A missing or invalid header is reported as `no_valid_header` instead of `interrupted`.
+- A run stops at the first call that fails before any step (for example a bad key or no credit), instead of
+  spending reservations on calls that would fail the same way.
+
+The completed v1 pilot plan no longer matches the prompt, so it refuses to run. A re-pilot needs a new plan and
+owner approval.
+
 ### Not validated (later phases or owner decisions)
 
-Live model quality (Stage B), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,
-screen-reader testing, Vercel deployment, performance targets.
+Live model quality (Stage B pilot run, step 2 not run), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,
+screen-reader testing, performance targets.
 
 ## Architecture
 
 Uses the shared foundation in [architecture](../portfolio-architecture.md). Domain tools, data, prompts and
 components stay in `apps/mosaic/*`.
 
-### Vercel deployment (configured, not yet deployed)
+### Vercel deployment (live since 2026-12-02, recorded mode)
 
 `apps/mosaic/vercel.json` defines one Vercel project with two services (Vercel Services, beta): `web` (Vite, public
 at `/`) and `api` (Express, public at `/api/*`, served from `api/dist-vercel/app.mjs`, one self-contained ESM bundle built by `bun run build:vercel`; Vercel's default `dist/` output is not used because the function loads its `.js` files as CommonJS). Both install
 and build from the repo root because they depend on workspace packages. There are no service bindings: the web
-harness plays the recorded journey bundled into the page and never calls the API. Project settings: name `mosaic`,
+harness plays the recorded journey bundled into the page and never calls the API. Project settings: name `portfolio-mosaic`,
 Root Directory `apps/mosaic`, Hobby. The only environment variable is `SESSION_SECRET`; no provider keys, caps,
 Upstash or Turnstile, so live AI stays off. The API is public so the SF-06 cold-start check can run; in recorded
 mode it has no keys and no cost.
+
+Production (https://portfolio-mosaic.vercel.app, deployment `dpl_ENCw3AAP4nCFxPdqyAbGXwBFHJNN`, commit `d13427a`),
+checked on 2026-12-02: `GET /api/health` returns 200 with `mode: recorded` and `live: false (disabled)`;
+`POST /api/session` returns 204; `/` returns 200. The first request after the deploy took 0.45 s to first byte,
+measured with curl from one client; the next four took 0.28–0.54 s. Vercel's request logs have no duration field, so
+the server-side cold start is not measured separately.

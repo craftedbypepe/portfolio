@@ -340,6 +340,19 @@ describe('registry extensions (SF-08)', () => {
   });
 
   it('describes extensions to the model', () => {
-    expect(registryPrompt(ext.registry)).toContain('EntityProfile@0.1.0 (primary)');
+    expect(registryPrompt(ext.registry)).toContain('- EntityProfile (primary, version 0.1.0):');
+    expect(registryPrompt(ext.registry)).not.toContain('EntityProfile@');
+    expect(registryPrompt(ext.registry)).not.toContain('Props:');
+  });
+
+  it('can include each component props as JSON Schema for a live model', () => {
+    const prompt = registryPrompt(ext.registry, { props: true });
+    const line = prompt.split('\n').find((l) => l.startsWith('  Props:') && l.includes('summary'));
+    const schema = JSON.parse((line ?? '').replace('  Props: ', '')) as {
+      required: string[];
+      additionalProperties: boolean;
+    };
+    expect(schema.required).toEqual(expect.arrayContaining(['name', 'summary', 'sourceRef']));
+    expect(schema.additionalProperties).toBe(false);
   });
 });

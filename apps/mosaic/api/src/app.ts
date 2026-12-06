@@ -2,7 +2,6 @@
 // Mastra orchestration from @portfolio/agent, genui validation, Mosaic tools over the recorded fact set.
 // Live AI is OFF: the composer is a deterministic stand-in, and no provider package or key exists.
 import { Agent } from '@mastra/core/agent';
-import { createTool } from '@mastra/core/tools';
 import { composeRouter } from '@portfolio/agent';
 import { SurfaceStore } from '@portfolio/genui';
 import {
@@ -10,7 +9,6 @@ import {
   mosaicRuntime,
   nextState,
   route,
-  TOOLS,
   type MosaicState,
 } from '@portfolio/mosaic-core';
 import {
@@ -23,18 +21,7 @@ import {
 } from '@portfolio/server-core';
 import express, { type Express } from 'express';
 import { standInComposer } from './stand-in.js';
-
-const tools = Object.fromEntries(
-  Object.entries(TOOLS).map(([id, t]) => [
-    id,
-    createTool({
-      id,
-      description: `Mosaic fact tool: ${id}`,
-      inputSchema: t.input,
-      execute: async (input) => ({ result: (t.run as (i: unknown) => unknown)(input) }),
-    }),
-  ]),
-);
+import { mosaicTools } from './tools.js';
 
 export function createApp(
   opts: { config?: ServerConfig; sessionSecret?: string; now?: () => number } = {},
@@ -51,7 +38,7 @@ export function createApp(
     name: 'Mosaic composer',
     instructions: 'Compose Mosaic UI as NDJSON units from tool facts only.',
     model: standInComposer(),
-    tools,
+    tools: mosaicTools,
   });
 
   const app = express();
