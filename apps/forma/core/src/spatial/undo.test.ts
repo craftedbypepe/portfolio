@@ -60,7 +60,6 @@ const pool: Proposal[] = [
 ];
 
 describe('Stage A undo/redo (UND)', () => {
-  // 300 sessions with a replay after every step: about 2 s locally and just over 5 s on CI runners.
   it(
     'UND-01 command-log invariants under random accept/undo/redo (property)',
     { timeout: 30_000 },

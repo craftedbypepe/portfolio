@@ -17,7 +17,7 @@
     "build": "tsc -p tsconfig.build.json",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "bench": "bun scripts/bench.ts"
   },
   "devDependencies": {
