@@ -128,6 +128,8 @@ export interface LiveCall {
   text?: string;
   /** How many of those lines the framing dropped (prose, fences, multi-line JSON). */
   droppedLines?: number;
+  /** Tool failures, with the tool's message (e.g. the input the model sent did not validate). */
+  toolErrors?: { tool: string; message: string }[];
 }
 export type LiveComposer = (
   model: LiveModel,
@@ -170,6 +172,7 @@ export interface LiveDiagnostics {
   repairs: string[];
   /** Lines the model wrote that the server framing dropped (prose, fences, multi-line JSON). */
   droppedLines: number;
+  toolErrors: { tool: string; message: string }[];
 }
 
 /**
@@ -200,8 +203,27 @@ export interface LiveReport {
   priorSpentMicro: number;
   spentMicro: number;
   plannedCalls: number;
+  /** Rows carried from earlier invocations of the same plan (already paid for, not repeated). */
+  carriedRows: number;
   rows: LiveRow[];
 }
+
+/** Key of one planned call, used to carry results across invocations of the same plan. */
+export const callKey = (r: Pick<LiveRow, 'caseId' | 'model' | 'run'>) =>
+  `${r.caseId}:${r.model}:${r.run}`;
+
+const errCode = (ndjson: string): string | undefined => {
+  const last = ndjson.trim().split('\n').pop() ?? '';
+  try {
+    return (JSON.parse(last) as { err?: { code?: string } }).err?.code;
+  } catch {
+    return undefined;
+  }
+};
+
+/** The provider failed before any step: no usage, no step, and a model error (not a tool or length stop). */
+export const providerFailed = (c: Pick<LiveCall, 'usage' | 'steps' | 'ndjson'>): boolean =>
+  c.usage === null && c.steps === 0 && (c.ndjson === '' || errCode(c.ndjson) === 'model_error');
 
 const percentile = (xs: readonly number[], p: number) => {
   if (!xs.length) return 0;
@@ -216,7 +238,7 @@ export function scoreLive(
   ndjson: string,
   allowedSources: ReadonlySet<string>,
 ): Pick<LiveRow, 'outcome' | 'repairs' | 'pass' | 'problems'> & {
-  diagnostics: Omit<LiveDiagnostics, 'droppedLines'>;
+  diagnostics: Omit<LiveDiagnostics, 'droppedLines' | 'toolErrors'>;
 } {
   const asm = new StreamAssembler(registry);
   for (const line of ndjson.split('\n').filter((l) => l.trim())) asm.push(line);
@@ -273,6 +295,11 @@ export interface LiveRunOptions {
   now?: () => number;
   clock?: () => Date;
   onRow?: (row: LiveRow, spentMicro: number) => void;
+  /**
+   * Rows from earlier invocations of this plan that stand as results. Their calls are not repeated, and they
+   * are included in this report (counted in `carriedRows`). Their cost is already in `priorSpentMicro`.
+   */
+  carried?: readonly LiveRow[];
 }
 
 /** Runs every case × model × run in order, one call at a time, inside the plan's ceiling. */
@@ -287,13 +314,16 @@ export async function runLive(opts: LiveRunOptions): Promise<LiveReport> {
     { key: `cost:eval:${plan.planId}`, limitMicro: ceilingMicro - prior, ttlS: 40 * 86_400 },
   ];
   const startedAt = clock().toISOString();
-  const rows: LiveRow[] = [];
+  const carried = opts.carried ?? [];
+  const done = new Set(carried.map(callKey));
+  const rows: LiveRow[] = [...carried];
   let spent = 0;
   let status: LiveStatus = 'complete';
 
   run: for (const c of plan.cases)
     for (const model of plan.models)
       for (let run = 1; run <= plan.runsPerCase; run++) {
+        if (done.has(callKey({ caseId: c.caseId, model, run }))) continue;
         const requestId = `${plan.planId}:${c.caseId}:${model}:${run}`;
         const reserved = worstCaseMicro(model, plan);
         const r = await ledger.reserve(requestId, reserved, layer);
@@ -338,7 +368,11 @@ export async function runLive(opts: LiveRunOptions): Promise<LiveReport> {
           costMicro: cost,
           costKnown: actual !== null,
           reservedMicro: reserved,
-          diagnostics: { ...score.diagnostics, droppedLines: call.droppedLines ?? 0 },
+          diagnostics: {
+            ...score.diagnostics,
+            droppedLines: call.droppedLines ?? 0,
+            toolErrors: call.toolErrors ?? [],
+          },
           output: { text: clip(call.text ?? ''), ndjson: clip(call.ndjson) },
         };
         rows.push(row);
@@ -348,8 +382,9 @@ export async function runLive(opts: LiveRunOptions): Promise<LiveReport> {
           status = 'stopped_overrun';
           break run;
         }
-        // Nothing ran: the provider refused before the first step. The next call would fail the same way.
-        if (call.usage === null && call.steps === 0) {
+        // The provider refused (bad key, no credit, outage): the next call would fail the same way. A tool
+        // failure is the model's own result (it sent input the tool rejected) and does not stop the run.
+        if (providerFailed(call)) {
           status = 'stopped_provider_error';
           break run;
         }
@@ -370,6 +405,7 @@ export async function runLive(opts: LiveRunOptions): Promise<LiveReport> {
     priorSpentMicro: prior,
     spentMicro: spent,
     plannedCalls: plan.cases.length * plan.models.length * plan.runsPerCase,
+    carriedRows: carried.length,
     rows,
   };
 }
@@ -455,6 +491,12 @@ export function liveMarkdown(report: LiveReport): string {
     `Approval: ${report.approval.by}, ${report.approval.on} (${report.approval.ref}) · Prompt: \`${report.promptVersion}\` · Fixtures: \`${report.fixtureVersion}\` · Commit: \`${report.commit}\``,
     '',
     `Status: **${report.status}** · Calls: ${report.rows.length} of ${report.plannedCalls} · Spent this run: ${usd(report.spentMicro)} · Spent before: ${usd(report.priorSpentMicro)} · Ceiling: ${usd(report.ceilingMicro)}`,
+    ...(report.carriedRows
+      ? [
+          '',
+          `${report.carriedRows} rows were carried from an earlier invocation of this plan (already paid for, not repeated). They are live calls too.`,
+        ]
+      : []),
     '',
     '| Model | Calls | First-pass valid | Repaired | Fallback | Errors | Behaviour pass | p50 ms | p95 ms | Mean in tok | Mean out tok | Cost | Mean/call | Consistency |',
     '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
@@ -492,12 +534,12 @@ function diagnosticsMarkdown(rows: readonly LiveRow[]): string[] {
     '',
     'Rows that fell back, needed repair or failed a behaviour check. The full model output for every row is in the JSON report (`output.text`).',
     '',
-    '| Case | Model | Run | Dropped lines | Rejected lines | First-pass issues | Repairs |',
-    '| --- | --- | --- | --- | --- | --- | --- |',
+    '| Case | Model | Run | Dropped lines | Rejected lines | First-pass issues | Repairs | Tool errors |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
     ...flagged.map((r) => {
       const d = r.diagnostics;
       const cell = (s: string) => s.replace(/\|/g, '/') || '–';
-      return `| ${r.caseId} | ${r.model} | ${r.run} | ${d.droppedLines} | ${cell(tally(d.rejectedLines.map((x) => x.reason)))} | ${cell(tally(d.firstPassIssues.map((i) => `${i.code} (${i.path})`)))} | ${cell(tally(d.repairs))} |`;
+      return `| ${r.caseId} | ${r.model} | ${r.run} | ${d.droppedLines} | ${cell(tally(d.rejectedLines.map((x) => x.reason)))} | ${cell(tally(d.firstPassIssues.map((i) => `${i.code} (${i.path})`)))} | ${cell(tally(d.repairs))} | ${cell((d.toolErrors ?? []).map((e) => `${e.tool}: ${e.message.slice(0, 160)}`).join('; '))} |`;
     }),
   ];
 }
