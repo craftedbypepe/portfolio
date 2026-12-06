@@ -2,19 +2,23 @@
 // per call and in total, and makes no call. A live run needs --live, --confirm <planId> and a provider key in
 // the owner's own environment. Spend is kept in a ledger file next to the report, so the ceiling holds across
 // restarts; a finished plan refuses to run again.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MICRO } from '@portfolio/server-core';
 import type { Registry } from '@portfolio/genui';
 import {
+  callKey,
   forecastMicro,
   liveMarkdown,
+  providerFailed,
   LivePlanSchema,
   runLive,
   summariseLive,
   worstCaseMicro,
   type LiveComposer,
   type LivePlan,
+  type LiveReport,
+  type LiveRow,
 } from './live.js';
 
 const usd = (micro: number) => `$${(micro / MICRO).toFixed(4)}`;
@@ -96,6 +100,27 @@ export async function runLiveSuite(opts: {
   }
 
   mkdirSync(dir, { recursive: true });
+  // Resume: results from the latest report of an unfinished invocation stand and are not repeated. Calls the
+  // provider refused (nothing ran) are repeated.
+  const latest = existsSync(dir)
+    ? readdirSync(dir)
+        .filter((f) => /^report-.*\.json$/.test(f))
+        .sort()
+        .pop()
+    : undefined;
+  const carried: LiveRow[] = latest
+    ? (JSON.parse(readFileSync(join(dir, latest), 'utf8')) as LiveReport).rows.filter(
+        (r) =>
+          r.outcome !== 'error' &&
+          !(
+            r.output && providerFailed({ usage: r.usage, steps: r.steps, ndjson: r.output.ndjson })
+          ),
+      )
+    : [];
+  if (carried.length)
+    console.log(
+      `Resuming: ${carried.length} earlier results stand (${[...new Set(carried.map(callKey))].length} calls); the rest run now.`,
+    );
   const report = await runLive({
     plan,
     registry: opts.registry,
@@ -103,6 +128,7 @@ export async function runLiveSuite(opts: {
     allowedSources: opts.allowedSources,
     commit: opts.commit,
     priorSpentMicro: ledger.spentMicro,
+    carried,
     onRow: (r, total) => {
       // The ledger is written after every call, so a crash never loses spend.
       writeFileSync(ledgerFile, JSON.stringify({ ...ledger, spentMicro: total }, null, 2) + '\n');
@@ -115,7 +141,7 @@ export async function runLiveSuite(opts: {
   ledger.runs.push({
     startedAt: report.startedAt,
     status: report.status,
-    calls: report.rows.length,
+    calls: report.rows.length - report.carriedRows,
     spentMicro: report.spentMicro,
   });
   writeFileSync(ledgerFile, JSON.stringify(ledger, null, 2) + '\n');
