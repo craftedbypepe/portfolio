@@ -88,13 +88,24 @@ into a node's `type`, or adds a `version` key, loses every node, which gives exa
 - A run stops at the first call that fails before any step (for example a bad key or no credit), instead of
   spending reservations on calls that would fail the same way.
 
-The completed v1 pilot plan no longer matches the prompt, so it refuses to run. A re-pilot needs a new plan and
-owner approval.
+The completed v1 pilot plan no longer matches the prompt, so it refuses to run.
+
+**Re-pilot (approved 2026-12-06, SIE-151; not run yet).** Plan `mosaic-repilot-2026-12`
+(`apps/mosaic/core/evals/live/mosaic-repilot.plan.json`): the same 5 cases, 3 runs and two models on prompt v2,
+with its own $2 ceiling. Its purpose is to confirm the cause of the pilot failures from saved output. Step 2
+waits for its result and for live plans for the other five projects.
+
+```sh
+cd apps/mosaic/api
+bun run eval:live                                          # dry run, $0
+bun run eval:live --live --confirm mosaic-repilot-2026-12  # ANTHROPIC_API_KEY in your own shell
+```
 
 ### Not validated (later phases or owner decisions)
 
-Live model quality (Stage B pilot run, step 2 not run), real source adapters and rights tiers with images, RelationGraph, F-12–F-15,
-screen-reader testing, performance targets.
+Live model quality (Stage B pilot run, re-pilot and step 2 not run), RelationGraph, F-12–F-15, screen-reader
+testing, performance targets. Real source adapters and rights tiers with images are deferred to Phase 5 (owner
+decision 2026-12-06); Phase 4 Mosaic keeps its unverified fixture facts and shows no images.
 
 ## Architecture
 
