@@ -7,7 +7,7 @@ import {
 } from '@portfolio/agent/live';
 import { atriaRuntime, toSource, TOOLS } from './domain.js';
 
-export const LIVE_PROMPT_VERSION = 'atria-compose-live-v1';
+export const LIVE_PROMPT_VERSION = 'atria-compose-live-v2';
 
 /** PRD v2 §E and F-23 hard rules, in the words the model sees. */
 export const ATRIA_RULES = [

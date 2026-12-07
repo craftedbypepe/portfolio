@@ -5,7 +5,7 @@
 import { factTools, liveComposer, liveInstructions } from '@portfolio/agent/live';
 import { habitatRuntime, toSource, TOOLS } from './domain.js';
 
-export const LIVE_PROMPT_VERSION = 'habitat-compose-live-v1';
+export const LIVE_PROMPT_VERSION = 'habitat-compose-live-v2';
 
 /** PRD v2 §E hard rules the prompt states and the registry checks where it cheaply can. */
 export const HABITAT_RULES = [

@@ -4,7 +4,7 @@
 import { factTools, liveComposer, liveInstructions } from '@portfolio/agent/live';
 import { FACTS, TOOLS, formaRuntime, toSource } from './domain.js';
 
-export const LIVE_PROMPT_VERSION = 'forma-compose-live-v2';
+export const LIVE_PROMPT_VERSION = 'forma-compose-live-v3';
 
 /**
  * Forma's domain rules (PRD v2 C.6 #7, E.1, E.6, E.7, E.10), added after the kit's shared rules. v2 (2026-12-07)

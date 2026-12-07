@@ -230,7 +230,8 @@ describe('Atria step-2 plan', () => {
   it('parses, and is tied to the current prompt and fact set', () => {
     expect(plan.planId).toBe('atria-step2-2026-12');
     expect(plan.project).toBe('atria');
-    expect(plan.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    // Kept as run; the format plan below is on the current prompt.
+    expect(plan.promptVersion).toBe('atria-compose-live-v1');
     expect(plan.fixtureVersion).toBe(factsVersion(factsFile));
   });
 
@@ -509,5 +510,25 @@ describe('Atria live prompt and tools', () => {
       commit: 'test',
     });
     expect(report.rows[0]).toMatchObject({ outcome: 'pass', pass: true, problems: [], steps: 2 });
+  });
+});
+
+describe('format-check plan (after step 2, 2026-12-07)', () => {
+  const dir = join(import.meta.dirname, '..');
+  const fmt = LivePlanSchema.parse(
+    JSON.parse(readFileSync(join(dir, 'evals', 'live', 'atria-format.plan.json'), 'utf8')),
+  );
+  it('is on the current prompt and fact set, Haiku only, with the same cases and a $0.25 ceiling', () => {
+    expect(fmt.planId).toBe('atria-format-2026-12');
+    expect(fmt.approval).toEqual({
+      by: 'Pepe Velazquez (owner)',
+      on: '2026-12-07',
+      ref: 'SIE-151',
+    });
+    expect(fmt.models).toEqual(['claude-haiku-5-5']);
+    expect(fmt.ceilingUsd).toBe(0.25);
+    expect(fmt.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    expect(fmt.fixtureVersion).toBe(factsVersion(join(dir, 'data', 'facts.json')));
+    expect(fmt.cases).toEqual(plan.cases);
   });
 });

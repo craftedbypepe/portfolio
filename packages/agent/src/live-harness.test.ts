@@ -90,6 +90,16 @@ describe('live-harness kit', () => {
     expect(p).not.toMatch(/\b[A-Z][A-Za-z]+@\d/);
   });
 
+  it('every example line in the prompt is valid JSON, and a leaf node ends with three braces (2026-12-07)', () => {
+    // Step 2: leaf node lines one brace short were the most common failure in every project.
+    const p = liveInstructions(ctx);
+    const examples = p.match(/\{"(?:h|n|a)":.*\}/g) ?? [];
+    expect(examples.length).toBeGreaterThanOrEqual(4);
+    for (const e of examples) expect(() => JSON.parse(e)).not.toThrow();
+    expect(p).toContain('{"n":{"id":"<id>","type":"<component>","props":{"<prop>":"<value>"}}}');
+    expect(p).toContain('never "}}"');
+  });
+
   it('the composer runs tools, keeps what the model wrote and scores through the live runner', async () => {
     const answer = 'Here it is:\n' + toNdjson(spec).replace(/\{"end":true\}\n?$/, '');
     const composer = liveComposer({

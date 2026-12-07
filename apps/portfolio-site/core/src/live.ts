@@ -4,7 +4,7 @@
 import { factTools, liveComposer, liveInstructions, type LiveContext } from '@portfolio/agent/live';
 import { portfolioSiteRuntime, toSource, TOOLS } from './domain.js';
 
-export const LIVE_PROMPT_VERSION = 'portfolio-site-compose-live-v1';
+export const LIVE_PROMPT_VERSION = 'portfolio-site-compose-live-v2';
 
 export const portfolioSiteTools = factTools(
   TOOLS,
