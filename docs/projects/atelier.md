@@ -95,3 +95,11 @@ Every failure was a fallback (repair would drop too much): Haiku on ATL-L-04 twi
 | Haiku 5.5 | 13/15    | 13/15          | $0.042 |
 
 Step 2: 13/15. Both failures (ATL-L-02) hit the output limit.
+
+**Output-limit check (live, run 2026-12-07).** Plan `atelier-length-2026-12`: the format-check plan with `maxOutputTokens` 5,000 instead of 3,000. Haiku 5.5, 15 of 15 calls. Report in `apps/atelier/core/evals/live/runs/atelier-length-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 15/15    | 15/15          | $0.040 |
+
+No call hit the output limit. Every run passed.
