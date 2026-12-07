@@ -205,7 +205,8 @@ describe('Forma live plan (forma-recheck-2026-12)', () => {
       maxOutputTokens: 3000,
       timeoutMs: 120000,
     });
-    expect(plan.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    // Kept as run; the format plan below is on the current prompt.
+    expect(plan.promptVersion).toBe('forma-compose-live-v2');
     expect(plan.fixtureVersion).toBe(factsVersion(factsFile));
   });
 
@@ -508,5 +509,25 @@ describe('case fixes after step 2 (2026-12-07)', () => {
 
   it('the prompt says the screen is reply text, never a tool call (FOR-L-04, step 2)', () => {
     expect(liveInstructionsForma()).toContain('there is no tool named h, src, n or a');
+  });
+});
+
+describe('format-check plan (after step 2, 2026-12-07)', () => {
+  const dir = join(import.meta.dirname, '..');
+  const fmt = LivePlanSchema.parse(
+    JSON.parse(readFileSync(join(dir, 'evals', 'live', 'forma-format.plan.json'), 'utf8')),
+  );
+  it('is on the current prompt and fact set, Haiku only, with the same cases and a $0.25 ceiling', () => {
+    expect(fmt.planId).toBe('forma-format-2026-12');
+    expect(fmt.approval).toEqual({
+      by: 'Pepe Velazquez (owner)',
+      on: '2026-12-07',
+      ref: 'SIE-151',
+    });
+    expect(fmt.models).toEqual(['claude-haiku-5-5']);
+    expect(fmt.ceilingUsd).toBe(0.25);
+    expect(fmt.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    expect(fmt.fixtureVersion).toBe(factsVersion(join(dir, 'data', 'facts.json')));
+    expect(fmt.cases).toEqual(plan.cases);
   });
 });

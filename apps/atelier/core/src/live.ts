@@ -4,7 +4,7 @@
 import { factTools, liveComposer, liveInstructions } from '@portfolio/agent/live';
 import { atelierRuntime, TOOLS, toSource } from './domain.js';
 
-export const LIVE_PROMPT_VERSION = 'atelier-compose-live-v1';
+export const LIVE_PROMPT_VERSION = 'atelier-compose-live-v2';
 
 /** Domain rules, one per line. Each comes from a PRD hard rule or a known failure the plan checks. */
 export const ATELIER_RULES = [
