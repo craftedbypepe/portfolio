@@ -1,0 +1,12 @@
+{
+  "planId": "habitat-length-2026-12",
+  "spentMicro": 47382,
+  "runs": [
+    {
+      "startedAt": "2026-12-07T05:10:16.132Z",
+      "status": "complete",
+      "calls": 15,
+      "spentMicro": 47382
+    }
+  ]
+}

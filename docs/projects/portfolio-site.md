@@ -74,6 +74,14 @@ Sonnet failed PS-L-01 twice (step limit once, incomplete once, both with almost 
 
 Step 2: 13/15. The one failure (PS-L-01) hit the output limit.
 
+**Output-limit check (live, run 2026-12-07).** Plan `portfolio-site-length-2026-12`: the format-check plan with `maxOutputTokens` 5,000 instead of 3,000. Haiku 5.5, 15 of 15 calls. Report in `apps/portfolio-site/core/evals/live/runs/portfolio-site-length-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 14/15    | 13/15          | $0.029 |
+
+No call hit the output limit. Both failures came from src lines that did not copy the tool's source object verbatim (missing `id`, `tool` or `title`).
+
 ## Architecture
 
 Use the shared foundation described in [architecture](../portfolio-architecture.md). Keep domain tools, data, prompts and components isolated. Verify sources, licensing and project-specific acceptance gates before release.

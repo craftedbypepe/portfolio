@@ -69,6 +69,14 @@ Haiku left out PlanConflict in ATR-L-03 twice. Sonnet fell back on ATR-L-01 and 
 
 Step 2: 13/15. Two runs hit the output limit (ATR-L-01, ATR-L-03); one ATR-L-03 run still wrote two leaf lines one brace short.
 
+**Output-limit check (live, run 2026-12-07).** Plan `atria-length-2026-12`: the format-check plan with `maxOutputTokens` 5,000 instead of 3,000. Haiku 5.5, 15 of 15 calls. Report in `apps/atria/core/evals/live/runs/atria-length-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 15/15    | 13/15          | $0.058 |
+
+No call hit the output limit. Both failures are ATR-L-03: a PlanConflict line with one brace missing inside its nested options, so the node is dropped.
+
 ## Shape (same as Mosaic)
 
 `apps/atria/core` (domain schemas, tools, registry extensions, router, eval suite) · `apps/atria/api` (Express
