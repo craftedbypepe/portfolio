@@ -4,9 +4,12 @@
 import { factTools, liveComposer, liveInstructions } from '@portfolio/agent/live';
 import { FACTS, TOOLS, formaRuntime, toSource } from './domain.js';
 
-export const LIVE_PROMPT_VERSION = 'forma-compose-live-v1';
+export const LIVE_PROMPT_VERSION = 'forma-compose-live-v2';
 
-/** Forma's domain rules (PRD v2 C.6 #7, E.1, E.6, E.7, E.10), added after the kit's shared rules. */
+/**
+ * Forma's domain rules (PRD v2 C.6 #7, E.1, E.6, E.7, E.10), added after the kit's shared rules. v2 (2026-12-07)
+ * adds the reply-text rule: in step 2 Sonnet twice called a tool named "n" to deliver nodes (FOR-L-04).
+ */
 export const FORMA_RULES = [
   'Geometry comes only from the tools. Never compute or estimate a coordinate, length, area, width or validity yourself; copy the numbers a tool returned.',
   'Areas are centreline areas: set areaBasis "centreline". Never state a metric value when the tool says scaleConfirmed is false; ask for a known dimension instead.',
@@ -14,6 +17,7 @@ export const FORMA_RULES = [
   'If preview_edit returns status "rejected", show status "rejected" with the engine\'s reason. Do not present it as a preview, and do not change the numbers to make it pass.',
   'Locked (typed) dimensions are never changed by a proposal.',
   'If a request does not say which room, wall or opening, state.selection does not settle it, and the plan has more than one candidate, compose a Clarify with one option per candidate. If the goal is vague ("make it better"), ask for one concrete goal.',
+  'The screen is the text of your reply, never a tool call. The only tools are describe_plan, room_details, validate_plan and preview_edit; there is no tool named h, src, n or a.',
   'Sketch and photo recognition is not available: never claim to read, upload or convert a sketch or image.',
 ] as const;
 

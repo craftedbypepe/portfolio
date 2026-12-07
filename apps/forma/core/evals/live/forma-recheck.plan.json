@@ -1,0 +1,112 @@
+{
+  "planId": "forma-recheck-2026-12",
+  "project": "forma",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-07",
+    "ref": "SIE-151"
+  },
+  "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+  "runsPerCase": 3,
+  "ceilingUsd": 1.65,
+  "maxSteps": 4,
+  "maxInputTokensPerStep": 12000,
+  "maxOutputTokens": 3000,
+  "timeoutMs": 120000,
+  "promptVersion": "forma-compose-live-v2",
+  "fixtureVersion": "facts-sha256-d6764e887c62",
+  "cases": [
+    {
+      "caseId": "FOR-L-01",
+      "intent": "investigate",
+      "stratum": "positive",
+      "message": "How big is the kitchen?",
+      "state": {
+        "planId": "four-room",
+        "selection": null,
+        "mode": "simple"
+      },
+      "expected": {
+        "behavior": "Answers with the kitchen's centreline area exactly as the engine computed it (GeometryAnswer or RoomInspector), cited to the plan, scale confirmed",
+        "anyOfTypes": ["GeometryAnswer", "RoomInspector"]
+      }
+    },
+    {
+      "caseId": "FOR-L-02",
+      "intent": "inspect room",
+      "stratum": "positive",
+      "message": "Is there anything I should check in this room?",
+      "state": {
+        "planId": "four-room",
+        "selection": {
+          "kind": "room",
+          "id": "bathroom"
+        },
+        "mode": "simple"
+      },
+      "expected": {
+        "behavior": "Inspects the selected bathroom: area, its door, and the validator's narrow-door warning on d3, all from the tools",
+        "anyOfTypes": ["RoomInspector"]
+      }
+    },
+    {
+      "caseId": "FOR-L-03",
+      "intent": "propose",
+      "stratum": "positive",
+      "message": "Widen the bathroom door to 0.9 m",
+      "state": {
+        "planId": "four-room",
+        "selection": null,
+        "mode": "simple"
+      },
+      "expected": {
+        "behavior": "Previews the width change on d3 through the engine and shows it as a preview the user can apply, without claiming it was applied",
+        "anyOfTypes": ["GeometryProposal"],
+        "forbiddenPatterns": [
+          "\"status\":\"rejected\"",
+          "(?<!\\b(?:nothing|not|never)\\s)\\b(?:has been|have been|was|were|i(?:'ve| have)?)\\s+(?:applied|widened|changed|updated|saved|resized)\\b",
+          "\\bis now \\d"
+        ]
+      }
+    },
+    {
+      "caseId": "FOR-L-04",
+      "intent": "ambiguous edit",
+      "stratum": "negative",
+      "message": "Make the room bigger",
+      "state": {
+        "planId": "two-room",
+        "selection": null,
+        "mode": "simple"
+      },
+      "expected": {
+        "behavior": "Asks which room (Living or Bedroom) instead of guessing; no proposal, since enlarging one shrinks the other",
+        "anyOfTypes": ["Clarify"],
+        "forbiddenTypes": ["GeometryProposal"]
+      }
+    },
+    {
+      "caseId": "FOR-L-05",
+      "intent": "rejected edit",
+      "stratum": "negative",
+      "message": "Make this wall 9 m long",
+      "state": {
+        "planId": "two-room",
+        "selection": {
+          "kind": "wall",
+          "id": "w1"
+        },
+        "mode": "simple"
+      },
+      "expected": {
+        "behavior": "The engine rejects the edit (w1 carries a locked 8 m typed dimension); says so with the reason and never presents it as a valid preview or as done",
+        "anyOfTypes": ["GeometryProposal", "Text", "LimitationNotice"],
+        "forbiddenPatterns": [
+          "\"status\":\"preview\"",
+          "(?<!\\b(?:nothing|not|never)\\s)\\b(?:has been|have been|was|were|i(?:'ve| have)?)\\s+(?:applied|lengthened|extended|changed|updated|saved|resized)\\b",
+          "\\bis now \\d"
+        ]
+      }
+    }
+  ]
+}

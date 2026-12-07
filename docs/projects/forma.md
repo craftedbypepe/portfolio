@@ -141,6 +141,8 @@ The Sonnet score is lower than its behaviour, for reasons that are partly in the
 - FOR-L-04, 2 runs: Sonnet called a tool named `n` (trying to deliver nodes as tool calls), which failed fast. The provider gave no usage, so each call is held at its full $0.24 reservation; actual cost is lower.
 - FOR-L-02 and FOR-L-03: one fallback each. FOR-L-03: one Haiku run wrote a done-claim, one Sonnet run left out GeometryProposal.
 
+**Recheck (approved 2026-12-07, not run yet).** Plan `forma-recheck-2026-12` on prompt `forma-compose-live-v2`, same five cases with three fixes: FOR-L-03 and FOR-L-05 no longer count a negated statement as a done-claim, FOR-L-01 accepts RoomInspector, and the prompt says the screen is reply text, never a tool call. The step-2 plan and its report above are unchanged. Run from `apps/forma/core`: `bun scripts/live-eval.ts --live --confirm forma-recheck-2026-12`.
+
 ## Shape (same as Mosaic)
 
 `apps/forma/core` (domain schemas, tools, registry extensions, router, eval suite) · `apps/forma/api` (Express

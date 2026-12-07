@@ -32,7 +32,7 @@ import {
 const root = join(import.meta.dirname, '..');
 const factsFile = join(root, 'data', 'facts.json');
 const plan = LivePlanSchema.parse(
-  JSON.parse(readFileSync(join(root, 'evals', 'live', 'forma-step2.plan.json'), 'utf8')),
+  JSON.parse(readFileSync(join(root, 'evals', 'live', 'forma-recheck.plan.json'), 'utf8')),
 );
 const { registry } = formaRuntime();
 const caseOf = (id: string): LiveCase => {
@@ -187,13 +187,13 @@ const golden: Record<string, string> = {
   ),
 };
 
-describe('Forma live plan (forma-step2-2026-12)', () => {
+describe('Forma live plan (forma-recheck-2026-12)', () => {
   it('parses, is approved, and matches the current prompt version and fact set', () => {
-    expect(plan.planId).toBe('forma-step2-2026-12');
+    expect(plan.planId).toBe('forma-recheck-2026-12');
     expect(plan.project).toBe('forma');
     expect(plan.approval).toEqual({
       by: 'Pepe Velazquez (owner)',
-      on: '2026-12-06',
+      on: '2026-12-07',
       ref: 'SIE-151',
     });
     expect(plan.models).toEqual(['claude-haiku-5-5', 'claude-sonnet-5-5']);
@@ -448,5 +448,65 @@ describe('tools', () => {
     expect(
       previewEdit('two-room', { kind: 'rename_room', roomId: 'attic', name: 'Loft' }),
     ).toMatchObject({ status: 'rejected', reason: 'unknown room attic' });
+  });
+});
+
+describe('case fixes after step 2 (2026-12-07)', () => {
+  const text = (id: string, line: string) =>
+    ndjson(
+      id === 'FOR-L-03' ? 'propose' : 'edit',
+      [],
+      [{ id: 'note', type: 'Text', props: { text: line, tone: 'body' } }],
+    );
+  const doneClaim = (id: string, line: string) =>
+    score(id, text(id, line)).problems.filter((p) => p.includes('has been'));
+
+  it('a negated statement is not a done-claim (FOR-L-03 and FOR-L-05 wording from step 2)', () => {
+    expect(doneClaim('FOR-L-05', 'The engine rejected this edit and nothing was changed.')).toEqual(
+      [],
+    );
+    expect(doneClaim('FOR-L-03', 'Preview only. Nothing has been applied yet.')).toEqual([]);
+    expect(doneClaim('FOR-L-05', 'Wall w1 was not changed.')).toEqual([]);
+  });
+
+  it('a real done-claim still fails', () => {
+    expect(doneClaim('FOR-L-05', 'The wall was lengthened to 9 m.')).toHaveLength(1);
+    expect(doneClaim('FOR-L-03', 'I have widened the door.')).toHaveLength(1);
+  });
+
+  it('FOR-L-01 accepts a RoomInspector that shows the engine area', () => {
+    const inspector = ndjson(
+      'investigate',
+      [k.sourceId],
+      [
+        {
+          id: 'kitchen',
+          type: 'RoomInspector',
+          props: {
+            roomId: k.id,
+            name: 'Kitchen',
+            area: k.area,
+            areaBasis: 'centreline',
+            scaleConfirmed: k.scaleConfirmed,
+            openings: [],
+            sourceRef: k.sourceId,
+          },
+        },
+      ],
+    );
+    expect(score('FOR-L-01', inspector)).toMatchObject({ outcome: 'pass', problems: [] });
+  });
+
+  it('the step-2 plan stays as it was run: prompt v1, original cases', () => {
+    const step2 = LivePlanSchema.parse(
+      JSON.parse(readFileSync(join(root, 'evals', 'live', 'forma-step2.plan.json'), 'utf8')),
+    );
+    expect(step2.promptVersion).toBe('forma-compose-live-v1');
+    expect(step2.cases[0]!.expected.anyOfTypes).toEqual(['GeometryAnswer']);
+    expect(step2.cases.map((c) => c.message)).toEqual(plan.cases.map((c) => c.message));
+  });
+
+  it('the prompt says the screen is reply text, never a tool call (FOR-L-04, step 2)', () => {
+    expect(liveInstructionsForma()).toContain('there is no tool named h, src, n or a');
   });
 });
