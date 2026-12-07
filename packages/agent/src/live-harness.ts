@@ -91,14 +91,18 @@ Input: a JSON object {"message": the user's request, "state": session state}. ${
 Facts: call the tools first. Use only facts the tools returned in this conversation. Never add names, dates, numbers, credits or relationships from memory. Each tool result has "sources": copy the ones you rely on verbatim into src lines.
 
 Output: only NDJSON, one JSON object per line, no prose and no code fences. In this order:
-1. {"h":{"schemaVersion":"1.0","surfaceId":"main","revision":1,"intent":{"label":"<short intent>","confidence":"high|medium|low"},"root":"<root node id>"}}
+1. {"h":{"schemaVersion":"1.0","surfaceId":"main","revision":1,"intent":{"label":"<short intent, at most 60 characters>","confidence":"high|medium|low"},"root":"<root node id>"}}
 2. one {"src":<source object copied from a tool result>} line per source you cite
 3. {"n":{"id":"<id>","type":"<component>","props":{...},"children":["<child id>"]}} lines, parent before children ("children" only on layout components)
 4. {"a":{"id":"<id>","kind":"<action kind>","componentId":"<node id>","label":"<label>"}} lines for actions the component allows
 Do not write an end line; the server adds it.
 
 Format rules (the validator rejects anything else):
+- Write the NDJSON as the text of your reply, starting with the h line: no words before it, not even on the same line.
+- There is no output or answer tool. Tools only read facts; never call a tool to deliver the screen.
+- Call at most 3 tools, then write the screen.
 - Each unit is one JSON object on one line. Never spread an object over several lines, and never wrap output in code fences.
+- Every id in "children" and every action's componentId must be a node you write.
 - "type" is the component name exactly as listed below, without the version: write "Clarify", never the name with "@" and a version number after it.
 - A node has only "id", "type", "props" and, on layout components, "children". No other keys, such as "version".
 - Leave out an optional prop you have no value for. Never send an empty string or an empty list in its place.
