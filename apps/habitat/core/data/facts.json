@@ -1,0 +1,281 @@
+{
+  "note": "Phase 4 synthetic fixture for the Habitat Stage B live harness (SIE-151). Every figure here was invented by hand to exercise the runtime; none was copied from Open-Meteo, OSM, World Bank, ECB, INE, MIVAU, StatCan or any Stage A folder, and none describes the real city. Only city names and countries are real. Not for product use: the sources are not cleared (G1).",
+  "sources": [
+    {
+      "id": "src_fx_porto",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: Porto place record (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06",
+      "scope": { "country": "PT", "city": "Porto" }
+    },
+    {
+      "id": "src_fx_valencia_es",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: Valencia (Spain) place record (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06",
+      "scope": { "country": "ES", "city": "Valencia" }
+    },
+    {
+      "id": "src_fx_valencia_ve",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: Valencia (Venezuela) place record (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06",
+      "scope": { "country": "VE", "city": "Valencia" }
+    },
+    {
+      "id": "src_fx_climate_2024",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06",
+      "period": { "from": "2024", "to": "2024" }
+    },
+    {
+      "id": "src_fx_mobility",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_price_level",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_basket",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_fx_rate",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: EUR to CAD reference rate (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written synthetic fixture)",
+      "retrievedAt": "2026-12-06"
+    }
+  ],
+  "places": [
+    {
+      "id": "porto",
+      "name": "Porto",
+      "aliases": ["Oporto"],
+      "country": "Portugal",
+      "countryCode": "PT",
+      "summary": "City on the Douro estuary in northern Portugal.",
+      "sourceId": "src_fx_porto"
+    },
+    {
+      "id": "valencia-es",
+      "name": "Valencia",
+      "aliases": ["València"],
+      "country": "Spain",
+      "countryCode": "ES",
+      "summary": "Port city on the Mediterranean coast of eastern Spain.",
+      "sourceId": "src_fx_valencia_es"
+    },
+    {
+      "id": "valencia-ve",
+      "name": "Valencia",
+      "aliases": [],
+      "country": "Venezuela",
+      "countryCode": "VE",
+      "summary": "Inland city in north-central Venezuela.",
+      "sourceId": "src_fx_valencia_ve"
+    }
+  ],
+  "facts": [
+    {
+      "id": "porto-rain",
+      "placeId": "porto",
+      "key": "rain_total_2024",
+      "label": "Total rainfall, 2024 only",
+      "value": 1180,
+      "unit": "mm",
+      "scope": "city",
+      "period": "2024",
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "id": "porto-temp",
+      "placeId": "porto",
+      "key": "temp_mean_2024",
+      "label": "Mean temperature, 2024 only",
+      "value": 15.6,
+      "unit": "°C",
+      "scope": "city",
+      "period": "2024",
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "id": "porto-stops",
+      "placeId": "porto",
+      "key": "mapped_transit_stops",
+      "label": "Mapped public transport stops",
+      "value": 610,
+      "unit": "mapped features",
+      "scope": "city",
+      "period": "2026",
+      "sourceId": "src_fx_mobility"
+    },
+    {
+      "id": "porto-cycle",
+      "placeId": "porto",
+      "key": "mapped_cycleway_km",
+      "label": "Mapped cycleways",
+      "value": 70,
+      "unit": "km",
+      "scope": "city",
+      "period": "2026",
+      "sourceId": "src_fx_mobility"
+    },
+    {
+      "id": "porto-price",
+      "placeId": "porto",
+      "key": "price_level_vs_canada",
+      "label": "Non-housing price level vs Canada (country-level, Portugal)",
+      "value": 0.71,
+      "unit": "ratio",
+      "scope": "country",
+      "period": "2021",
+      "sourceId": "src_fx_price_level"
+    },
+    {
+      "id": "valencia-es-rain",
+      "placeId": "valencia-es",
+      "key": "rain_total_2024",
+      "label": "Total rainfall, 2024 only",
+      "value": 410,
+      "unit": "mm",
+      "scope": "city",
+      "period": "2024",
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "id": "valencia-es-temp",
+      "placeId": "valencia-es",
+      "key": "temp_mean_2024",
+      "label": "Mean temperature, 2024 only",
+      "value": 18.9,
+      "unit": "°C",
+      "scope": "city",
+      "period": "2024",
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "id": "valencia-es-stops",
+      "placeId": "valencia-es",
+      "key": "mapped_transit_stops",
+      "label": "Mapped public transport stops",
+      "value": 880,
+      "unit": "mapped features",
+      "scope": "city",
+      "period": "2026",
+      "sourceId": "src_fx_mobility"
+    },
+    {
+      "id": "valencia-es-cycle",
+      "placeId": "valencia-es",
+      "key": "mapped_cycleway_km",
+      "label": "Mapped cycleways",
+      "value": 160,
+      "unit": "km",
+      "scope": "city",
+      "period": "2026",
+      "sourceId": "src_fx_mobility"
+    },
+    {
+      "id": "valencia-es-price",
+      "placeId": "valencia-es",
+      "key": "price_level_vs_canada",
+      "label": "Non-housing price level vs Canada (country-level, Spain)",
+      "value": 0.74,
+      "unit": "ratio",
+      "scope": "country",
+      "period": "2021",
+      "sourceId": "src_fx_price_level"
+    },
+    {
+      "id": "valencia-ve-rain",
+      "placeId": "valencia-ve",
+      "key": "rain_total_2024",
+      "label": "Total rainfall, 2024 only",
+      "value": 960,
+      "unit": "mm",
+      "scope": "city",
+      "period": "2024",
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "id": "valencia-ve-temp",
+      "placeId": "valencia-ve",
+      "key": "temp_mean_2024",
+      "label": "Mean temperature, 2024 only",
+      "value": 25.1,
+      "unit": "°C",
+      "scope": "city",
+      "period": "2024",
+      "sourceId": "src_fx_climate_2024"
+    }
+  ],
+  "climate": [
+    {
+      "placeId": "porto",
+      "month": "2024-01",
+      "rainMm": 112,
+      "meanTempC": 10.4,
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "placeId": "porto",
+      "month": "2024-07",
+      "rainMm": 18,
+      "meanTempC": 20.6,
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "placeId": "valencia-es",
+      "month": "2024-01",
+      "rainMm": 22,
+      "meanTempC": 11.8,
+      "sourceId": "src_fx_climate_2024"
+    },
+    {
+      "placeId": "valencia-es",
+      "month": "2024-07",
+      "rainMm": 4,
+      "meanTempC": 26.3,
+      "sourceId": "src_fx_climate_2024"
+    }
+  ],
+  "baskets": [
+    {
+      "placeId": "porto",
+      "lines": [
+        { "key": "groceries", "label": "Groceries", "amountMinor": 52000 },
+        { "key": "transport", "label": "Public transport pass", "amountMinor": 6000 },
+        { "key": "utilities", "label": "Utilities and phone", "amountMinor": 15500 },
+        { "key": "leisure", "label": "Eating out and leisure", "amountMinor": 31000 }
+      ],
+      "sourceId": "src_fx_basket"
+    },
+    {
+      "placeId": "valencia-es",
+      "lines": [
+        { "key": "groceries", "label": "Groceries", "amountMinor": 49000 },
+        { "key": "transport", "label": "Public transport pass", "amountMinor": 7500 },
+        { "key": "utilities", "label": "Utilities and phone", "amountMinor": 16000 },
+        { "key": "leisure", "label": "Eating out and leisure", "amountMinor": 33500 }
+      ],
+      "sourceId": "src_fx_basket"
+    }
+  ],
+  "fx": { "base": "EUR", "quote": "CAD", "quotePerBaseMilli": 1500, "sourceId": "src_fx_fx_rate" }
+}

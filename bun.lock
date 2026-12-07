@@ -24,6 +24,23 @@
         "vitest": "^5.1.1",
       },
     },
+    "apps/habitat/core": {
+      "name": "@portfolio/habitat-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
     "apps/mosaic/api": {
       "name": "@portfolio/mosaic-api",
       "version": "0.0.0",
@@ -586,6 +603,8 @@
     "@portfolio/forma-core": ["@portfolio/forma-core@workspace:apps/forma/core"],
 
     "@portfolio/genui": ["@portfolio/genui@workspace:packages/genui"],
+
+    "@portfolio/habitat-core": ["@portfolio/habitat-core@workspace:apps/habitat/core"],
 
     "@portfolio/mosaic-api": ["@portfolio/mosaic-api@workspace:apps/mosaic/api"],
 
