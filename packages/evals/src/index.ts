@@ -7,3 +7,4 @@ export * from './runner.js';
 export * from './cli.js';
 export * from './live.js';
 export * from './live-cli.js';
+export * from './regressions.js';

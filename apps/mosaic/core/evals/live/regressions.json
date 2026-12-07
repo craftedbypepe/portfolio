@@ -1,0 +1,40 @@
+{
+  "note": "Model outputs recorded in Stage B live runs (SIE-151), replayed through the live scorer at $0. Mode: recorded, never live. \"recorded\" is how the run scored the output; \"expected\" is how the current scorer and cases score it.",
+  "scoreWith": "mosaic-format.plan.json",
+  "fixtures": [
+    {
+      "id": "MOS-R-01",
+      "cause": "A leaf node line one brace short drops the Comparison",
+      "caseId": "MOS-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "recordedFrom": "runs/mosaic-step2-2026-12/report-2026-12-07T00-58-23-611Z.json",
+      "recorded": {
+        "outcome": "repair",
+        "problems": ["missing one of Comparison"]
+      },
+      "expected": {
+        "outcome": "repair",
+        "problems": ["missing one of Comparison"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Marcel Breuer with Japanese furniture\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Breuer and Japanese furniture\"},\"children\":[\"cmp\",\"note\",\"ref_breuer\",\"ref_japan\"]}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Works lists for Breuer and the Japanese furniture tradition were not retrieved in this session, so this comparison covers only kind, dates and summary. Both source records are marked as unverified fixtures.\",\"tone\":\"caption\"}}}\n{\"n\":{\"id\":\"ref_breuer\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_breuer\",\"label\":\"Marcel Breuer person record\"}}}\n{\"n\":{\"id\":\"ref_japan\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_japan\",\"label\":\"Japanese furniture records\"}}}\n{\"a\":{\"id\":\"a_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}\n{\"end\":true}"
+    },
+    {
+      "id": "MOS-R-02",
+      "cause": "No ExhibitionBoard for an exhibition request",
+      "caseId": "MOS-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "recordedFrom": "runs/mosaic-step2-2026-12/report-2026-12-07T00-58-23-611Z.json",
+      "recorded": {
+        "outcome": "repair",
+        "problems": ["missing one of ExhibitionBoard"]
+      },
+      "expected": {
+        "outcome": "repair",
+        "problems": ["missing one of ExhibitionBoard"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Exhibition on honest materials and reduced form\",\"confidence\":\"medium\"},\"root\":\"stack-main\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"stack-main\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Honest materials and reduced form\"},\"children\":[\"board-main\",\"note-main\"]}}\n{\"n\":{\"id\":\"note-main\",\"type\":\"Text\",\"props\":{\"text\":\"Pairing Breuer with Japanese furniture is a curatorial reading of the theme. I did not check for a documented link between these makers, so the rationales above are interpretation and do not imply influence.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"act-refine\",\"kind\":\"refine\",\"componentId\":\"board-main\",\"label\":\"Refine the exhibition\"}}\n{\"a\":{\"id\":\"act-select\",\"kind\":\"select\",\"componentId\":\"board-main\",\"label\":\"Select an exhibit\"}}\n{\"end\":true}"
+    }
+  ]
+}
