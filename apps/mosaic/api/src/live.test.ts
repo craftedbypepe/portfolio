@@ -19,27 +19,27 @@ const plan = LivePlanSchema.parse(
 );
 
 describe('Mosaic live composer (stand-in model, $0)', () => {
-  it('the re-pilot plan is approved, on prompt v2, with the same cases and its own $2 ceiling', () => {
-    const repilot = LivePlanSchema.parse(
+  it('the step-2 plan is on the current prompt, with the pilot cases and a $1.65 share of the $10 ceiling', () => {
+    const step2 = LivePlanSchema.parse(
       JSON.parse(
         readFileSync(
-          join(
-            import.meta.dirname,
-            '..',
-            '..',
-            'core',
-            'evals',
-            'live',
-            'mosaic-repilot.plan.json',
-          ),
+          join(import.meta.dirname, '..', '..', 'core', 'evals', 'live', 'mosaic-step2.plan.json'),
           'utf8',
         ),
       ),
     );
-    expect(repilot.promptVersion).toBe(LIVE_PROMPT_VERSION);
-    expect(repilot.approval).toMatchObject({ on: '2026-12-06', ref: 'SIE-151' });
-    expect(repilot.cases).toEqual(plan.cases);
-    expect(repilot.ceilingUsd).toBe(2);
+    expect(step2.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    expect(step2.approval).toMatchObject({ on: '2026-12-06', ref: 'SIE-151' });
+    expect(step2.cases).toEqual(plan.cases);
+    expect(step2.ceilingUsd).toBe(1.65);
+  });
+
+  it('the prompt carries the re-pilot fixes (2026-12-06)', () => {
+    const p = liveInstructions();
+    expect(p).toContain('There is no output or answer tool');
+    expect(p).toContain('Call at most 3 tools');
+    expect(p).toContain('no words before it, not even on the same line');
+    expect(p).toContain('at most 60 characters');
   });
 
   it('the pilot plan is 5 cases, 2 of them negative, on the approved pair', () => {

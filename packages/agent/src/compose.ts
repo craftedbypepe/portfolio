@@ -80,7 +80,9 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
     return unit;
   };
   const frame = (line: string): string | null => {
-    const t = line.trim();
+    // A model sometimes writes a sentence and then the unit on the same line; keep the unit, drop the prose.
+    const start = line.search(/\{"(?:h|src|n|a)":/);
+    const t = (start > 0 ? line.slice(start) : line).trim();
     if (!t || t.length > MAX_LINE) return null;
     try {
       const unit = JSON.parse(t) as Record<string, unknown>;

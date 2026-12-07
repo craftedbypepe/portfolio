@@ -311,4 +311,23 @@ describe('SF-06 Mastra + AI SDK + Express + genui', () => {
     }));
     expect(seen.map(([, ok]) => ok)).toEqual([false, false, true, false]);
   });
+
+  it('keeps a unit written after prose on the same line, and drops the prose', async () => {
+    const first = answerText.split('\n')[0]!;
+    const scripted = scriptedModel([{ text: `I checked the facts.${first}\n` }]);
+    const agent = new Agent({
+      id: 'composer',
+      name: 'composer',
+      instructions: 'Compose UI as NDJSON units.',
+      model: scripted.model,
+    });
+    const out: string[] = [];
+    for await (const line of composeStream({
+      agent,
+      input: 'Tell me about the chair',
+      signal: new AbortController().signal,
+    }))
+      out.push(line);
+    expect(out[0]).toBe(JSON.stringify(JSON.parse(first)));
+  });
 });

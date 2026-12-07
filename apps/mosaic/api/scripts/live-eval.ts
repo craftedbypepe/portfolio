@@ -1,7 +1,7 @@
 // Stage B live evaluation for Mosaic (SIE-151). Dry run by default ($0): prints the plan and its worst case.
 //   bun scripts/live-eval.ts                                         # dry run, no call
-//   bun scripts/live-eval.ts --live --confirm mosaic-repilot-2026-12   # real calls, needs ANTHROPIC_API_KEY
-// The current plan is the re-pilot (prompt v2, approved 2026-12-06). The completed v1 pilot stays as evidence.
+//   bun scripts/live-eval.ts --live --confirm mosaic-step2-2026-12   # real calls, needs ANTHROPIC_API_KEY
+// The current plan is Mosaic's share of Stage B step 2 (prompt v3). The pilot and re-pilot stay as evidence.
 // The key comes from the owner's own shell, never from git, chat or Vercel. Spend is capped by the plan.
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ import { FACTS, mosaicRuntime } from '@portfolio/mosaic-core';
 import { LIVE_PROMPT_VERSION, mosaicLiveComposer } from '../src/live.js';
 
 const evals = join(import.meta.dirname, '..', '..', 'core', 'evals', 'live');
-const planFile = join(evals, 'mosaic-repilot.plan.json');
+const planFile = join(evals, 'mosaic-step2.plan.json');
 const plan = LivePlanSchema.parse(JSON.parse(readFileSync(planFile, 'utf8')));
 
 // A plan is tied to one prompt and one fact set: refuse if either changed since it was written.
