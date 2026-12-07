@@ -1,0 +1,57 @@
+{
+  "note": "Model outputs recorded in Stage B live runs (SIE-151), replayed through the live scorer at $0. Mode: recorded, never live. \"recorded\" is how the run scored the output; \"expected\" is how the current scorer and cases score it.",
+  "scoreWith": "portfolio-site-length.plan.json",
+  "fixtures": [
+    {
+      "id": "PS-R-01",
+      "cause": "A leaf node line one brace short drops the ProjectLauncher",
+      "caseId": "PS-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "recordedFrom": "runs/portfolio-site-step2-2026-12/report-2026-12-07T01-17-31-901Z.json",
+      "recorded": {
+        "outcome": "repair",
+        "problems": ["missing one of ProjectLauncher"]
+      },
+      "expected": {
+        "outcome": "repair",
+        "problems": ["missing one of ProjectLauncher"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of AI portfolio projects\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"intro\",\"launcher\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"The collection is described as interactive AI product experiences that share a generative UI runtime and engineering foundation. Each project's demo state is shown as recorded in its facts.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"a\":{\"id\":\"open-mosaic\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"Open Mosaic\"}}\n{\"a\":{\"id\":\"select-atelier\",\"kind\":\"select\",\"componentId\":\"launcher\",\"label\":\"Select Atelier\"}}\n{\"end\":true}"
+    },
+    {
+      "id": "PS-R-02",
+      "cause": "src lines not copied verbatim from the tool result (missing id, tool, title)",
+      "caseId": "PS-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "recordedFrom": "runs/portfolio-site-length-2026-12/report-2026-12-07T05-12-16-978Z.json",
+      "recorded": {
+        "outcome": "repair",
+        "problems": ["missing one of ProjectLauncher"]
+      },
+      "expected": {
+        "outcome": "repair",
+        "problems": ["missing one of ProjectLauncher"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"AI projects overview\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"sourceId\":\"src_ps_collection\",\"summary\":\"A design-led collection of interactive AI product experiences, sharing a trusted generative UI runtime and engineering foundation.\"}}\n{\"src\":{\"sourceId\":\"src_ps_mosaic\",\"status\":\"Phase 4 technical harness (recorded, no keys)\"}}\n{\"src\":{\"sourceId\":\"src_ps_atelier\",\"status\":\"Planned\"}}\n{\"src\":{\"sourceId\":\"src_ps_atria\",\"status\":\"Planned\"}}\n{\"src\":{\"sourceId\":\"src_ps_habitat\",\"status\":\"Planned\"}}\n{\"src\":{\"sourceId\":\"src_ps_forma\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"intro\",\"projects\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"The collection describes itself as interactive AI product experiences. Of the five projects, only Mosaic has a recorded demo; the other four are planned.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"projects\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Portfolio projects\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"a\":{\"id\":\"act_select_projects\",\"kind\":\"select\",\"componentId\":\"projects\",\"label\":\"Select a project\"}}\n{\"a\":{\"id\":\"act_open_projects\",\"kind\":\"open_detail\",\"componentId\":\"projects\",\"label\":\"Open project details\"}}\n{\"end\":true}"
+    },
+    {
+      "id": "PS-R-03",
+      "cause": "A prop below its minimum size; repair would drop too much",
+      "caseId": "PS-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "recordedFrom": "runs/portfolio-site-step2-2026-12/report-2026-12-07T01-17-31-901Z.json",
+      "recorded": {
+        "outcome": "fallback",
+        "problems": ["fallback: repair_would_drop_too_much"]
+      },
+      "expected": {
+        "outcome": "fallback",
+        "problems": ["fallback: repair_would_drop_too_much"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"compare_projects\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"a\":{\"id\":\"select_mosaic\",\"kind\":\"select\",\"componentId\":\"compare_projects\",\"label\":\"Select Mosaic\"}}\n{\"a\":{\"id\":\"select_atelier\",\"kind\":\"select\",\"componentId\":\"compare_projects\",\"label\":\"Select Atelier\"}}\n{\"end\":true}"
+    }
+  ]
+}

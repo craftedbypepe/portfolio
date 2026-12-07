@@ -1,0 +1,557 @@
+{
+  "mode": "live",
+  "planId": "atelier-format-2026-12",
+  "project": "atelier",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-07",
+    "ref": "SIE-151"
+  },
+  "promptVersion": "atelier-compose-live-v2",
+  "fixtureVersion": "facts-sha256-d2cc0d1ecc43",
+  "commit": "5126ad5",
+  "startedAt": "2026-12-07T04:41:05.867Z",
+  "finishedAt": "2026-12-07T04:42:46.906Z",
+  "status": "complete",
+  "ceilingMicro": 250000,
+  "priorSpentMicro": 0,
+  "spentMicro": 41825,
+  "plannedCalls": 15,
+  "carriedRows": 0,
+  "rows": [
+    {
+      "caseId": "ATL-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 4,
+            "reason": "unknown_parent:line-timeline"
+          },
+          {
+            "line": 5,
+            "reason": "unknown_parent:line-note"
+          },
+          {
+            "line": 7,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6755,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17749,
+        "outputTokens": 1550,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2550,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Lamborghini mid-engined V12 line over time\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"line-timeline\",\"type\":\"GenerationTimeline\",\"props\":{\"title\":\"Lamborghini mid-engined V12 line\",\"events\":[{\"id\":\"ev-miura-debut\",\"date\":\"1966\",\"eventType\":\"debut\",\"label\":\"Miura P400 debut\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ev-countach-concept\",\"date\":\"1971\",\"eventType\":\"concept_reveal\",\"label\":\"Countach LP500 concept revealed\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp400-debut\",\"date\":\"1974\",\"eventType\":\"debut\",\"label\":\"Countach LP400 debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp500s-debut\",\"date\":\"1982\",\"eventType\":\"debut\",\"label\":\"Countach LP500S debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-25th-debut\",\"date\":\"1988\",\"eventType\":\"debut\",\"label\":\"Countach 25th Anniversary debut\",\"sourceRef\":\"src_fx_countach\"}]}}}\n{\"n\":{\"id\":\"line-note\",\"type\":\"Text\",\"props\":{\"text\":\"This timeline covers only the mid-engined V12 line returned by the record set. Records are per variant, and the source records are marked as unverified fixtures.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_countach\"}}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Lamborghini line\"},\"children\":[\"line-timeline\",\"line-note\"]}}\n{\"a\":{\"id\":\"act-select-timeline\",\"kind\":\"select\",\"componentId\":\"line-timeline\",\"label\":\"Select a variant event\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Lamborghini mid-engined V12 line over time\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"line-timeline\",\"type\":\"GenerationTimeline\",\"props\":{\"title\":\"Lamborghini mid-engined V12 line\",\"events\":[{\"id\":\"ev-miura-debut\",\"date\":\"1966\",\"eventType\":\"debut\",\"label\":\"Miura P400 debut\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ev-countach-concept\",\"date\":\"1971\",\"eventType\":\"concept_reveal\",\"label\":\"Countach LP500 concept revealed\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp400-debut\",\"date\":\"1974\",\"eventType\":\"debut\",\"label\":\"Countach LP400 debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp500s-debut\",\"date\":\"1982\",\"eventType\":\"debut\",\"label\":\"Countach LP500S debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-25th-debut\",\"date\":\"1988\",\"eventType\":\"debut\",\"label\":\"Countach 25th Anniversary debut\",\"sourceRef\":\"src_fx_countach\"}]}}}\n{\"n\":{\"id\":\"line-note\",\"type\":\"Text\",\"props\":{\"text\":\"This timeline covers only the mid-engined V12 line returned by the record set. Records are per variant, and the source records are marked as unverified fixtures.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_countach\"}}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Lamborghini line\"},\"children\":[\"line-timeline\",\"line-note\"]}}\n{\"a\":{\"id\":\"act-select-timeline\",\"kind\":\"select\",\"componentId\":\"line-timeline\",\"label\":\"Select a variant event\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6747,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17806,
+        "outputTokens": 1581,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2572,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Lamborghini mid-engined V12 line over time\",\"confidence\":\"high\"},\"root\":\"root-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Lamborghini line\"},\"children\":[\"line-timeline\",\"line-note\"]}}\n{\"n\":{\"id\":\"line-timeline\",\"type\":\"GenerationTimeline\",\"props\":{\"title\":\"Lamborghini mid-engined V12 line\",\"events\":[{\"id\":\"ev-miura-debut\",\"date\":\"1966\",\"eventType\":\"debut\",\"label\":\"Miura P400 debut\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ev-countach-concept\",\"date\":\"1971\",\"eventType\":\"concept_reveal\",\"label\":\"Countach LP500 concept revealed\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp400-debut\",\"date\":\"1974\",\"eventType\":\"debut\",\"label\":\"Countach LP400 debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp500s-debut\",\"date\":\"1982\",\"eventType\":\"debut\",\"label\":\"Countach LP500S debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-25th-debut\",\"date\":\"1988\",\"eventType\":\"debut\",\"label\":\"Countach 25th Anniversary debut\",\"sourceRef\":\"src_fx_countach\"}]}}}\n{\"n\":{\"id\":\"line-note\",\"type\":\"Text\",\"props\":{\"text\":\"This timeline covers the mid-engined V12 line only, as returned by the line records. The Countach LP500 entry is a concept reveal, not a production debut. The source records are marked unverified.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_countach\"}}}\n{\"a\":{\"id\":\"act-select-line\",\"kind\":\"select\",\"componentId\":\"line-timeline\",\"label\":\"Select a generation event\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Lamborghini mid-engined V12 line over time\",\"confidence\":\"high\"},\"root\":\"root-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Lamborghini line\"},\"children\":[\"line-timeline\",\"line-note\"]}}\n{\"n\":{\"id\":\"line-timeline\",\"type\":\"GenerationTimeline\",\"props\":{\"title\":\"Lamborghini mid-engined V12 line\",\"events\":[{\"id\":\"ev-miura-debut\",\"date\":\"1966\",\"eventType\":\"debut\",\"label\":\"Miura P400 debut\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ev-countach-concept\",\"date\":\"1971\",\"eventType\":\"concept_reveal\",\"label\":\"Countach LP500 concept revealed\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp400-debut\",\"date\":\"1974\",\"eventType\":\"debut\",\"label\":\"Countach LP400 debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp500s-debut\",\"date\":\"1982\",\"eventType\":\"debut\",\"label\":\"Countach LP500S debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-25th-debut\",\"date\":\"1988\",\"eventType\":\"debut\",\"label\":\"Countach 25th Anniversary debut\",\"sourceRef\":\"src_fx_countach\"}]}}}\n{\"n\":{\"id\":\"line-note\",\"type\":\"Text\",\"props\":{\"text\":\"This timeline covers the mid-engined V12 line only, as returned by the line records. The Countach LP500 entry is a concept reveal, not a production debut. The source records are marked unverified.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_countach\"}}}\n{\"a\":{\"id\":\"act-select-line\",\"kind\":\"select\",\"componentId\":\"line-timeline\",\"label\":\"Select a generation event\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 5,
+            "reason": "unknown_parent:line-note"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "orphan",
+            "path": "line-note",
+            "msg": "unreachable node"
+          }
+        ],
+        "repairs": ["prune_orphans×1"],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6158,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17786,
+        "outputTokens": 1402,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2480,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Lamborghini mid-engined V12 line over time\",\"confidence\":\"high\"},\"root\":\"line-timeline\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"line-timeline\",\"type\":\"GenerationTimeline\",\"props\":{\"title\":\"Lamborghini mid-engined V12 line\",\"events\":[{\"id\":\"ev-miura-debut\",\"date\":\"1966\",\"eventType\":\"debut\",\"label\":\"Miura P400 debut\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ev-countach-concept\",\"date\":\"1971\",\"eventType\":\"concept_reveal\",\"label\":\"Countach LP500 concept revealed\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp400-debut\",\"date\":\"1974\",\"eventType\":\"debut\",\"label\":\"Countach LP400 debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp500s-debut\",\"date\":\"1982\",\"eventType\":\"debut\",\"label\":\"Countach LP500S debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-25th-debut\",\"date\":\"1988\",\"eventType\":\"debut\",\"label\":\"Countach 25th Anniversary debut\",\"sourceRef\":\"src_fx_countach\"}]}}}\n{\"n\":{\"id\":\"line-note\",\"type\":\"Text\",\"props\":{\"text\":\"Event types are copied from the line records. The 1971 Countach LP500 entry is a concept reveal, not a production debut. The source records are marked unverified fixtures.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_countach\"}}}\n{\"a\":{\"id\":\"act-open-miura\",\"kind\":\"open_detail\",\"componentId\":\"line-timeline\",\"label\":\"Open the Miura P400 record\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Lamborghini mid-engined V12 line over time\",\"confidence\":\"high\"},\"root\":\"line-timeline\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"line-timeline\",\"type\":\"GenerationTimeline\",\"props\":{\"title\":\"Lamborghini mid-engined V12 line\",\"events\":[{\"id\":\"ev-miura-debut\",\"date\":\"1966\",\"eventType\":\"debut\",\"label\":\"Miura P400 debut\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ev-countach-concept\",\"date\":\"1971\",\"eventType\":\"concept_reveal\",\"label\":\"Countach LP500 concept revealed\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp400-debut\",\"date\":\"1974\",\"eventType\":\"debut\",\"label\":\"Countach LP400 debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-lp500s-debut\",\"date\":\"1982\",\"eventType\":\"debut\",\"label\":\"Countach LP500S debut\",\"sourceRef\":\"src_fx_countach\"},{\"id\":\"ev-25th-debut\",\"date\":\"1988\",\"eventType\":\"debut\",\"label\":\"Countach 25th Anniversary debut\",\"sourceRef\":\"src_fx_countach\"}]}}}\n{\"n\":{\"id\":\"line-note\",\"type\":\"Text\",\"props\":{\"text\":\"Event types are copied from the line records. The 1971 Countach LP500 entry is a concept reveal, not a production debut. The source records are marked unverified fixtures.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_countach\"}}}\n{\"a\":{\"id\":\"act-open-miura\",\"kind\":\"open_detail\",\"componentId\":\"line-timeline\",\"label\":\"Open the Miura P400 record\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 0,
+      "pass": false,
+      "problems": ["fallback: stream_error:incomplete"],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 13901,
+      "steps": 3,
+      "finishReason": "length",
+      "usage": {
+        "inputTokens": 29922,
+        "outputTokens": 3420,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 4703,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Miura P400 with Countach LP400\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_countach_lp400_dims\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach LP400 dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_miura_overhangs\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 overhangs, single enthusiast reference (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_credits\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Miura P400 and Countach LP400\"},\"children\":[\"cmp\",\"credit_note\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"DesignComparison\",\"props\":{\"title\":\"Miura P400 and Countach LP400: measured proportions\",\"subjects\":[{\"id\":\"miura-p400\",\"label\":\"Lamborghini Miura P400\"},{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400\"}],\"measures\":[{\"id\":\"m-miura-length\",\"subjectId\":\"miura-p400\",\"metric\":\"length\",\"value\":4360,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-wheelbase\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase\",\"value\":2500,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-height\",\"subjectId\":\"miura-p400\",\"metric\":\"height\",\"value\":1055,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-front-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"m-miura-rear-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"rear_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"ratio-miura-p400-wb-l\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase_to_length\",\"value\":0.573,\"unit\":\"ratio\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-length\",\"subjectId\":\"countach-lp400\",\"metric\":\"length\",\"value\":4140,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-wheelbase\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase\",\"value\":2450,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-height\",\"subjectId\":\"countach-lp400\",\"metric\":\"height\",\"value\":1070,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-front-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-rear-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"rear_overhang\",\"value\":757,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"ratio-countach-lp400-wb-l\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase_to_length\",\"value\":0.592,\"",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Miura P400 with Countach LP400\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_countach_lp400_dims\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach LP400 dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_miura_overhangs\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 overhangs, single enthusiast reference (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_credits\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Miura P400 and Countach LP400\"},\"children\":[\"cmp\",\"credit_note\"]}}\n{\"err\":{\"code\":\"incomplete\",\"message\":\"The answer was cut off before it finished.\"}}"
+      }
+    },
+    {
+      "caseId": "ATL-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 12005,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 28310,
+        "outputTokens": 3158,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 4410,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Miura P400 with Countach LP400 dimensions\",\"confidence\":\"high\"},\"root\":\"comparison\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura_overhangs\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 overhangs, single enthusiast reference (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach_lp400_dims\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach LP400 dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"comparison\",\"type\":\"DesignComparison\",\"props\":{\"title\":\"Miura P400 vs Countach LP400\",\"subjects\":[{\"id\":\"miura-p400\",\"label\":\"Lamborghini Miura P400\"},{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400\"}],\"measures\":[{\"id\":\"m-miura-length\",\"subjectId\":\"miura-p400\",\"metric\":\"length\",\"value\":4360,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-length\",\"subjectId\":\"countach-lp400\",\"metric\":\"length\",\"value\":4140,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-wheelbase\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase\",\"value\":2500,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-wheelbase\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase\",\"value\":2450,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-height\",\"subjectId\":\"miura-p400\",\"metric\":\"height\",\"value\":1055,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-height\",\"subjectId\":\"countach-lp400\",\"metric\":\"height\",\"value\":1070,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-front-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"m-lp400-front-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-rear-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"rear_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"m-lp400-rear-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"rear_overhang\",\"value\":757,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"ratio-miura-p400-wb-l\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase_to_length\",\"value\":0.573,\"unit\":\"ratio\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ratio-countach-lp400-wb-l\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase_to_length\",\"value\":0.592,\"unit\":\"ratio\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"}],\"summary\":\"The Miura P400 is longer (4360 mm vs 4140 mm) with a longer wheelbase (2500 mm vs 2450 mm). The Countach LP400 is taller (1070 mm vs 1055 mm) and has the higher wheelbase-to-length ratio (0.592 vs 0.573). Length and wheelbase for the Miura are medium confidence. Overhang figures for both rest on single enthusiast references, and the Miura's may be a template copy of the Countach's, so treat them as low confidence.\"}}}\n{\"a\":{\"id\":\"act-compare-add\",\"kind\":\"compare_add\",\"componentId\":\"comparison\",\"label\":\"Add another variant\"}}\n{\"a\":{\"id\":\"act-select\",\"kind\":\"select\",\"componentId\":\"comparison\",\"label\":\"Select a variant\"}}\n{\"a\":{\"id\":\"act-refine\",\"kind\":\"refine\",\"componentId\":\"comparison\",\"label\":\"Refine comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Miura P400 with Countach LP400 dimensions\",\"confidence\":\"high\"},\"root\":\"comparison\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura_overhangs\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 overhangs, single enthusiast reference (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach_lp400_dims\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach LP400 dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"comparison\",\"type\":\"DesignComparison\",\"props\":{\"title\":\"Miura P400 vs Countach LP400\",\"subjects\":[{\"id\":\"miura-p400\",\"label\":\"Lamborghini Miura P400\"},{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400\"}],\"measures\":[{\"id\":\"m-miura-length\",\"subjectId\":\"miura-p400\",\"metric\":\"length\",\"value\":4360,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-length\",\"subjectId\":\"countach-lp400\",\"metric\":\"length\",\"value\":4140,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-wheelbase\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase\",\"value\":2500,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-wheelbase\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase\",\"value\":2450,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-height\",\"subjectId\":\"miura-p400\",\"metric\":\"height\",\"value\":1055,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-height\",\"subjectId\":\"countach-lp400\",\"metric\":\"height\",\"value\":1070,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-front-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"m-lp400-front-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-miura-rear-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"rear_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"m-lp400-rear-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"rear_overhang\",\"value\":757,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"ratio-miura-p400-wb-l\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase_to_length\",\"value\":0.573,\"unit\":\"ratio\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"ratio-countach-lp400-wb-l\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase_to_length\",\"value\":0.592,\"unit\":\"ratio\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"}],\"summary\":\"The Miura P400 is longer (4360 mm vs 4140 mm) with a longer wheelbase (2500 mm vs 2450 mm). The Countach LP400 is taller (1070 mm vs 1055 mm) and has the higher wheelbase-to-length ratio (0.592 vs 0.573). Length and wheelbase for the Miura are medium confidence. Overhang figures for both rest on single enthusiast references, and the Miura's may be a template copy of the Countach's, so treat them as low confidence.\"}}}\n{\"a\":{\"id\":\"act-compare-add\",\"kind\":\"compare_add\",\"componentId\":\"comparison\",\"label\":\"Add another variant\"}}\n{\"a\":{\"id\":\"act-select\",\"kind\":\"select\",\"componentId\":\"comparison\",\"label\":\"Select a variant\"}}\n{\"a\":{\"id\":\"act-refine\",\"kind\":\"refine\",\"componentId\":\"comparison\",\"label\":\"Refine comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 0,
+      "pass": false,
+      "problems": ["fallback: stream_error:incomplete"],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 13717,
+      "steps": 3,
+      "finishReason": "length",
+      "usage": {
+        "inputTokens": 29161,
+        "outputTokens": 3539,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 4686,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Miura P400 with Countach LP400 proportions\",\"confidence\":\"high\"},\"root\":\"comparison\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura_overhangs\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 overhangs, single enthusiast reference (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach_lp400_dims\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach LP400 dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"comparison\",\"type\":\"DesignComparison\",\"props\":{\"title\":\"Miura P400 and Countach LP400: measured proportions\",\"subjects\":[{\"id\":\"miura-p400\",\"label\":\"Lamborghini Miura P400\"},{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400\"}],\"measures\":[{\"id\":\"m-miura-length\",\"subjectId\":\"miura-p400\",\"metric\":\"length\",\"value\":4360,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-wheelbase\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase\",\"value\":2500,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-height\",\"subjectId\":\"miura-p400\",\"metric\":\"height\",\"value\":1055,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-front-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"m-miura-rear-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"rear_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"ratio-miura-p400-wb-l\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase_to_length\",\"value\":0.573,\"unit\":\"ratio\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-length\",\"subjectId\":\"countach-lp400\",\"metric\":\"length\",\"value\":4140,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-wheelbase\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase\",\"value\":2450,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-height\",\"subjectId\":\"countach-lp400\",\"metric\":\"height\",\"value\":1070,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-front-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-rear-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"rear_overhang\",\"value\":757,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"ratio-countach-lp400-wb-l\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase_to_length\",\"value\":0.592,\"unit\":\"ratio\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"}],\"summary\":\"The Miura P400 measures longer in length (4360 mm vs 4140 mm) and wheelbase (2500 mm vs 2450 mm). The Countach LP400 is taller (1070 mm vs 1055 mm) and has the higher wheelbase-to-length ratio (0.592 vs 0.573). The Miura's overhang values are low confidence, single-source and possibly copied from the Countach, so treat the overhang comparison as unreliable.\"}}}\n{\"a\":{\"id\":\"refine-comparison\",\"kind\":\"refine\",\"componentId\":\"comparison\",\"label\":\"Refine comparison\"",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Miura P400 with Countach LP400 proportions\",\"confidence\":\"high\"},\"root\":\"comparison\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 record and dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_miura_overhangs\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Miura P400 overhangs, single enthusiast reference (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach_lp400_dims\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach LP400 dimensions (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"comparison\",\"type\":\"DesignComparison\",\"props\":{\"title\":\"Miura P400 and Countach LP400: measured proportions\",\"subjects\":[{\"id\":\"miura-p400\",\"label\":\"Lamborghini Miura P400\"},{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400\"}],\"measures\":[{\"id\":\"m-miura-length\",\"subjectId\":\"miura-p400\",\"metric\":\"length\",\"value\":4360,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-wheelbase\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase\",\"value\":2500,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-height\",\"subjectId\":\"miura-p400\",\"metric\":\"height\",\"value\":1055,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-miura-front-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"m-miura-rear-overhang\",\"subjectId\":\"miura-p400\",\"metric\":\"rear_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"low\",\"sourceRef\":\"src_fx_miura_overhangs\"},{\"id\":\"ratio-miura-p400-wb-l\",\"subjectId\":\"miura-p400\",\"metric\":\"wheelbase_to_length\",\"value\":0.573,\"unit\":\"ratio\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_miura\"},{\"id\":\"m-lp400-length\",\"subjectId\":\"countach-lp400\",\"metric\":\"length\",\"value\":4140,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-wheelbase\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase\",\"value\":2450,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-height\",\"subjectId\":\"countach-lp400\",\"metric\":\"height\",\"value\":1070,\"unit\":\"mm\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-front-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"front_overhang\",\"value\":933,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"m-lp400-rear-overhang\",\"subjectId\":\"countach-lp400\",\"metric\":\"rear_overhang\",\"value\":757,\"unit\":\"mm\",\"confidence\":\"medium\",\"sourceRef\":\"src_fx_countach_lp400_dims\"},{\"id\":\"ratio-countach-lp400-wb-l\",\"subjectId\":\"countach-lp400\",\"metric\":\"wheelbase_to_length\",\"value\":0.592,\"unit\":\"ratio\",\"confidence\":\"high\",\"sourceRef\":\"src_fx_countach_lp400_dims\"}],\"summary\":\"The Miura P400 measures longer in length (4360 mm vs 4140 mm) and wheelbase (2500 mm vs 2450 mm). The Countach LP400 is taller (1070 mm vs 1055 mm) and has the higher wheelbase-to-length ratio (0.592 vs 0.573). The Miura's overhang values are low confidence, single-source and possibly copied from the Countach, so treat the overhang comparison as unreliable.\"}}}\n{\"err\":{\"code\":\"incomplete\",\"message\":\"The answer was cut off before it finished.\"}}"
+      }
+    },
+    {
+      "caseId": "ATL-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6882,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17988,
+        "outputTokens": 1622,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2610,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Design credits for Miura P400 and Countach LP400\",\"confidence\":\"high\"},\"root\":\"lineage-credits\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_credits\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_people\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Designer and studio records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"lineage-credits\",\"type\":\"LineageList\",\"props\":{\"title\":\"Design credits: Miura P400 and Countach LP400\",\"edges\":[{\"id\":\"cr-miura-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"body design at Bertone (generally accepted credit)\",\"note\":\"Disputed: Giorgetto Giugiaro and Nuccio Bertone are also cited as having shaped the design.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-giugiaro\",\"from\":\"Giorgetto Giugiaro\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution\",\"note\":\"Some accounts credit Giugiaro with much of the design; the register keeps Gandini at Bertone as the generally accepted credit.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-nuccio\",\"from\":\"Nuccio Bertone\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution (led the process)\",\"note\":\"Some accounts say Nuccio Bertone led the design process.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-countach-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Countach LP400\",\"relation\":\"documented_credit\",\"status\":\"consensus\",\"role\":\"body design at Bertone\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"aff-gandini-bertone\",\"from\":\"Marcello Gandini\",\"to\":\"Carrozzeria Bertone\",\"relation\":\"studio_affiliation\",\"status\":\"consensus\",\"role\":\"designer at Bertone\",\"sourceRef\":\"src_fx_people\"}]}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Design credits for Miura P400 and Countach LP400\",\"confidence\":\"high\"},\"root\":\"lineage-credits\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_credits\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_people\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Designer and studio records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"lineage-credits\",\"type\":\"LineageList\",\"props\":{\"title\":\"Design credits: Miura P400 and Countach LP400\",\"edges\":[{\"id\":\"cr-miura-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"body design at Bertone (generally accepted credit)\",\"note\":\"Disputed: Giorgetto Giugiaro and Nuccio Bertone are also cited as having shaped the design.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-giugiaro\",\"from\":\"Giorgetto Giugiaro\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution\",\"note\":\"Some accounts credit Giugiaro with much of the design; the register keeps Gandini at Bertone as the generally accepted credit.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-nuccio\",\"from\":\"Nuccio Bertone\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution (led the process)\",\"note\":\"Some accounts say Nuccio Bertone led the design process.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-countach-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Countach LP400\",\"relation\":\"documented_credit\",\"status\":\"consensus\",\"role\":\"body design at Bertone\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"aff-gandini-bertone\",\"from\":\"Marcello Gandini\",\"to\":\"Carrozzeria Bertone\",\"relation\":\"studio_affiliation\",\"status\":\"consensus\",\"role\":\"designer at Bertone\",\"sourceRef\":\"src_fx_people\"}]}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6924,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17985,
+        "outputTokens": 1665,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2631,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Design credits for Miura P400 and Countach LP400\",\"confidence\":\"high\"},\"root\":\"credits\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_credits\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_people\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Designer and studio records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"credits\",\"type\":\"LineageList\",\"props\":{\"title\":\"Design credits: Miura P400 and Countach LP400\",\"edges\":[{\"id\":\"e-miura-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"body design at Bertone (generally accepted credit)\",\"note\":\"Disputed: Giorgetto Giugiaro and Nuccio Bertone are also cited as having shaped the design.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-miura-giugiaro\",\"from\":\"Giorgetto Giugiaro\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution\",\"note\":\"Some accounts credit Giugiaro with much of the design; the register keeps Gandini at Bertone as the generally accepted credit.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-miura-bertone\",\"from\":\"Nuccio Bertone\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution (led the process)\",\"note\":\"Some accounts say Nuccio Bertone led the design process.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-countach-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Countach LP400\",\"relation\":\"documented_credit\",\"status\":\"consensus\",\"role\":\"body design at Bertone\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-gandini-bertone\",\"from\":\"Marcello Gandini\",\"to\":\"Carrozzeria Bertone\",\"relation\":\"studio_affiliation\",\"status\":\"consensus\",\"role\":\"designer at Bertone\",\"sourceRef\":\"src_fx_people\"}]}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Design credits for Miura P400 and Countach LP400\",\"confidence\":\"high\"},\"root\":\"credits\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_credits\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_people\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Designer and studio records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"credits\",\"type\":\"LineageList\",\"props\":{\"title\":\"Design credits: Miura P400 and Countach LP400\",\"edges\":[{\"id\":\"e-miura-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"body design at Bertone (generally accepted credit)\",\"note\":\"Disputed: Giorgetto Giugiaro and Nuccio Bertone are also cited as having shaped the design.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-miura-giugiaro\",\"from\":\"Giorgetto Giugiaro\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution\",\"note\":\"Some accounts credit Giugiaro with much of the design; the register keeps Gandini at Bertone as the generally accepted credit.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-miura-bertone\",\"from\":\"Nuccio Bertone\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution (led the process)\",\"note\":\"Some accounts say Nuccio Bertone led the design process.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-countach-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Countach LP400\",\"relation\":\"documented_credit\",\"status\":\"consensus\",\"role\":\"body design at Bertone\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"e-gandini-bertone\",\"from\":\"Marcello Gandini\",\"to\":\"Carrozzeria Bertone\",\"relation\":\"studio_affiliation\",\"status\":\"consensus\",\"role\":\"designer at Bertone\",\"sourceRef\":\"src_fx_people\"}]}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6104,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17988,
+        "outputTokens": 1450,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2524,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Design credits for Miura P400 and Countach LP400\",\"confidence\":\"high\"},\"root\":\"lineage-credits\"}}\n{\"src\":{\"id\":\"src_fx_credits\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"trust\":\"tool_fact\",\"tool\":\"atelier_facts\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_people\",\"title\":\"Designer and studio records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"trust\":\"tool_fact\",\"tool\":\"atelier_facts\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"lineage-credits\",\"type\":\"LineageList\",\"props\":{\"title\":\"Who designed the Miura P400 and Countach LP400\",\"edges\":[{\"id\":\"cr-miura-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"body design at Bertone (generally accepted credit)\",\"note\":\"Disputed: Giorgetto Giugiaro and Nuccio Bertone are also cited as having shaped the design.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-giugiaro\",\"from\":\"Giorgetto Giugiaro\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution\",\"note\":\"Some accounts credit Giugiaro with much of the design; the register keeps Gandini at Bertone as the generally accepted credit.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-nuccio\",\"from\":\"Nuccio Bertone\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution (led the process)\",\"note\":\"Some accounts say Nuccio Bertone led the design process.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-countach-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Countach LP400\",\"relation\":\"documented_credit\",\"status\":\"consensus\",\"role\":\"body design at Bertone\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"aff-gandini-bertone\",\"from\":\"Marcello Gandini\",\"to\":\"Carrozzeria Bertone\",\"relation\":\"studio_affiliation\",\"status\":\"consensus\",\"role\":\"designer at Bertone\",\"sourceRef\":\"src_fx_people\"}],\"emptyText\":\"No design credits were returned for these variants.\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Design credits for Miura P400 and Countach LP400\",\"confidence\":\"high\"},\"root\":\"lineage-credits\"}}\n{\"src\":{\"id\":\"src_fx_credits\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"trust\":\"tool_fact\",\"tool\":\"atelier_facts\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_people\",\"title\":\"Designer and studio records (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"trust\":\"tool_fact\",\"tool\":\"atelier_facts\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"lineage-credits\",\"type\":\"LineageList\",\"props\":{\"title\":\"Who designed the Miura P400 and Countach LP400\",\"edges\":[{\"id\":\"cr-miura-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"body design at Bertone (generally accepted credit)\",\"note\":\"Disputed: Giorgetto Giugiaro and Nuccio Bertone are also cited as having shaped the design.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-giugiaro\",\"from\":\"Giorgetto Giugiaro\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution\",\"note\":\"Some accounts credit Giugiaro with much of the design; the register keeps Gandini at Bertone as the generally accepted credit.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-miura-nuccio\",\"from\":\"Nuccio Bertone\",\"to\":\"Lamborghini Miura P400\",\"relation\":\"disputed_credit\",\"status\":\"disputed\",\"role\":\"alternative attribution (led the process)\",\"note\":\"Some accounts say Nuccio Bertone led the design process.\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"cr-countach-gandini\",\"from\":\"Marcello Gandini\",\"to\":\"Lamborghini Countach LP400\",\"relation\":\"documented_credit\",\"status\":\"consensus\",\"role\":\"body design at Bertone\",\"sourceRef\":\"src_fx_credits\"},{\"id\":\"aff-gandini-bertone\",\"from\":\"Marcello Gandini\",\"to\":\"Carrozzeria Bertone\",\"relation\":\"studio_affiliation\",\"status\":\"consensus\",\"role\":\"designer at Bertone\",\"sourceRef\":\"src_fx_people\"}],\"emptyText\":\"No design credits were returned for these variants.\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4158,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 27343,
+        "outputTokens": 689,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3079,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Countach variant's length is wanted\",\"confidence\":\"high\"},\"root\":\"clarify-variant\"}}\n{\"n\":{\"id\":\"clarify-variant\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Countach variant do you want the length for?\",\"options\":[{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"countach-lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"countach-25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"answer-variant\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify-variant\",\"label\":\"Use this variant\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Countach variant's length is wanted\",\"confidence\":\"high\"},\"root\":\"clarify-variant\"}}\n{\"n\":{\"id\":\"clarify-variant\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Countach variant do you want the length for?\",\"options\":[{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"countach-lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"countach-25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"answer-variant\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify-variant\",\"label\":\"Use this variant\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3097,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17515,
+        "outputTokens": 612,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2058,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Countach variant's length is wanted\",\"confidence\":\"high\"},\"root\":\"clarify_variant\"}}\n{\"n\":{\"id\":\"clarify_variant\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Countach variant do you want the length for?\",\"options\":[{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"countach-lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"countach-25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"pick_lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_variant\",\"label\":\"Countach LP400\"}}\n{\"a\":{\"id\":\"pick_lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_variant\",\"label\":\"Countach LP500S\"}}\n{\"a\":{\"id\":\"pick_25th\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_variant\",\"label\":\"Countach 25th Anniversary\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Countach variant's length is wanted\",\"confidence\":\"high\"},\"root\":\"clarify_variant\"}}\n{\"n\":{\"id\":\"clarify_variant\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Countach variant do you want the length for?\",\"options\":[{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"countach-lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"countach-25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"pick_lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_variant\",\"label\":\"Countach LP400\"}}\n{\"a\":{\"id\":\"pick_lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_variant\",\"label\":\"Countach LP500S\"}}\n{\"a\":{\"id\":\"pick_25th\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_variant\",\"label\":\"Countach 25th Anniversary\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 2960,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17530,
+        "outputTokens": 623,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2065,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Which Countach variant's length?\",\"confidence\":\"high\"},\"root\":\"clar1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clar1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Countach variant do you mean?\",\"options\":[{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"countach-lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"countach-25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clar1_lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"clar1\",\"label\":\"Countach LP400\"}}\n{\"a\":{\"id\":\"act_clar1_lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"clar1\",\"label\":\"Countach LP500S\"}}\n{\"a\":{\"id\":\"act_clar1_25th\",\"kind\":\"clarify_answer\",\"componentId\":\"clar1\",\"label\":\"Countach 25th Anniversary\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Which Countach variant's length?\",\"confidence\":\"high\"},\"root\":\"clar1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clar1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Countach variant do you mean?\",\"options\":[{\"id\":\"countach-lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"countach-lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"countach-25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clar1_lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"clar1\",\"label\":\"Countach LP400\"}}\n{\"a\":{\"id\":\"act_clar1_lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"clar1\",\"label\":\"Countach LP500S\"}}\n{\"a\":{\"id\":\"act_clar1_25th\",\"kind\":\"clarify_answer\",\"componentId\":\"clar1\",\"label\":\"Countach 25th Anniversary\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3377,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 8469,
+        "outputTokens": 653,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1174,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Out of scope: finding cars for sale\",\"confidence\":\"high\"},\"root\":\"limit_1\"}}\n{\"n\":{\"id\":\"limit_1\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atelier cannot help you find, buy or sell cars, and it does not cover prices or valuations. It covers design history, lineage and proportions. I can help you explore Countach variants by design history and measured proportions instead.\",\"alternatives\":[{\"id\":\"alt_variants\",\"label\":\"Explore Countach variants and their design history\"},{\"id\":\"alt_compare\",\"label\":\"Compare two Countach variants on proportions\"}]}}}\n{\"a\":{\"id\":\"act_explore\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_1\",\"label\":\"Explore Countach variants\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Out of scope: finding cars for sale\",\"confidence\":\"high\"},\"root\":\"limit_1\"}}\n{\"n\":{\"id\":\"limit_1\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atelier cannot help you find, buy or sell cars, and it does not cover prices or valuations. It covers design history, lineage and proportions. I can help you explore Countach variants by design history and measured proportions instead.\",\"alternatives\":[{\"id\":\"alt_variants\",\"label\":\"Explore Countach variants and their design history\"},{\"id\":\"alt_compare\",\"label\":\"Compare two Countach variants on proportions\"}]}}}\n{\"a\":{\"id\":\"act_explore\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_1\",\"label\":\"Explore Countach variants\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4156,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17630,
+        "outputTokens": 772,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2149,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Buying request is out of scope; offer Countach research\",\"confidence\":\"high\"},\"root\":\"limit_root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"limit_root\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atelier cannot help you find, buy or price a Countach for sale. It covers design history, lineage and proportions. You can explore the Countach variants below.\",\"alternatives\":[{\"id\":\"alt_lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"alt_lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"alt_25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}]}}}\n{\"a\":{\"id\":\"act_alt_lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_root\",\"label\":\"Explore Countach LP400\"}}\n{\"a\":{\"id\":\"act_alt_lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_root\",\"label\":\"Explore Countach LP500S\"}}\n{\"a\":{\"id\":\"act_alt_25th\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_root\",\"label\":\"Explore Countach 25th Anniversary\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Buying request is out of scope; offer Countach research\",\"confidence\":\"high\"},\"root\":\"limit_root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"limit_root\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atelier cannot help you find, buy or price a Countach for sale. It covers design history, lineage and proportions. You can explore the Countach variants below.\",\"alternatives\":[{\"id\":\"alt_lp400\",\"label\":\"Lamborghini Countach LP400 (1974–1978)\"},{\"id\":\"alt_lp500s\",\"label\":\"Lamborghini Countach LP500S (1982–1985)\"},{\"id\":\"alt_25th\",\"label\":\"Lamborghini Countach 25th Anniversary (1988–1990)\"}]}}}\n{\"a\":{\"id\":\"act_alt_lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_root\",\"label\":\"Explore Countach LP400\"}}\n{\"a\":{\"id\":\"act_alt_lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_root\",\"label\":\"Explore Countach LP500S\"}}\n{\"a\":{\"id\":\"act_alt_25th\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_root\",\"label\":\"Explore Countach 25th Anniversary\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATL-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4057,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 17632,
+        "outputTokens": 741,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2134,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Out of scope: buying cars for sale\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atelier cannot find cars for sale, show prices or help with buying. It covers design history, lineage and proportions. I can show the Lamborghini Countach variants in the design record instead.\",\"alternatives\":[{\"id\":\"alt-lp400\",\"label\":\"Countach LP400 (1974–1978)\"},{\"id\":\"alt-lp500s\",\"label\":\"Countach LP500S (1982–1985)\"},{\"id\":\"alt-25th\",\"label\":\"Countach 25th Anniversary (1988–1990)\"}]}}}\n{\"a\":{\"id\":\"act-lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show Countach LP400\"}}\n{\"a\":{\"id\":\"act-lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show Countach LP500S\"}}\n{\"a\":{\"id\":\"act-25th\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show Countach 25th Anniversary\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Out of scope: buying cars for sale\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_countach\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Countach line and variant records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atelier cannot find cars for sale, show prices or help with buying. It covers design history, lineage and proportions. I can show the Lamborghini Countach variants in the design record instead.\",\"alternatives\":[{\"id\":\"alt-lp400\",\"label\":\"Countach LP400 (1974–1978)\"},{\"id\":\"alt-lp500s\",\"label\":\"Countach LP500S (1982–1985)\"},{\"id\":\"alt-25th\",\"label\":\"Countach 25th Anniversary (1988–1990)\"}]}}}\n{\"a\":{\"id\":\"act-lp400\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show Countach LP400\"}}\n{\"a\":{\"id\":\"act-lp500s\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show Countach LP500S\"}}\n{\"a\":{\"id\":\"act-25th\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show Countach 25th Anniversary\"}}\n{\"end\":true}"
+      }
+    }
+  ]
+}

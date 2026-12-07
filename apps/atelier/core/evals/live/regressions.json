@@ -1,0 +1,23 @@
+{
+  "note": "Model outputs recorded in Stage B live runs (SIE-151), replayed through the live scorer at $0. Mode: recorded, never live. \"recorded\" is how the run scored the output; \"expected\" is how the current scorer and cases score it.",
+  "scoreWith": "atelier-length.plan.json",
+  "fixtures": [
+    {
+      "id": "ATL-R-01",
+      "cause": "A node line one brace short is dropped, so its parent loses children and repair would drop too much",
+      "caseId": "ATL-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "recordedFrom": "runs/atelier-step2-2026-12/report-2026-12-07T01-02-26-624Z.json",
+      "recorded": {
+        "outcome": "fallback",
+        "problems": ["fallback: repair_would_drop_too_much"]
+      },
+      "expected": {
+        "outcome": "fallback",
+        "problems": ["fallback: repair_would_drop_too_much"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Who designed the Miura P400 and Countach LP400\",\"confidence\":\"high\"},\"root\":\"lineage\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_credits\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Design credit register, Miura and Countach (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_people\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Designer and studio records (Phase 4 fixture, unverified)\",\"tool\":\"atelier_facts\",\"trust\":\"tool_fact\"}}\n{\"end\":true}"
+    }
+  ]
+}

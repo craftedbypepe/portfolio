@@ -1,0 +1,100 @@
+[
+  {
+    "case": "01 baseline",
+    "expect": "valid",
+    "got": "valid",
+    "detail": "Bedroom=24.00 Living=24.00",
+    "pass": true
+  },
+  {
+    "case": "02 moveWall",
+    "expect": "accepted",
+    "got": "accepted",
+    "detail": "Bedroom=21.00 Living=27.00",
+    "pass": true
+  },
+  {
+    "case": "03 addDoor",
+    "expect": "accepted",
+    "got": "accepted",
+    "detail": "",
+    "pass": true
+  },
+  {
+    "case": "04 narrowDoor",
+    "expect": "rejected",
+    "got": "rejected",
+    "detail": "Door d2 width 0.4 m is outside 0.6–1.5 m",
+    "pass": true
+  },
+  {
+    "case": "05 pastEnd",
+    "expect": "rejected",
+    "got": "rejected",
+    "detail": "Opening w9 extends past the end of wall w2",
+    "pass": true
+  },
+  {
+    "case": "06 overlap",
+    "expect": "rejected",
+    "got": "rejected",
+    "detail": "Openings d1 and d3 overlap on wall w5",
+    "pass": true
+  },
+  {
+    "case": "07 unknownId",
+    "expect": "rejected",
+    "got": "rejected",
+    "detail": "unknown wall w99",
+    "pass": true
+  },
+  {
+    "case": "08 locked",
+    "expect": "rejected",
+    "got": "rejected",
+    "detail": "Wall w1 must stay 8 m (typed dimension)",
+    "pass": true
+  },
+  {
+    "case": "09 deleteWall",
+    "expect": "accepted",
+    "got": "accepted",
+    "detail": "label-conflict",
+    "pass": true
+  },
+  {
+    "case": "10 splitRoom",
+    "expect": "accepted",
+    "got": "accepted",
+    "detail": "unlabelled-room",
+    "pass": true
+  },
+  {
+    "case": "11 undoRedo",
+    "expect": "exact",
+    "got": "exact",
+    "detail": "",
+    "pass": true
+  },
+  {
+    "case": "12 alternatives",
+    "expect": "A,B ok; C rejected; base unchanged",
+    "got": "A,B ok; C rejected; base unchanged",
+    "detail": "",
+    "pass": true
+  },
+  {
+    "case": "13 stalePreview",
+    "expect": "rejected",
+    "got": "rejected",
+    "detail": "",
+    "pass": true
+  },
+  {
+    "case": "14 openRoom",
+    "expect": "accepted-with-warnings",
+    "got": "accepted-with-warnings",
+    "detail": "dangling-end,dangling-end,room-not-closed",
+    "pass": true
+  }
+]

@@ -1,6 +1,7 @@
 // Stage B live evaluation for Mosaic (SIE-151). Dry run by default ($0): prints the plan and its worst case.
 //   bun scripts/live-eval.ts                                         # dry run, no call
-//   bun scripts/live-eval.ts --live --confirm mosaic-pilot-2026-12   # real calls, needs ANTHROPIC_API_KEY
+//   bun scripts/live-eval.ts --live --confirm mosaic-format-2026-12   # real calls, needs ANTHROPIC_API_KEY
+// The current plan is the format check after step 2 (prompt v4, Sonnet only). Earlier plans stay as evidence.
 // The key comes from the owner's own shell, never from git, chat or Vercel. Spend is capped by the plan.
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -12,7 +13,7 @@ import { FACTS, mosaicRuntime } from '@portfolio/mosaic-core';
 import { LIVE_PROMPT_VERSION, mosaicLiveComposer } from '../src/live.js';
 
 const evals = join(import.meta.dirname, '..', '..', 'core', 'evals', 'live');
-const planFile = join(evals, 'mosaic-pilot.plan.json');
+const planFile = join(evals, 'mosaic-format.plan.json');
 const plan = LivePlanSchema.parse(JSON.parse(readFileSync(planFile, 'utf8')));
 
 // A plan is tied to one prompt and one fact set: refuse if either changed since it was written.
@@ -40,7 +41,5 @@ process.exit(
     keyEnv: 'ANTHROPIC_API_KEY',
     commit: execSync('git rev-parse --short HEAD').toString().trim(),
     argv: process.argv.slice(2),
-    // Step 2 (SIE-151): 6 projects × 5 cases × 3 runs per model.
-    forecastCallsPerModel: 90,
   }),
 );

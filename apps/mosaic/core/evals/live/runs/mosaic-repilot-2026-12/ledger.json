@@ -1,0 +1,18 @@
+{
+  "planId": "mosaic-repilot-2026-12",
+  "spentMicro": 1499139,
+  "runs": [
+    {
+      "startedAt": "2026-12-06T23:24:39.348Z",
+      "status": "stopped_provider_error",
+      "calls": 13,
+      "spentMicro": 410391
+    },
+    {
+      "startedAt": "2026-12-06T23:58:55.059Z",
+      "status": "complete",
+      "calls": 17,
+      "spentMicro": 1088748
+    }
+  ]
+}

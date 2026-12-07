@@ -1,0 +1,41 @@
+{
+  "name": "@portfolio/portfolio-site-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio Site Stage B live-evaluation harness (SIE-151): placeholder and repo-derived facts, registry extensions, deterministic tools and the live composer. Not a site, API or UI.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./live": {
+      "types": "./dist/live.d.ts",
+      "default": "./dist/live.js"
+    }
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "eval:live": "bun scripts/live-eval.ts"
+  },
+  "dependencies": {
+    "@portfolio/agent": "workspace:*",
+    "@portfolio/evals": "workspace:*",
+    "@portfolio/genui": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@portfolio/config": "workspace:*",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

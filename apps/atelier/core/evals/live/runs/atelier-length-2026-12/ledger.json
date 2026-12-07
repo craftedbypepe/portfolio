@@ -1,0 +1,12 @@
+{
+  "planId": "atelier-length-2026-12",
+  "spentMicro": 40213,
+  "runs": [
+    {
+      "startedAt": "2026-12-07T05:05:50.790Z",
+      "status": "complete",
+      "calls": 15,
+      "spentMicro": 40213
+    }
+  ]
+}

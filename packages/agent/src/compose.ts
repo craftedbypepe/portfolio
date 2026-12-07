@@ -36,6 +36,8 @@ export interface ComposeOptions {
    * so it is for Stage B reports only, never for logs.
    */
   onLine?: (line: string, accepted: boolean) => void;
+  /** Evaluation hook: which tool failed and why (may quote model arguments, so never for logs). */
+  onToolError?: (tool: string, message: string) => void;
   /** Observability hook (SF-16): tool names and outcomes, never arguments or results. */
   onEvent?: (
     e:
@@ -78,7 +80,9 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
     return unit;
   };
   const frame = (line: string): string | null => {
-    const t = line.trim();
+    // A model sometimes writes a sentence and then the unit on the same line; keep the unit, drop the prose.
+    const start = line.search(/\{"(?:h|src|n|a)":/);
+    const t = (start > 0 ? line.slice(start) : line).trim();
     if (!t || t.length > MAX_LINE) return null;
     try {
       const unit = JSON.parse(t) as Record<string, unknown>;
@@ -123,10 +127,16 @@ export async function* composeStream(opts: ComposeOptions): AsyncGenerator<strin
         case 'tool-result':
           opts.onEvent?.({ type: 'tool', name: String(chunk.payload?.['toolName']), ok: true });
           break;
-        case 'tool-error':
+        case 'tool-error': {
+          const error = chunk.payload?.['error'];
           opts.onEvent?.({ type: 'tool', name: String(chunk.payload?.['toolName']), ok: false });
+          opts.onToolError?.(
+            String(chunk.payload?.['toolName']),
+            String(error instanceof Error ? error.message : error).slice(0, 500),
+          );
           yield JSON.stringify({ err: streamError('tool_failed') });
           return;
+        }
         case 'abort':
           yield JSON.stringify({ err: streamError('cancelled') });
           return;

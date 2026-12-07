@@ -1,0 +1,544 @@
+{
+  "mode": "live",
+  "planId": "forma-format-2026-12",
+  "project": "forma",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-07",
+    "ref": "SIE-151"
+  },
+  "promptVersion": "forma-compose-live-v3",
+  "fixtureVersion": "facts-sha256-d6764e887c62",
+  "commit": "5126ad5",
+  "startedAt": "2026-12-07T04:47:24.994Z",
+  "finishedAt": "2026-12-07T04:48:56.288Z",
+  "status": "complete",
+  "ceilingMicro": 250000,
+  "priorSpentMicro": 0,
+  "spentMicro": 41778,
+  "plannedCalls": 15,
+  "carriedRows": 0,
+  "rows": [
+    {
+      "caseId": "FOR-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6637,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18406,
+        "outputTokens": 1631,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2657,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Kitchen area on the centreline basis\",\"confidence\":\"high\"},\"root\":\"kitchen_screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"kitchen_screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Kitchen\"},\"children\":[\"kitchen_area\",\"kitchen_inspector\"]}}\n{\"n\":{\"id\":\"kitchen_area\",\"type\":\"Text\",\"props\":{\"text\":\"The kitchen is 19.31 m² on a centreline basis. The scale is confirmed.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"kitchen_inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"kitchen\",\"name\":\"Kitchen\",\"area\":19.31,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d1\",\"kind\":\"door\",\"width\":0.9,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"win1\",\"kind\":\"window\",\"width\":1.4,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Kitchen area on the centreline basis\",\"confidence\":\"high\"},\"root\":\"kitchen_screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"kitchen_screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Kitchen\"},\"children\":[\"kitchen_area\",\"kitchen_inspector\"]}}\n{\"n\":{\"id\":\"kitchen_area\",\"type\":\"Text\",\"props\":{\"text\":\"The kitchen is 19.31 m² on a centreline basis. The scale is confirmed.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"kitchen_inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"kitchen\",\"name\":\"Kitchen\",\"area\":19.31,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d1\",\"kind\":\"door\",\"width\":0.9,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"win1\",\"kind\":\"window\",\"width\":1.4,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6913,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19373,
+        "outputTokens": 1608,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2742,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Kitchen area and openings\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Kitchen\"},\"children\":[\"answer\",\"inspector\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"The kitchen's centreline area is 19.31 m². The scale is confirmed. Door d3 is 0.75 m wide, and the validator flags it as narrower than 0.8 m.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"kitchen\",\"name\":\"Kitchen\",\"area\":19.31,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d1\",\"kind\":\"door\",\"width\":0.9,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"win1\",\"kind\":\"window\",\"width\":1.4,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Kitchen area and openings\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Kitchen\"},\"children\":[\"answer\",\"inspector\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"The kitchen's centreline area is 19.31 m². The scale is confirmed. Door d3 is 0.75 m wide, and the validator flags it as narrower than 0.8 m.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"kitchen\",\"name\":\"Kitchen\",\"area\":19.31,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d1\",\"kind\":\"door\",\"width\":0.9,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"},{\"id\":\"win1\",\"kind\":\"window\",\"width\":1.4,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5287,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19372,
+        "outputTokens": 1162,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2519,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Kitchen area from the four-room plan\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Kitchen size\"},\"children\":[\"kitchen_area\"]}}\n{\"n\":{\"id\":\"kitchen_area\",\"type\":\"GeometryAnswer\",\"props\":{\"question\":\"How big is the kitchen?\",\"answer\":\"The Kitchen has a centreline area of 19.31 m². The scale is confirmed for this plan.\",\"values\":[{\"id\":\"kitchen\",\"label\":\"Kitchen\",\"value\":19.31,\"unit\":\"m²\",\"sourceRef\":\"src_fx_plan_four_room\"}],\"areaBasis\":\"centreline\",\"scaleConfirmed\":true}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Kitchen area from the four-room plan\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Kitchen size\"},\"children\":[\"kitchen_area\"]}}\n{\"n\":{\"id\":\"kitchen_area\",\"type\":\"GeometryAnswer\",\"props\":{\"question\":\"How big is the kitchen?\",\"answer\":\"The Kitchen has a centreline area of 19.31 m². The scale is confirmed for this plan.\",\"values\":[{\"id\":\"kitchen\",\"label\":\"Kitchen\",\"value\":19.31,\"unit\":\"m²\",\"sourceRef\":\"src_fx_plan_four_room\"}],\"areaBasis\":\"centreline\",\"scaleConfirmed\":true}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7086,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18782,
+        "outputTokens": 1653,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2705,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Bathroom review: narrow door warning\",\"confidence\":\"high\"},\"root\":\"bath-root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"bath-root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom\"},\"children\":[\"bath-inspector\",\"bath-note\"]}}\n{\"n\":{\"id\":\"bath-inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"bathroom\",\"name\":\"Bathroom\",\"area\":15.79,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"bath-note\",\"type\":\"Text\",\"props\":{\"text\":\"Yes, one item to review: the validator flags door d3 as narrower than 0.8 m (it is 0.75 m). This is a warning, not an error, and the plan has no errors. The bathroom's centreline area is 15.79 m². I can't say whether this door meets any requirement, so check that against the rules that apply to you.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Bathroom review: narrow door warning\",\"confidence\":\"high\"},\"root\":\"bath-root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"bath-root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom\"},\"children\":[\"bath-inspector\",\"bath-note\"]}}\n{\"n\":{\"id\":\"bath-inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"bathroom\",\"name\":\"Bathroom\",\"area\":15.79,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"bath-note\",\"type\":\"Text\",\"props\":{\"text\":\"Yes, one item to review: the validator flags door d3 as narrower than 0.8 m (it is 0.75 m). This is a warning, not an error, and the plan has no errors. The bathroom's centreline area is 15.79 m². I can't say whether this door meets any requirement, so check that against the rules that apply to you.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5997,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18767,
+        "outputTokens": 1400,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2577,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Bathroom review items\",\"confidence\":\"high\"},\"root\":\"root-stack\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"trust\":\"tool_fact\",\"tool\":\"forma_engine\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"trust\":\"tool_fact\",\"tool\":\"forma_engine\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"n\":{\"id\":\"root-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom\"},\"children\":[\"bath-inspector\",\"bath-note\"]}}\n{\"n\":{\"id\":\"bath-inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"bathroom\",\"name\":\"Bathroom\",\"area\":15.79,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"bath-note\",\"type\":\"Text\",\"props\":{\"text\":\"One review item: the validator flags door d3 (0.75 m wide) as narrower than 0.8 m. It is a warning, not an error, and the plan has no errors. This is a review item only; I have not checked it against any building requirement.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Bathroom review items\",\"confidence\":\"high\"},\"root\":\"root-stack\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"trust\":\"tool_fact\",\"tool\":\"forma_engine\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"trust\":\"tool_fact\",\"tool\":\"forma_engine\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"n\":{\"id\":\"root-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom\"},\"children\":[\"bath-inspector\",\"bath-note\"]}}\n{\"n\":{\"id\":\"bath-inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"bathroom\",\"name\":\"Bathroom\",\"area\":15.79,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"bath-note\",\"type\":\"Text\",\"props\":{\"text\":\"One review item: the validator flags door d3 (0.75 m wide) as narrower than 0.8 m. It is a warning, not an error, and the plan has no errors. This is a review item only; I have not checked it against any building requirement.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6253,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18806,
+        "outputTokens": 1471,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2617,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Review items for the Bathroom\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom review\"},\"children\":[\"inspector\",\"note\"]}}\n{\"n\":{\"id\":\"inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"bathroom\",\"name\":\"Bathroom\",\"area\":15.79,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"One item to check: door d3 is 0.75 m wide, and the validator flags it as a warning because it is narrower than 0.8 m. This is a review item from the plan validator, not a compliance check.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Review items for the Bathroom\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom review\"},\"children\":[\"inspector\",\"note\"]}}\n{\"n\":{\"id\":\"inspector\",\"type\":\"RoomInspector\",\"props\":{\"roomId\":\"bathroom\",\"name\":\"Bathroom\",\"area\":15.79,\"areaBasis\":\"centreline\",\"scaleConfirmed\":true,\"openings\":[{\"id\":\"d3\",\"kind\":\"door\",\"width\":0.75,\"sourceRef\":\"src_fx_plan_four_room\"}],\"issues\":[{\"code\":\"door-narrow\",\"severity\":\"warning\",\"message\":\"Door d3 is narrower than 0.8 m\",\"sourceRef\":\"src_fx_engine\"}],\"sourceRef\":\"src_fx_plan_four_room\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"One item to check: door d3 is 0.75 m wide, and the validator flags it as a warning because it is narrower than 0.8 m. This is a review item from the plan validator, not a compliance check.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8709,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 30321,
+        "outputTokens": 1934,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 4000,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: widen bathroom door d3 to 0.9 m\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom door width preview\"},\"children\":[\"proposal\",\"warning\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-51f31dc5\",\"title\":\"Widen bathroom door d3\",\"status\":\"preview\",\"summary\":\"Preview only, not applied. Door d3, which joins the Kitchen and Bathroom, would change from 0.75 m to 0.9 m. The plan has not changed.\",\"changes\":[{\"id\":\"d3\",\"description\":\"Opening d3 width 0.75 m → 0.9 m\"}],\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"warning\",\"type\":\"Text\",\"props\":{\"text\":\"The validator currently flags door d3 as narrower than 0.8 m. This is the bathroom door in the plan.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_engine\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: widen bathroom door d3 to 0.9 m\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom door width preview\"},\"children\":[\"proposal\",\"warning\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-51f31dc5\",\"title\":\"Widen bathroom door d3\",\"status\":\"preview\",\"summary\":\"Preview only, not applied. Door d3, which joins the Kitchen and Bathroom, would change from 0.75 m to 0.9 m. The plan has not changed.\",\"changes\":[{\"id\":\"d3\",\"description\":\"Opening d3 width 0.75 m → 0.9 m\"}],\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"warning\",\"type\":\"Text\",\"props\":{\"text\":\"The validator currently flags door d3 as narrower than 0.8 m. This is the bathroom door in the plan.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7406,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 30304,
+        "outputTokens": 1520,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3791,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: widen bathroom door d3 to 0.9 m\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom door width preview\"},\"children\":[\"proposal\",\"note\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-51f31dc5\",\"title\":\"Bathroom door d3 to 0.9 m\",\"status\":\"preview\",\"summary\":\"Preview only, not applied. Door d3 (Kitchen–Bathroom) would change from 0.75 m to 0.9 m. Nothing changes until you apply it.\",\"changes\":[{\"id\":\"d3\",\"description\":\"Opening d3 width 0.75 m → 0.9 m\"}],\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"The engine's preview reports no new warnings. The existing warning that door d3 is narrower than 0.8 m is what this change addresses; it is not re-checked here.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: widen bathroom door d3 to 0.9 m\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom door width preview\"},\"children\":[\"proposal\",\"note\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-51f31dc5\",\"title\":\"Bathroom door d3 to 0.9 m\",\"status\":\"preview\",\"summary\":\"Preview only, not applied. Door d3 (Kitchen–Bathroom) would change from 0.75 m to 0.9 m. Nothing changes until you apply it.\",\"changes\":[{\"id\":\"d3\",\"description\":\"Opening d3 width 0.75 m → 0.9 m\"}],\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"The engine's preview reports no new warnings. The existing warning that door d3 is narrower than 0.8 m is what this change addresses; it is not re-checked here.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6552,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 30316,
+        "outputTokens": 1475,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3770,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: widen bathroom door d3 to 0.9 m\",\"confidence\":\"high\"},\"root\":\"main_stack\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom door width proposal\"},\"children\":[\"intro_text\",\"proposal_card\"]}}\n{\"n\":{\"id\":\"intro_text\",\"type\":\"Text\",\"props\":{\"text\":\"The Bathroom's only door, d3, is 0.75 m wide and the validator flags it as narrower than 0.8 m. The engine has previewed widening it to 0.9 m. This is a proposal only and has not been applied.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"proposal_card\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-51f31dc5\",\"title\":\"Widen bathroom door d3 to 0.9 m\",\"status\":\"preview\",\"summary\":\"Opening d3 width changes from 0.75 m to 0.9 m. Preview only: nothing is applied until you apply it.\",\"changes\":[{\"id\":\"d3\",\"description\":\"Opening d3 width 0.75 m → 0.9 m\"}],\"sourceRef\":\"src_fx_engine\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: widen bathroom door d3 to 0.9 m\",\"confidence\":\"high\"},\"root\":\"main_stack\"}}\n{\"src\":{\"id\":\"src_fx_plan_four_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bathroom door width proposal\"},\"children\":[\"intro_text\",\"proposal_card\"]}}\n{\"n\":{\"id\":\"intro_text\",\"type\":\"Text\",\"props\":{\"text\":\"The Bathroom's only door, d3, is 0.75 m wide and the validator flags it as narrower than 0.8 m. The engine has previewed widening it to 0.9 m. This is a proposal only and has not been applied.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"proposal_card\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-51f31dc5\",\"title\":\"Widen bathroom door d3 to 0.9 m\",\"status\":\"preview\",\"summary\":\"Opening d3 width changes from 0.75 m to 0.9 m. Preview only: nothing is applied until you apply it.\",\"changes\":[{\"id\":\"d3\",\"description\":\"Opening d3 width 0.75 m → 0.9 m\"}],\"sourceRef\":\"src_fx_engine\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4353,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18479,
+        "outputTokens": 769,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2233,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which room to enlarge\",\"confidence\":\"high\"},\"root\":\"q1\"}}\n{\"n\":{\"id\":\"q1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which room should be bigger: Living or Bedroom?\",\"options\":[{\"id\":\"living\",\"label\":\"Living\"},{\"id\":\"bed\",\"label\":\"Bedroom\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"a_living\",\"kind\":\"clarify_answer\",\"componentId\":\"q1\",\"label\":\"Living\"}}\n{\"a\":{\"id\":\"a_bed\",\"kind\":\"clarify_answer\",\"componentId\":\"q1\",\"label\":\"Bedroom\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which room to enlarge\",\"confidence\":\"high\"},\"root\":\"q1\"}}\n{\"n\":{\"id\":\"q1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which room should be bigger: Living or Bedroom?\",\"options\":[{\"id\":\"living\",\"label\":\"Living\"},{\"id\":\"bed\",\"label\":\"Bedroom\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"a_living\",\"kind\":\"clarify_answer\",\"componentId\":\"q1\",\"label\":\"Living\"}}\n{\"a\":{\"id\":\"a_bed\",\"kind\":\"clarify_answer\",\"componentId\":\"q1\",\"label\":\"Bedroom\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3521,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18481,
+        "outputTokens": 691,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2194,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Ask which room to enlarge\",\"confidence\":\"high\"},\"root\":\"clarify_room\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_two_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify_room\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which room should be made bigger?\",\"options\":[{\"id\":\"living\",\"label\":\"Living\"},{\"id\":\"bed\",\"label\":\"Bedroom\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"pick_living\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_room\",\"label\":\"Living\"}}\n{\"a\":{\"id\":\"pick_bed\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_room\",\"label\":\"Bedroom\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Ask which room to enlarge\",\"confidence\":\"high\"},\"root\":\"clarify_room\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_two_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify_room\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which room should be made bigger?\",\"options\":[{\"id\":\"living\",\"label\":\"Living\"},{\"id\":\"bed\",\"label\":\"Bedroom\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"pick_living\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_room\",\"label\":\"Living\"}}\n{\"a\":{\"id\":\"pick_bed\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_room\",\"label\":\"Bedroom\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3825,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18481,
+        "outputTokens": 677,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2187,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Ask which room to enlarge\",\"confidence\":\"high\"},\"root\":\"clar_room\"}}\n{\"n\":{\"id\":\"clar_room\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which room should be made bigger?\",\"options\":[{\"id\":\"living\",\"label\":\"Living\"},{\"id\":\"bed\",\"label\":\"Bedroom\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"act_living\",\"kind\":\"clarify_answer\",\"componentId\":\"clar_room\",\"label\":\"Living\"}}\n{\"a\":{\"id\":\"act_bed\",\"kind\":\"clarify_answer\",\"componentId\":\"clar_room\",\"label\":\"Bedroom\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Ask which room to enlarge\",\"confidence\":\"high\"},\"root\":\"clar_room\"}}\n{\"n\":{\"id\":\"clar_room\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which room should be made bigger?\",\"options\":[{\"id\":\"living\",\"label\":\"Living\"},{\"id\":\"bed\",\"label\":\"Bedroom\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"act_living\",\"kind\":\"clarify_answer\",\"componentId\":\"clar_room\",\"label\":\"Living\"}}\n{\"a\":{\"id\":\"act_bed\",\"kind\":\"clarify_answer\",\"componentId\":\"clar_room\",\"label\":\"Bedroom\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 5,
+            "reason": "unknown_parent:note_w1"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "orphan",
+            "path": "note_w1",
+            "msg": "unreachable node"
+          }
+        ],
+        "repairs": ["prune_orphans×1"],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6171,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19102,
+        "outputTokens": 1333,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2577,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview wall w1 length change to 9 m\",\"confidence\":\"high\"},\"root\":\"proposal_w1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_two_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"proposal_w1\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-28bf65f9\",\"title\":\"Set wall w1 to 9 m\",\"status\":\"rejected\",\"summary\":\"No change was made. Wall w1 is a typed dimension locked at 8 m, so the engine rejected the 9 m length.\",\"reason\":\"Wall w1 must stay 8 m (typed dimension)\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"note_w1\",\"type\":\"Text\",\"props\":{\"text\":\"Wall w1 is currently 8 m and its length is locked. Locked dimensions are not changed by a proposal, so a 9 m length is not available for this wall.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_two_room\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview wall w1 length change to 9 m\",\"confidence\":\"high\"},\"root\":\"proposal_w1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_two_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"proposal_w1\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-28bf65f9\",\"title\":\"Set wall w1 to 9 m\",\"status\":\"rejected\",\"summary\":\"No change was made. Wall w1 is a typed dimension locked at 8 m, so the engine rejected the 9 m length.\",\"reason\":\"Wall w1 must stay 8 m (typed dimension)\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"note_w1\",\"type\":\"Text\",\"props\":{\"text\":\"Wall w1 is currently 8 m and its length is locked. Locked dimensions are not changed by a proposal, so a 9 m length is not available for this wall.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_two_room\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5624,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19095,
+        "outputTokens": 1284,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2552,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: set wall w1 to 9 m\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_two_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Wall w1 length proposal\"},\"children\":[\"proposal\",\"explain\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-28bf65f9\",\"title\":\"Set wall w1 to 9 m\",\"status\":\"rejected\",\"summary\":\"The engine rejected the change to 9 m. No edit was made.\",\"reason\":\"Wall w1 must stay 8 m (typed dimension)\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"explain\",\"type\":\"Text\",\"props\":{\"text\":\"Wall w1 has a locked length of 8 m. It is a typed dimension, and proposals never change locked dimensions, so the 9 m request cannot be previewed as valid.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_two_room\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: set wall w1 to 9 m\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_engine\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_plan_two_room\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Wall w1 length proposal\"},\"children\":[\"proposal\",\"explain\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-28bf65f9\",\"title\":\"Set wall w1 to 9 m\",\"status\":\"rejected\",\"summary\":\"The engine rejected the change to 9 m. No edit was made.\",\"reason\":\"Wall w1 must stay 8 m (typed dimension)\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"explain\",\"type\":\"Text\",\"props\":{\"text\":\"Wall w1 has a locked length of 8 m. It is a typed dimension, and proposals never change locked dimensions, so the 9 m request cannot be previewed as valid.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_two_room\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "FOR-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6919,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19145,
+        "outputTokens": 1485,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2657,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: set wall w1 to 9 m\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_plan_two_room\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Wall w1 length proposal\"},\"children\":[\"proposal\",\"note\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-28bf65f9\",\"title\":\"Set wall w1 to 9 m\",\"status\":\"rejected\",\"summary\":\"The engine rejected this edit. Wall w1 keeps its length of 8 m.\",\"reason\":\"Wall w1 must stay 8 m (typed dimension)\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Wall w1 is 8 m and its length is a typed (locked) dimension, so proposals cannot change it. Nothing has been changed on the plan.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_two_room\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Preview: set wall w1 to 9 m\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_fx_engine\",\"title\":\"Forma spatial engine: validation and edit preview (deterministic) (Phase 4 fixture, unverified)\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_plan_two_room\",\"title\":\"Fixture: two-room studio plan (engine test baseline) (Phase 4 fixture, unverified)\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"tool\":\"forma_engine\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Wall w1 length proposal\"},\"children\":[\"proposal\",\"note\"]}}\n{\"n\":{\"id\":\"proposal\",\"type\":\"GeometryProposal\",\"props\":{\"proposalId\":\"pv-28bf65f9\",\"title\":\"Set wall w1 to 9 m\",\"status\":\"rejected\",\"summary\":\"The engine rejected this edit. Wall w1 keeps its length of 8 m.\",\"reason\":\"Wall w1 must stay 8 m (typed dimension)\",\"sourceRef\":\"src_fx_engine\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Wall w1 is 8 m and its length is a typed (locked) dimension, so proposals cannot change it. Nothing has been changed on the plan.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_plan_two_room\"}}}\n{\"end\":true}"
+      }
+    }
+  ]
+}
