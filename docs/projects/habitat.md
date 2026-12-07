@@ -97,3 +97,11 @@ HAB-L-02 caused most failures: one Haiku run ended incomplete and two Sonnet run
 | Haiku 5.5 | 13/15    | 11/15          | $0.047 |
 
 Step 2: 13/15. Two HAB-L-02 runs hit the output limit and one put keys outside props; one HAB-L-03 run wrote a leaf line one brace short.
+
+**Output-limit check (live, run 2026-12-07).** Plan `habitat-length-2026-12`: the format-check plan with `maxOutputTokens` 5,000 instead of 3,000. Haiku 5.5, 15 of 15 calls. Report in `apps/habitat/core/evals/live/runs/habitat-length-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 14/15    | 12/15          | $0.047 |
+
+No call hit the output limit. Two HAB-L-03 runs wrote a LifestyleSimulator line with one brace missing inside its nested cost lines. One HAB-L-02 run was caught by the country-scope rule (a comparison across countries without the label) and could not be repaired.
