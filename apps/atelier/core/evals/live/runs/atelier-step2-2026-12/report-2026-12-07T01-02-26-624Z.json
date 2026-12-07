@@ -538,9 +538,7 @@
       "outcome": "fallback",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [
@@ -614,9 +612,7 @@
       "outcome": "fallback",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [
@@ -690,9 +686,7 @@
       "outcome": "fallback",
       "repairs": 1,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [
           {
@@ -715,9 +709,7 @@
             "msg": "Too small: expected array to have >=1 items"
           }
         ],
-        "repairs": [
-          "drop_actions×3"
-        ],
+        "repairs": ["drop_actions×3"],
         "droppedLines": 1,
         "toolErrors": []
       },
@@ -747,9 +739,7 @@
       "outcome": "fallback",
       "repairs": 1,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [
           {
@@ -772,9 +762,7 @@
             "msg": "Too small: expected array to have >=1 items"
           }
         ],
-        "repairs": [
-          "drop_actions×3"
-        ],
+        "repairs": ["drop_actions×3"],
         "droppedLines": 1,
         "toolErrors": []
       },

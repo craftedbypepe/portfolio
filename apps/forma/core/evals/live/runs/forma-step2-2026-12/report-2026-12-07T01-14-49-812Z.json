@@ -96,9 +96,7 @@
       "outcome": "pass",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "missing one of GeometryAnswer"
-      ],
+      "problems": ["missing one of GeometryAnswer"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -132,9 +130,7 @@
       "outcome": "pass",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "missing one of GeometryAnswer"
-      ],
+      "problems": ["missing one of GeometryAnswer"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -168,9 +164,7 @@
       "outcome": "pass",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "missing one of GeometryAnswer"
-      ],
+      "problems": ["missing one of GeometryAnswer"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -204,9 +198,7 @@
       "outcome": "pass",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "missing one of GeometryAnswer"
-      ],
+      "problems": ["missing one of GeometryAnswer"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -342,9 +334,7 @@
       "outcome": "fallback",
       "repairs": 2,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [
           {
@@ -369,10 +359,7 @@
             "msg": "inspector"
           }
         ],
-        "repairs": [
-          "drop_bad_children",
-          "drop_actions×1"
-        ],
+        "repairs": ["drop_bad_children", "drop_actions×1"],
         "droppedLines": 2,
         "toolErrors": []
       },
@@ -412,10 +399,7 @@
             "msg": "child intro missing"
           }
         ],
-        "repairs": [
-          "drop_bad_children",
-          "collapse_single_child_stack"
-        ],
+        "repairs": ["drop_bad_children", "collapse_single_child_stack"],
         "droppedLines": 1,
         "toolErrors": []
       },
@@ -455,10 +439,7 @@
             "msg": "child intro missing"
           }
         ],
-        "repairs": [
-          "drop_bad_children",
-          "collapse_single_child_stack"
-        ],
+        "repairs": ["drop_bad_children", "collapse_single_child_stack"],
         "droppedLines": 1,
         "toolErrors": []
       },
@@ -539,9 +520,7 @@
             "msg": "refine on GeometryProposal"
           }
         ],
-        "repairs": [
-          "drop_actions×1"
-        ],
+        "repairs": ["drop_actions×1"],
         "droppedLines": 0,
         "toolErrors": []
       },
@@ -605,9 +584,7 @@
       "outcome": "repair",
       "repairs": 2,
       "pass": false,
-      "problems": [
-        "missing one of GeometryProposal"
-      ],
+      "problems": ["missing one of GeometryProposal"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [
@@ -617,10 +594,7 @@
             "msg": "child proposal missing"
           }
         ],
-        "repairs": [
-          "drop_bad_children",
-          "collapse_single_child_stack"
-        ],
+        "repairs": ["drop_bad_children", "collapse_single_child_stack"],
         "droppedLines": 1,
         "toolErrors": []
       },
@@ -650,9 +624,7 @@
       "outcome": "fallback",
       "repairs": 1,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [
@@ -667,9 +639,7 @@
             "msg": "child note missing"
           }
         ],
-        "repairs": [
-          "drop_bad_children"
-        ],
+        "repairs": ["drop_bad_children"],
         "droppedLines": 2,
         "toolErrors": []
       },
@@ -869,9 +839,7 @@
       "outcome": "fallback",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "fallback: stream_error:tool_failed"
-      ],
+      "problems": ["fallback: stream_error:tool_failed"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -905,9 +873,7 @@
       "outcome": "fallback",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "fallback: stream_error:tool_failed"
-      ],
+      "problems": ["fallback: stream_error:tool_failed"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -941,9 +907,7 @@
       "outcome": "fallback",
       "repairs": 1,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [
@@ -958,9 +922,7 @@
             "msg": "child explain missing"
           }
         ],
-        "repairs": [
-          "drop_bad_children"
-        ],
+        "repairs": ["drop_bad_children"],
         "droppedLines": 2,
         "toolErrors": []
       },

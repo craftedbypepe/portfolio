@@ -62,9 +62,7 @@
       "outcome": "repair",
       "repairs": 3,
       "pass": false,
-      "problems": [
-        "missing one of ProjectLauncher"
-      ],
+      "problems": ["missing one of ProjectLauncher"],
       "diagnostics": {
         "rejectedLines": [
           {
@@ -93,11 +91,7 @@
             "msg": "launcher"
           }
         ],
-        "repairs": [
-          "drop_bad_children",
-          "drop_actions×2",
-          "collapse_single_child_stack"
-        ],
+        "repairs": ["drop_bad_children", "drop_actions×2", "collapse_single_child_stack"],
         "droppedLines": 1,
         "toolErrors": []
       },
@@ -161,9 +155,7 @@
       "outcome": "fallback",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "fallback: stream_error:step_limit"
-      ],
+      "problems": ["fallback: stream_error:step_limit"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -231,9 +223,7 @@
       "outcome": "fallback",
       "repairs": 0,
       "pass": false,
-      "problems": [
-        "fallback: stream_error:incomplete"
-      ],
+      "problems": ["fallback: stream_error:incomplete"],
       "diagnostics": {
         "rejectedLines": [],
         "firstPassIssues": [],
@@ -267,9 +257,7 @@
       "outcome": "fallback",
       "repairs": 1,
       "pass": false,
-      "problems": [
-        "fallback: repair_would_drop_too_much"
-      ],
+      "problems": ["fallback: repair_would_drop_too_much"],
       "diagnostics": {
         "rejectedLines": [
           {
@@ -288,9 +276,7 @@
             "msg": "Too small: expected array to have >=1 items"
           }
         ],
-        "repairs": [
-          "drop_actions×2"
-        ],
+        "repairs": ["drop_actions×2"],
         "droppedLines": 1,
         "toolErrors": []
       },
@@ -714,9 +700,7 @@
             "msg": "navigate_internal needs a route"
           }
         ],
-        "repairs": [
-          "drop_actions×1"
-        ],
+        "repairs": ["drop_actions×1"],
         "droppedLines": 0,
         "toolErrors": []
       },
@@ -829,9 +813,7 @@
             "msg": "child unavail missing"
           }
         ],
-        "repairs": [
-          "drop_bad_children"
-        ],
+        "repairs": ["drop_bad_children"],
         "droppedLines": 1,
         "toolErrors": []
       },
@@ -871,9 +853,7 @@
             "msg": "child unavail missing"
           }
         ],
-        "repairs": [
-          "drop_bad_children"
-        ],
+        "repairs": ["drop_bad_children"],
         "droppedLines": 1,
         "toolErrors": []
       },
