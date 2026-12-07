@@ -84,6 +84,8 @@ describe('live-harness kit', () => {
     expect(p).toContain('- A chair is never called a sofa.');
     expect(p).toContain('(buying chairs)');
     expect(p).toContain('No other keys, such as "version"');
+    expect(p).toContain('There is no output or answer tool');
+    expect(p).toContain('Call at most 3 tools');
     expect(p).toContain('- Card (primary, version');
     expect(p).not.toMatch(/\b[A-Z][A-Za-z]+@\d/);
   });
