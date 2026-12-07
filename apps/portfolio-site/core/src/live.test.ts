@@ -404,3 +404,23 @@ describe('format-check plan (after step 2, 2026-12-07)', () => {
     expect(fmt.cases).toEqual(plan.cases);
   });
 });
+
+describe('output-limit plan (after the format check, 2026-12-07)', () => {
+  const dir = join(import.meta.dirname, '..');
+  const at = (name: string) =>
+    LivePlanSchema.parse(JSON.parse(readFileSync(join(dir, 'evals', 'live', name), 'utf8')));
+  it('is the format-check plan with a 5,000-token output limit and a $0.30 ceiling, nothing else changed', () => {
+    const fmt = at('portfolio-site-format.plan.json');
+    const len = at('portfolio-site-length.plan.json');
+    expect(len.planId).toBe('portfolio-site-length-2026-12');
+    expect(len.maxOutputTokens).toBe(5000);
+    expect(len.ceilingUsd).toBe(0.3);
+    expect(fmt.maxOutputTokens).toBe(3000);
+    expect({
+      ...len,
+      planId: fmt.planId,
+      maxOutputTokens: 3000,
+      ceilingUsd: fmt.ceilingUsd,
+    }).toEqual(fmt);
+  });
+});
