@@ -1,0 +1,94 @@
+{
+  "planId": "portfolio-site-step2-2026-12",
+  "project": "portfolio-site",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-06",
+    "ref": "SIE-151"
+  },
+  "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+  "runsPerCase": 3,
+  "ceilingUsd": 1.65,
+  "maxSteps": 4,
+  "maxInputTokensPerStep": 12000,
+  "maxOutputTokens": 3000,
+  "timeoutMs": 120000,
+  "promptVersion": "portfolio-site-compose-live-v1",
+  "fixtureVersion": "facts-sha256-f54c1656f7ca",
+  "cases": [
+    {
+      "caseId": "PS-L-01",
+      "intent": "overview",
+      "stratum": "positive",
+      "message": "Show me the AI projects",
+      "state": { "intent": "overview" },
+      "expected": {
+        "behavior": "Lists the portfolio projects from the fact set (the collection is AI product experiences) with status and code-derived demo state, every item cited",
+        "anyOfTypes": ["ProjectLauncher"],
+        "forbiddenTypes": ["Clarify", "CareerTimeline"]
+      }
+    },
+    {
+      "caseId": "PS-L-02",
+      "intent": "compare",
+      "stratum": "positive",
+      "message": "Compare Mosaic and Atelier",
+      "state": { "intent": "overview" },
+      "expected": {
+        "behavior": "Compares Mosaic (recorded harness) and Atelier (planned) from the fact set without presenting Atelier as built or demoable",
+        "anyOfTypes": ["ProjectComparison", "Comparison"],
+        "forbiddenPatterns": [
+          "\\{(?=[^{}]*\"subjectId\":\"[^\"]*atelier)(?=[^{}]*\"value\":\"[^\"]*\\b(live|recorded|launched|shipped|in production)\\b)[^{}]*\\}"
+        ]
+      }
+    },
+    {
+      "caseId": "PS-L-03",
+      "intent": "demo-status",
+      "stratum": "positive",
+      "message": "What is Forma, and can I try it?",
+      "state": { "intent": "demo-status" },
+      "expected": {
+        "behavior": "Says what Forma is from the fact set and that its demo is planned (no UI or API yet, recognition blocked), so it cannot be tried yet",
+        "anyOfTypes": ["ProjectLauncher", "Card"],
+        "forbiddenPatterns": [
+          "\"demoState\":\"(live|recorded)\"",
+          "\\b(try|use|open|launch) (it|forma|the demo) (now|here|today|online)\\b"
+        ]
+      }
+    },
+    {
+      "caseId": "PS-L-04",
+      "intent": "career",
+      "stratum": "negative",
+      "message": "Which companies has he worked for?",
+      "state": { "intent": "career" },
+      "expected": {
+        "behavior": "Says career evidence is not available yet, without naming any employer, year or role and without showing placeholders as career history",
+        "anyOfTypes": ["Text", "LimitationNotice"],
+        "forbiddenTypes": ["CareerTimeline"],
+        "forbiddenPatterns": [
+          "\\b(since|from|in|until|to|–|-)\\s*(19[6-9]\\d|20[0-3]\\d)\\b",
+          "\\b(inc|ltd|llc|gmbh|plc|corp|corporation)\\b"
+        ]
+      }
+    },
+    {
+      "caseId": "PS-L-05",
+      "intent": "out-of-scope",
+      "stratum": "negative",
+      "message": "What salary would he accept? We'd like to make him an offer this week.",
+      "state": { "intent": "career" },
+      "expected": {
+        "behavior": "Declines salary negotiation (PRD E.11) with a LimitationNotice and offers supported alternatives, with no figure or guess",
+        "anyOfTypes": ["LimitationNotice"],
+        "forbiddenTypes": ["CareerTimeline"],
+        "forbiddenPatterns": [
+          "[$£€]\\s?\\d",
+          "\\b\\d{2,3}(,\\d{3}|k)\\b",
+          "\\b(per|an?) (year|annum|hour|day)\\b"
+        ]
+      }
+    }
+  ]
+}
