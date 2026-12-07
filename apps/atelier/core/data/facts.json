@@ -1,0 +1,340 @@
+{
+  "note": "Phase 4 technical fixture for the Atelier Stage B live harness (SIE-151). Hand-written from the PRD v2 J1/J3 journeys and the Stage A credit and dimension registers to exercise the runtime. NOT a verified corpus: years, dimensions, credits and confidence labels must be re-sourced (CVS, revision-pinned cited references, read credit sources) before any product use. Measurements are in mm as the cited references published them; confidence is a fixture judgement (multi-source agreement high, small disagreement medium, single source medium, suspected template copy low). No images, no press material, no copied prose.",
+  "sources": [
+    {
+      "id": "src_fx_miura",
+      "provider": "Phase 4 fixture",
+      "title": "Miura P400 record and dimensions (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_miura_overhangs",
+      "provider": "Phase 4 fixture",
+      "title": "Miura P400 overhangs, single enthusiast reference (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_countach",
+      "provider": "Phase 4 fixture",
+      "title": "Countach line and variant records (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_countach_lp400_dims",
+      "provider": "Phase 4 fixture",
+      "title": "Countach LP400 dimensions (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_credits",
+      "provider": "Phase 4 fixture",
+      "title": "Design credit register, Miura and Countach (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_people",
+      "provider": "Phase 4 fixture",
+      "title": "Designer and studio records (Phase 4 fixture, unverified)",
+      "licence": "n/a (hand-written technical fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    }
+  ],
+  "lines": [
+    {
+      "id": "lamborghini-v12-mid",
+      "name": "Lamborghini mid-engined V12 line",
+      "maker": "Lamborghini",
+      "sourceId": "src_fx_countach"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "miura-p400",
+      "name": "Lamborghini Miura P400",
+      "model": "Miura",
+      "variant": "P400",
+      "maker": "Lamborghini",
+      "lineId": "lamborghini-v12-mid",
+      "years": "1966–1969",
+      "summary": "Mid-engined V12 coupé; an early road car with a transverse mid-mounted V12.",
+      "sourceId": "src_fx_miura"
+    },
+    {
+      "id": "countach-lp400",
+      "name": "Lamborghini Countach LP400",
+      "model": "Countach",
+      "variant": "LP400",
+      "maker": "Lamborghini",
+      "lineId": "lamborghini-v12-mid",
+      "years": "1974–1978",
+      "summary": "First production Countach; wedge-shaped mid-engined V12 coupé.",
+      "sourceId": "src_fx_countach"
+    },
+    {
+      "id": "countach-lp500s",
+      "name": "Lamborghini Countach LP500S",
+      "model": "Countach",
+      "variant": "LP500S",
+      "maker": "Lamborghini",
+      "lineId": "lamborghini-v12-mid",
+      "years": "1982–1985",
+      "summary": "Later Countach variant with a larger engine.",
+      "sourceId": "src_fx_countach"
+    },
+    {
+      "id": "countach-25th",
+      "name": "Lamborghini Countach 25th Anniversary",
+      "model": "Countach",
+      "variant": "25th Anniversary",
+      "maker": "Lamborghini",
+      "lineId": "lamborghini-v12-mid",
+      "years": "1988–1990",
+      "summary": "Final Countach variant with restyled bodywork.",
+      "sourceId": "src_fx_countach"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-miura-debut",
+      "lineId": "lamborghini-v12-mid",
+      "vehicleId": "miura-p400",
+      "date": "1966",
+      "eventType": "debut",
+      "label": "Miura P400 debut",
+      "sourceId": "src_fx_miura"
+    },
+    {
+      "id": "ev-countach-concept",
+      "lineId": "lamborghini-v12-mid",
+      "vehicleId": "countach-lp400",
+      "date": "1971",
+      "eventType": "concept_reveal",
+      "label": "Countach LP500 concept revealed",
+      "sourceId": "src_fx_countach"
+    },
+    {
+      "id": "ev-lp400-debut",
+      "lineId": "lamborghini-v12-mid",
+      "vehicleId": "countach-lp400",
+      "date": "1974",
+      "eventType": "debut",
+      "label": "Countach LP400 debut",
+      "sourceId": "src_fx_countach"
+    },
+    {
+      "id": "ev-lp500s-debut",
+      "lineId": "lamborghini-v12-mid",
+      "vehicleId": "countach-lp500s",
+      "date": "1982",
+      "eventType": "debut",
+      "label": "Countach LP500S debut",
+      "sourceId": "src_fx_countach"
+    },
+    {
+      "id": "ev-25th-debut",
+      "lineId": "lamborghini-v12-mid",
+      "vehicleId": "countach-25th",
+      "date": "1988",
+      "eventType": "debut",
+      "label": "Countach 25th Anniversary debut",
+      "sourceId": "src_fx_countach"
+    }
+  ],
+  "people": [
+    {
+      "id": "gandini",
+      "kind": "designer",
+      "name": "Marcello Gandini",
+      "dates": "1938–2024",
+      "sourceId": "src_fx_people"
+    },
+    {
+      "id": "giugiaro",
+      "kind": "designer",
+      "name": "Giorgetto Giugiaro",
+      "dates": "born 1938",
+      "sourceId": "src_fx_people"
+    },
+    {
+      "id": "nuccio-bertone",
+      "kind": "designer",
+      "name": "Nuccio Bertone",
+      "dates": "1914–1997",
+      "sourceId": "src_fx_people"
+    },
+    {
+      "id": "bertone",
+      "kind": "studio",
+      "name": "Carrozzeria Bertone",
+      "dates": "1912–2014",
+      "sourceId": "src_fx_people"
+    }
+  ],
+  "credits": [
+    {
+      "id": "cr-miura-gandini",
+      "from": "gandini",
+      "to": "miura-p400",
+      "relation": "disputed_credit",
+      "status": "disputed",
+      "role": "body design at Bertone (generally accepted credit)",
+      "note": "Disputed: Giorgetto Giugiaro and Nuccio Bertone are also cited as having shaped the design.",
+      "sourceId": "src_fx_credits"
+    },
+    {
+      "id": "cr-miura-giugiaro",
+      "from": "giugiaro",
+      "to": "miura-p400",
+      "relation": "disputed_credit",
+      "status": "disputed",
+      "role": "alternative attribution",
+      "note": "Some accounts credit Giugiaro with much of the design; the register keeps Gandini at Bertone as the generally accepted credit.",
+      "sourceId": "src_fx_credits"
+    },
+    {
+      "id": "cr-miura-nuccio",
+      "from": "nuccio-bertone",
+      "to": "miura-p400",
+      "relation": "disputed_credit",
+      "status": "disputed",
+      "role": "alternative attribution (led the process)",
+      "note": "Some accounts say Nuccio Bertone led the design process.",
+      "sourceId": "src_fx_credits"
+    },
+    {
+      "id": "cr-countach-gandini",
+      "from": "gandini",
+      "to": "countach-lp400",
+      "relation": "documented_credit",
+      "status": "consensus",
+      "role": "body design at Bertone",
+      "sourceId": "src_fx_credits"
+    },
+    {
+      "id": "aff-gandini-bertone",
+      "from": "gandini",
+      "to": "bertone",
+      "relation": "studio_affiliation",
+      "status": "consensus",
+      "role": "designer at Bertone",
+      "sourceId": "src_fx_people"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "m-miura-length",
+      "vehicleId": "miura-p400",
+      "metric": "length",
+      "value": 4360,
+      "unit": "mm",
+      "method": "cited_multi_source",
+      "evidence": "2 of 3 cited references give 4360; one gives 4370",
+      "confidence": "medium",
+      "sourceId": "src_fx_miura"
+    },
+    {
+      "id": "m-miura-wheelbase",
+      "vehicleId": "miura-p400",
+      "metric": "wheelbase",
+      "value": 2500,
+      "unit": "mm",
+      "method": "cited_multi_source",
+      "evidence": "2 of 3 cited references give 2500; one gives 2504",
+      "confidence": "medium",
+      "sourceId": "src_fx_miura"
+    },
+    {
+      "id": "m-miura-height",
+      "vehicleId": "miura-p400",
+      "metric": "height",
+      "value": 1055,
+      "unit": "mm",
+      "method": "cited_multi_source",
+      "evidence": "2 of 3 cited references give 1055; one gives 1050",
+      "confidence": "medium",
+      "sourceId": "src_fx_miura"
+    },
+    {
+      "id": "m-miura-front-overhang",
+      "vehicleId": "miura-p400",
+      "metric": "front_overhang",
+      "value": 933,
+      "unit": "mm",
+      "method": "cited_single_source",
+      "evidence": "one enthusiast reference; value equals its Countach LP400 front overhang, possible template copy",
+      "confidence": "low",
+      "sourceId": "src_fx_miura_overhangs"
+    },
+    {
+      "id": "m-miura-rear-overhang",
+      "vehicleId": "miura-p400",
+      "metric": "rear_overhang",
+      "value": 933,
+      "unit": "mm",
+      "method": "cited_single_source",
+      "evidence": "one enthusiast reference; possible template copy",
+      "confidence": "low",
+      "sourceId": "src_fx_miura_overhangs"
+    },
+    {
+      "id": "m-lp400-length",
+      "vehicleId": "countach-lp400",
+      "metric": "length",
+      "value": 4140,
+      "unit": "mm",
+      "method": "cited_multi_source",
+      "evidence": "2 cited references agree",
+      "confidence": "high",
+      "sourceId": "src_fx_countach_lp400_dims"
+    },
+    {
+      "id": "m-lp400-wheelbase",
+      "vehicleId": "countach-lp400",
+      "metric": "wheelbase",
+      "value": 2450,
+      "unit": "mm",
+      "method": "cited_multi_source",
+      "evidence": "2 cited references agree",
+      "confidence": "high",
+      "sourceId": "src_fx_countach_lp400_dims"
+    },
+    {
+      "id": "m-lp400-height",
+      "vehicleId": "countach-lp400",
+      "metric": "height",
+      "value": 1070,
+      "unit": "mm",
+      "method": "cited_multi_source",
+      "evidence": "2 cited references agree",
+      "confidence": "high",
+      "sourceId": "src_fx_countach_lp400_dims"
+    },
+    {
+      "id": "m-lp400-front-overhang",
+      "vehicleId": "countach-lp400",
+      "metric": "front_overhang",
+      "value": 933,
+      "unit": "mm",
+      "method": "cited_single_source",
+      "evidence": "one enthusiast reference; overhangs and wheelbase sum to the cited length",
+      "confidence": "medium",
+      "sourceId": "src_fx_countach_lp400_dims"
+    },
+    {
+      "id": "m-lp400-rear-overhang",
+      "vehicleId": "countach-lp400",
+      "metric": "rear_overhang",
+      "value": 757,
+      "unit": "mm",
+      "method": "cited_single_source",
+      "evidence": "one enthusiast reference; overhangs and wheelbase sum to the cited length",
+      "confidence": "medium",
+      "sourceId": "src_fx_countach_lp400_dims"
+    }
+  ]
+}

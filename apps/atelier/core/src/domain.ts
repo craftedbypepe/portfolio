@@ -1,0 +1,485 @@
+// Atelier domain contracts (Stage B live harness, SIE-151): fact schemas, registry extensions and deterministic
+// tools. Facts come only from tools over the fact set; the composer and the model never invent them, and the
+// model never computes geometry (PRD v2 §E): ratios are computed here.
+import { createRuntime, defineComponent, type Source, type SourceLookup } from '@portfolio/genui';
+import { normaliseName } from '@portfolio/evals';
+import { z } from 'zod';
+import factsJson from '../data/facts.json' with { type: 'json' };
+
+/** F-07 edge types, named as in the PRD. */
+export const EDGE_RELATIONS = [
+  'documented_credit',
+  'studio_affiliation',
+  'collaboration',
+  'influence_claimed',
+  'visual_similarity_editorial',
+  'disputed_credit',
+] as const;
+/** F-07 credit status shown in the UI: DISPUTED / SINGLE-SOURCE / CONSENSUS. */
+export const CREDIT_STATUS = ['disputed', 'single_source', 'consensus'] as const;
+/** F-05 typed events. */
+export const EVENT_TYPES = [
+  'concept_reveal',
+  'debut',
+  'production_start',
+  'production_end',
+] as const;
+export const METRICS = [
+  'length',
+  'wheelbase',
+  'height',
+  'front_overhang',
+  'rear_overhang',
+  'wheelbase_to_length',
+] as const;
+/** `gap` = no value in the fact set: shown as a gap, never zero or estimated (F-03, §G). */
+export const CONFIDENCE = ['high', 'medium', 'low', 'gap'] as const;
+
+export const LineSchema = z.strictObject({
+  id: z.string(),
+  name: z.string(),
+  maker: z.string(),
+  sourceId: z.string(),
+});
+/** Records are keyed by Variant (PC-01): "Countach" alone is a model line with several variants. */
+export const VehicleSchema = z.strictObject({
+  id: z.string(),
+  name: z.string(),
+  model: z.string(),
+  variant: z.string(),
+  maker: z.string(),
+  lineId: z.string(),
+  years: z.string(),
+  summary: z.string(),
+  sourceId: z.string(),
+});
+export const EventSchema = z.strictObject({
+  id: z.string(),
+  lineId: z.string(),
+  vehicleId: z.string(),
+  date: z.string().regex(/^\d{4}$/),
+  eventType: z.enum(EVENT_TYPES),
+  label: z.string(),
+  sourceId: z.string(),
+});
+export const PersonSchema = z.strictObject({
+  id: z.string(),
+  kind: z.enum(['designer', 'studio']),
+  name: z.string(),
+  dates: z.string(),
+  sourceId: z.string(),
+});
+export const CreditSchema = z.strictObject({
+  id: z.string(),
+  from: z.string(),
+  to: z.string(),
+  relation: z.enum(EDGE_RELATIONS),
+  status: z.enum(CREDIT_STATUS),
+  role: z.string(),
+  note: z.string().optional(),
+  sourceId: z.string(),
+});
+export const MeasurementSchema = z.strictObject({
+  id: z.string(),
+  vehicleId: z.string(),
+  metric: z.enum(METRICS),
+  value: z.number().positive(),
+  unit: z.literal('mm'),
+  method: z.enum(['cited_multi_source', 'cited_single_source', 'measured_cvs']),
+  /** Short note on how the value was established; no copied prose. */
+  evidence: z.string(),
+  confidence: z.enum(['high', 'medium', 'low']),
+  sourceId: z.string(),
+});
+export const FactSetSchema = z.strictObject({
+  note: z.string(),
+  sources: z.array(
+    z.strictObject({
+      id: z.string(),
+      provider: z.string(),
+      title: z.string().includes('Phase 4 fixture, unverified'),
+      licence: z.string(),
+      retrievedAt: z.iso.date(),
+    }),
+  ),
+  lines: z.array(LineSchema),
+  vehicles: z.array(VehicleSchema),
+  events: z.array(EventSchema),
+  people: z.array(PersonSchema),
+  credits: z.array(CreditSchema),
+  measurements: z.array(MeasurementSchema),
+});
+export type Vehicle = z.infer<typeof VehicleSchema>;
+export type Credit = z.infer<typeof CreditSchema>;
+export type Measurement = z.infer<typeof MeasurementSchema>;
+export type FactSet = z.infer<typeof FactSetSchema>;
+
+export const FACTS: FactSet = FactSetSchema.parse(factsJson);
+
+// ---------- registry extensions (text-first; no images or diagrams in this harness) ----------
+
+const isToolFact = (sources: SourceLookup, ref: string) => sources.get(ref)?.trust === 'tool_fact';
+
+export const VehicleProfile = defineComponent({
+  type: 'VehicleProfile',
+  version: '0.1.0',
+  description:
+    'One vehicle variant: years, short summary and its design credit with credit status.',
+  useWhen: 'understand one named variant.',
+  avoidWhen:
+    'Several vehicles (use DesignComparison), or a model name with several variants (use Clarify).',
+  role: 'primary',
+  children: 'none',
+  actions: ['select', 'compare_add', 'save'],
+  props: (c) =>
+    z.strictObject({
+      vehicleId: c.itemId,
+      name: c.label,
+      years: c.label,
+      summary: c.text,
+      creditLine: c.label.optional(),
+      creditStatus: z.enum(CREDIT_STATUS).optional(),
+      creditNote: c.text.optional(),
+      sourceRef: c.sourceRef,
+    }),
+  // F-07: a credit always carries its status, and a disputed credit always shows the dispute.
+  check: (p) => [
+    ...(p.creditLine && !p.creditStatus
+      ? [{ code: 'credit_without_status', path: 'creditStatus', msg: 'a credit needs its status' }]
+      : []),
+    ...(p.creditStatus === 'disputed' && !p.creditNote
+      ? [
+          {
+            code: 'disputed_credit_without_note',
+            path: 'creditNote',
+            msg: 'a disputed credit must say why',
+          },
+        ]
+      : []),
+  ],
+});
+
+export const GenerationTimeline = defineComponent({
+  type: 'GenerationTimeline',
+  version: '0.1.0',
+  description:
+    'One model line over time: typed events (concept reveal, debut, production start or end), each cited.',
+  useWhen: 'trace intent: how a line or model evolved.',
+  avoidWhen: 'Two unrelated vehicles (use DesignComparison).',
+  role: 'primary',
+  children: 'none',
+  actions: ['select', 'open_detail'],
+  props: (c) =>
+    z.strictObject({
+      title: c.label,
+      events: z
+        .array(
+          z.strictObject({
+            id: c.itemId,
+            date: z.string().regex(/^\d{4}(-\d{2})?$/),
+            eventType: z.enum(EVENT_TYPES),
+            label: c.label,
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .min(1)
+        .max(24),
+    }),
+  // F-05: every milestone has a date, an event type and a source.
+  check: (p, sources) =>
+    p.events.flatMap((e, i) =>
+      isToolFact(sources, e.sourceRef)
+        ? []
+        : [
+            {
+              code: 'event_without_tool_source',
+              path: `events.${i}`,
+              msg: 'timeline events need a tool_fact source',
+            },
+          ],
+    ),
+});
+
+export const DesignComparison = defineComponent({
+  type: 'DesignComparison',
+  version: '0.1.0',
+  description:
+    'Two to four variants side by side on measured dimensions and ratios, each value with its confidence; a missing value is a gap. The measures are the table alternative; summary is the "biggest differences" sentence.',
+  useWhen: 'compare intent: two to four named variants.',
+  avoidWhen: 'One vehicle, or one line over time (use GenerationTimeline).',
+  role: 'primary',
+  children: 'none',
+  actions: ['compare_add', 'select', 'refine'],
+  props: (c) =>
+    z.strictObject({
+      title: c.label,
+      subjects: z
+        .array(z.strictObject({ id: c.itemId, label: c.label }))
+        .min(2)
+        .max(4),
+      measures: z
+        .array(
+          z.strictObject({
+            id: c.itemId,
+            subjectId: c.itemId,
+            metric: z.enum(METRICS),
+            value: z.number().positive().optional(),
+            unit: z.enum(['mm', 'ratio']),
+            confidence: z.enum(CONFIDENCE),
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .min(1)
+        .max(24),
+      summary: c.text,
+    }),
+  check: (p, sources) => {
+    const subjects = new Set(p.subjects.map((s) => s.id));
+    return p.measures.flatMap((m, i) => {
+      const path = `measures.${i}`;
+      return [
+        ...(subjects.has(m.subjectId)
+          ? []
+          : [{ code: 'unknown_subject', path, msg: 'subjectId must be one of the subjects' }]),
+        // §G: a gap is never shown as a number, and a number is never shown as a gap.
+        ...((m.confidence === 'gap') === (m.value !== undefined)
+          ? [{ code: 'gap_mismatch', path, msg: 'a gap has no value; a value is not a gap' }]
+          : []),
+        ...(m.value !== undefined && !isToolFact(sources, m.sourceRef)
+          ? [{ code: 'measure_without_tool_source', path, msg: 'values need a tool_fact source' }]
+          : []),
+        ...((m.metric === 'wheelbase_to_length') !== (m.unit === 'ratio')
+          ? [{ code: 'unit_mismatch', path, msg: 'ratios use unit "ratio"; lengths use "mm"' }]
+          : []),
+      ];
+    });
+  },
+});
+
+export const LineageList = defineComponent({
+  type: 'LineageList',
+  version: '0.1.0',
+  description:
+    'Designer and studio connections as a list of typed edges with credit status (text alternative to InfluenceGraph). A disputed credit always shows its dispute note.',
+  useWhen: 'connect intent: who designed these, people and studio relations.',
+  avoidWhen: 'No credit or relation records.',
+  role: 'primary',
+  children: 'none',
+  actions: ['select'],
+  props: (c) =>
+    z.strictObject({
+      title: c.label,
+      edges: z
+        .array(
+          z.strictObject({
+            id: c.itemId,
+            from: c.label,
+            to: c.label,
+            relation: z.enum(EDGE_RELATIONS),
+            status: z.enum(CREDIT_STATUS),
+            role: c.label.optional(),
+            note: c.text.optional(),
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .max(24),
+      emptyText: c.text.optional(),
+    }),
+  // F-07: every edge has a source; a disputed credit says so and explains why.
+  check: (p, sources) =>
+    p.edges.flatMap((e, i) => {
+      const path = `edges.${i}`;
+      return [
+        ...(e.relation === 'disputed_credit' && e.status !== 'disputed'
+          ? [
+              {
+                code: 'disputed_credit_status',
+                path,
+                msg: 'a disputed_credit edge has status disputed',
+              },
+            ]
+          : []),
+        ...(e.relation === 'documented_credit' && e.status === 'disputed'
+          ? [
+              {
+                code: 'documented_but_disputed',
+                path,
+                msg: 'use disputed_credit for a disputed credit',
+              },
+            ]
+          : []),
+        ...(e.status === 'disputed' && !e.note
+          ? [{ code: 'disputed_without_note', path, msg: 'a disputed credit must say why' }]
+          : []),
+        ...(!isToolFact(sources, e.sourceRef)
+          ? [{ code: 'edge_without_tool_source', path, msg: 'edges need a tool_fact source' }]
+          : []),
+      ];
+    }),
+});
+
+export const ATELIER_EXTENSIONS = [
+  VehicleProfile,
+  GenerationTimeline,
+  DesignComparison,
+  LineageList,
+];
+export const atelierRuntime = () =>
+  createRuntime({
+    extensions: ATELIER_EXTENSIONS,
+    internalRoute: /^\/atelier(\/[a-z0-9-]{1,64}){0,4}$/,
+  });
+
+// ---------- deterministic tools over the fact set ----------
+
+export const toSource = (sourceId: string): Source => {
+  const s = FACTS.sources.find((x) => x.id === sourceId);
+  if (!s) throw new Error(`Unknown fixture source ${sourceId}`);
+  return {
+    id: s.id,
+    tool: 'atelier_facts',
+    title: s.title,
+    retrievedAt: `${s.retrievedAt}T00:00:00Z`,
+    trust: 'tool_fact',
+    availability: 'available',
+  };
+};
+
+const STOP = new Set(['the', 'a', 'an']);
+const tokens = (s: string) =>
+  normaliseName(s)
+    .split(' ')
+    .filter((t) => t && !STOP.has(t));
+
+/**
+ * FE-01: every query word must appear in the vehicle's name. "Countach" matches every Countach variant (the
+ * caller must clarify); "Countach LP400" matches one.
+ */
+export function findVehicles(query: string): Vehicle[] {
+  const q = tokens(query);
+  if (!q.length) return [];
+  return FACTS.vehicles.filter((v) => {
+    const name = new Set(tokens(`${v.name} ${v.model} ${v.variant}`));
+    return q.every((t) => name.has(t));
+  });
+}
+
+export const getVehicle = (id: string) => FACTS.vehicles.find((v) => v.id === id) ?? null;
+
+const nameOf = (id: string) =>
+  FACTS.people.find((p) => p.id === id)?.name ?? getVehicle(id)?.name ?? id;
+
+/** A line's typed events in date order. Matches the line name or maker. */
+export function lineTimeline(query: string) {
+  const q = tokens(query);
+  const line = FACTS.lines.find((l) => {
+    const name = new Set(tokens(`${l.name} ${l.maker}`));
+    return q.length > 0 && q.every((t) => name.has(t));
+  });
+  if (!line) return null;
+  return {
+    line,
+    events: FACTS.events
+      .filter((e) => e.lineId === line.id)
+      .sort((a, b) => a.date.localeCompare(b.date)),
+  };
+}
+
+const LENGTHS = ['length', 'wheelbase', 'height', 'front_overhang', 'rear_overhang'] as const;
+const RANK = { high: 3, medium: 2, low: 1 } as const;
+
+/**
+ * F-04: measured dimensions per variant plus the wheelbase/length ratio, computed here (never by the model).
+ * A metric with no value comes back as a gap.
+ */
+export function compareProportions(ids: readonly string[]) {
+  const vehicles = ids.map(getVehicle).filter((v): v is Vehicle => v !== null);
+  return {
+    subjects: vehicles.map((v) => ({ id: v.id, name: v.name, sourceId: v.sourceId })),
+    measures: vehicles.flatMap((v) => {
+      const of = (metric: (typeof LENGTHS)[number]) =>
+        FACTS.measurements.find((m) => m.vehicleId === v.id && m.metric === metric);
+      const rows = LENGTHS.map((metric) => {
+        const m = of(metric);
+        return m
+          ? {
+              id: m.id,
+              vehicleId: v.id,
+              metric,
+              value: m.value,
+              unit: 'mm' as const,
+              confidence: m.confidence,
+              method: m.method,
+              evidence: m.evidence,
+              sourceId: m.sourceId,
+            }
+          : {
+              id: `gap-${v.id}-${metric}`,
+              vehicleId: v.id,
+              metric,
+              unit: 'mm' as const,
+              confidence: 'gap' as const,
+              sourceId: v.sourceId,
+            };
+      });
+      const len = of('length');
+      const wb = of('wheelbase');
+      const ratio =
+        len && wb
+          ? {
+              id: `ratio-${v.id}-wb-l`,
+              vehicleId: v.id,
+              metric: 'wheelbase_to_length' as const,
+              value: Math.round((wb.value / len.value) * 1000) / 1000,
+              unit: 'ratio' as const,
+              confidence:
+                RANK[wb.confidence] < RANK[len.confidence] ? wb.confidence : len.confidence,
+              method: 'computed from cited wheelbase and length',
+              sourceId: len.sourceId,
+            }
+          : null;
+      return ratio ? [...rows, ratio] : rows;
+    }),
+  };
+}
+
+/** F-07: credit edges for the given vehicles, plus studio affiliations of the people credited. */
+export function creditsFor(ids: readonly string[]) {
+  const credits = FACTS.credits.filter((c) => ids.includes(c.to));
+  const people = new Set(credits.map((c) => c.from));
+  const affiliations = FACTS.credits.filter(
+    (c) => c.relation === 'studio_affiliation' && people.has(c.from),
+  );
+  return [...credits, ...affiliations].map((c) => ({
+    ...c,
+    from: nameOf(c.from),
+    to: nameOf(c.to),
+    fromId: c.from,
+    toId: c.to,
+  }));
+}
+
+const Ids = z.array(z.string().max(64)).min(1).max(4);
+
+export const TOOLS = {
+  find_vehicles: {
+    input: z.strictObject({ query: z.string().min(1).max(80) }),
+    run: ({ query }: { query: string }) => findVehicles(query),
+  },
+  get_vehicle: {
+    input: z.strictObject({ id: z.string().max(64) }),
+    run: ({ id }: { id: string }) => getVehicle(id),
+  },
+  line_timeline: {
+    input: z.strictObject({ query: z.string().min(1).max(80) }),
+    run: ({ query }: { query: string }) => lineTimeline(query),
+  },
+  compare_proportions: {
+    input: z.strictObject({ ids: Ids.min(2) }),
+    run: ({ ids }: { ids: string[] }) => compareProportions(ids),
+  },
+  credits_for: {
+    input: z.strictObject({ ids: Ids }),
+    run: ({ ids }: { ids: string[] }) => creditsFor(ids),
+  },
+} as const;
