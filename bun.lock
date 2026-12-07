@@ -99,6 +99,23 @@
         "vitest": "^5.1.1",
       },
     },
+    "apps/portfolio-site/core": {
+      "name": "@portfolio/portfolio-site-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
     "packages/agent": {
       "name": "@portfolio/agent",
       "version": "0.0.0",
@@ -594,6 +611,8 @@
     "@portfolio/mosaic-web": ["@portfolio/mosaic-web@workspace:apps/mosaic/web"],
 
     "@portfolio/node-smoke": ["@portfolio/node-smoke@workspace:packages/node-smoke"],
+
+    "@portfolio/portfolio-site-core": ["@portfolio/portfolio-site-core@workspace:apps/portfolio-site/core"],
 
     "@portfolio/server-core": ["@portfolio/server-core@workspace:packages/server-core"],
 
