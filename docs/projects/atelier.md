@@ -87,3 +87,11 @@ the other PRD components; J2 curation; Experiment and Inspect intents; the 992 c
 | Sonnet 5.5 | 13/15    | 13/15          | $0.797 |
 
 Every failure was a fallback (repair would drop too much): Haiku on ATL-L-04 twice, Sonnet on ATL-L-03 twice.
+
+**Format check (live, run 2026-12-07, prompt with the leaf-node fix).** Plan `atelier-format-2026-12`, Haiku 5.5 only, 15 of 15 calls. Report in `apps/atelier/core/evals/live/runs/atelier-format-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 13/15    | 13/15          | $0.042 |
+
+Step 2: 13/15. Both failures (ATL-L-02) hit the output limit.

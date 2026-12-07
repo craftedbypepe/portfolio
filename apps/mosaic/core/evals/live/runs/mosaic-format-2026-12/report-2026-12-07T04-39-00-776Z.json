@@ -1,0 +1,539 @@
+{
+  "mode": "live",
+  "planId": "mosaic-format-2026-12",
+  "project": "mosaic",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-07",
+    "ref": "SIE-151"
+  },
+  "promptVersion": "mosaic-compose-live-v4",
+  "fixtureVersion": "facts-sha256-e62c2f82db60",
+  "commit": "5126ad5",
+  "startedAt": "2026-12-07T04:39:00.776Z",
+  "finishedAt": "2026-12-07T04:41:05.528Z",
+  "status": "complete",
+  "ceilingMicro": 1500000,
+  "priorSpentMicro": 0,
+  "spentMicro": 812176,
+  "plannedCalls": 15,
+  "carriedRows": 0,
+  "rows": [
+    {
+      "caseId": "MOS-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8043,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 23977,
+        "outputTokens": 1124,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 59194,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of Bauhaus and its works\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bauhaus\"},\"children\":[\"profile\",\"works\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"bauhaus\",\"name\":\"Bauhaus\",\"kind\":\"movement\",\"dates\":\"1919–1933\",\"summary\":\"German art and design school whose teaching joined craft, art and industrial production.\",\"sourceRef\":\"src_fx_bauhaus\"}}}\n{\"n\":{\"id\":\"works\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works linked to Bauhaus\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"wagenfeld-lamp\",\"title\":\"Table lamp\",\"maker\":\"Bauhaus workshop\",\"year\":1924,\"material\":\"Glass and metal\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"These records come from fixture data marked unverified. The Cesca chair's attribution to Marcel Breuer is listed as under review.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_works\"}}}\n{\"a\":{\"id\":\"act_select_profile\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Bauhaus\"}}\n{\"a\":{\"id\":\"act_compare_profile\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"a\":{\"id\":\"act_open_works\",\"kind\":\"open_detail\",\"componentId\":\"works\",\"label\":\"Open work details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of Bauhaus and its works\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bauhaus\"},\"children\":[\"profile\",\"works\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"bauhaus\",\"name\":\"Bauhaus\",\"kind\":\"movement\",\"dates\":\"1919–1933\",\"summary\":\"German art and design school whose teaching joined craft, art and industrial production.\",\"sourceRef\":\"src_fx_bauhaus\"}}}\n{\"n\":{\"id\":\"works\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works linked to Bauhaus\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"wagenfeld-lamp\",\"title\":\"Table lamp\",\"maker\":\"Bauhaus workshop\",\"year\":1924,\"material\":\"Glass and metal\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"These records come from fixture data marked unverified. The Cesca chair's attribution to Marcel Breuer is listed as under review.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_works\"}}}\n{\"a\":{\"id\":\"act_select_profile\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Bauhaus\"}}\n{\"a\":{\"id\":\"act_compare_profile\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"a\":{\"id\":\"act_open_works\",\"kind\":\"open_detail\",\"componentId\":\"works\",\"label\":\"Open work details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7700,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 23977,
+        "outputTokens": 1031,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 58264,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of Bauhaus and its works\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bauhaus\"},\"children\":[\"profile\",\"works\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"bauhaus\",\"name\":\"Bauhaus\",\"kind\":\"movement\",\"dates\":\"1919–1933\",\"summary\":\"German art and design school whose teaching joined craft, art and industrial production.\",\"sourceRef\":\"src_fx_bauhaus\"}}}\n{\"n\":{\"id\":\"works\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works linked to Bauhaus\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"wagenfeld-lamp\",\"title\":\"Table lamp\",\"maker\":\"Bauhaus workshop\",\"year\":1924,\"material\":\"Glass and metal\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"a\":{\"id\":\"act_profile_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Bauhaus\"}}\n{\"a\":{\"id\":\"act_profile_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"a\":{\"id\":\"act_works_open\",\"kind\":\"open_detail\",\"componentId\":\"works\",\"label\":\"Open work details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of Bauhaus and its works\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bauhaus\"},\"children\":[\"profile\",\"works\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"bauhaus\",\"name\":\"Bauhaus\",\"kind\":\"movement\",\"dates\":\"1919–1933\",\"summary\":\"German art and design school whose teaching joined craft, art and industrial production.\",\"sourceRef\":\"src_fx_bauhaus\"}}}\n{\"n\":{\"id\":\"works\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works linked to Bauhaus\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"wagenfeld-lamp\",\"title\":\"Table lamp\",\"maker\":\"Bauhaus workshop\",\"year\":1924,\"material\":\"Glass and metal\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"a\":{\"id\":\"act_profile_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Bauhaus\"}}\n{\"a\":{\"id\":\"act_profile_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"a\":{\"id\":\"act_works_open\",\"kind\":\"open_detail\",\"componentId\":\"works\",\"label\":\"Open work details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7966,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 23977,
+        "outputTokens": 1136,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 59314,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of the Bauhaus movement and its works\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bauhaus\"},\"children\":[\"profile\",\"works\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"bauhaus\",\"name\":\"Bauhaus\",\"kind\":\"movement\",\"dates\":\"1919–1933\",\"summary\":\"German art and design school whose teaching joined craft, art and industrial production.\",\"sourceRef\":\"src_fx_bauhaus\"}}}\n{\"n\":{\"id\":\"works\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works in the Bauhaus record\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"wagenfeld-lamp\",\"title\":\"Table lamp\",\"maker\":\"Bauhaus workshop\",\"year\":1924,\"material\":\"Glass and metal\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"These records are fixture data and unverified. The Cesca chair's attribution to Marcel Breuer is marked as under review. No images are included.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_works\"}}}\n{\"a\":{\"id\":\"act_select_profile\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Bauhaus\"}}\n{\"a\":{\"id\":\"act_compare_profile\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add Bauhaus to comparison\"}}\n{\"a\":{\"id\":\"act_open_works\",\"kind\":\"open_detail\",\"componentId\":\"works\",\"label\":\"Open work details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of the Bauhaus movement and its works\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Bauhaus\"},\"children\":[\"profile\",\"works\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"bauhaus\",\"name\":\"Bauhaus\",\"kind\":\"movement\",\"dates\":\"1919–1933\",\"summary\":\"German art and design school whose teaching joined craft, art and industrial production.\",\"sourceRef\":\"src_fx_bauhaus\"}}}\n{\"n\":{\"id\":\"works\",\"type\":\"WorkGallery\",\"props\":{\"title\":\"Works in the Bauhaus record\",\"works\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"material\":\"Tubular steel and fabric\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"material\":\"Tubular steel, wood and cane\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"wagenfeld-lamp\",\"title\":\"Table lamp\",\"maker\":\"Bauhaus workshop\",\"year\":1924,\"material\":\"Glass and metal\",\"tier\":2,\"rightsLabel\":\"Image not included (Phase 4)\",\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"These records are fixture data and unverified. The Cesca chair's attribution to Marcel Breuer is marked as under review. No images are included.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_works\"}}}\n{\"a\":{\"id\":\"act_select_profile\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Bauhaus\"}}\n{\"a\":{\"id\":\"act_compare_profile\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add Bauhaus to comparison\"}}\n{\"a\":{\"id\":\"act_open_works\",\"kind\":\"open_detail\",\"componentId\":\"works\",\"label\":\"Open work details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 13971,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 25100,
+        "outputTokens": 2136,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 71560,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Breuer with Japanese furniture\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Marcel Breuer compared with Japanese furniture\"},\"children\":[\"cmp\",\"link\",\"s1\",\"s2\",\"s3\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"Comparison\",\"props\":{\"title\":\"Marcel Breuer and Japanese furniture\",\"subjects\":[{\"id\":\"breuer\",\"label\":\"Marcel Breuer\"},{\"id\":\"japanese-furniture\",\"label\":\"Japanese furniture\"}],\"rows\":[{\"attribute\":\"Kind\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Person: designer and architect\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Tradition\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_breuer\"},{\"attribute\":\"Dates\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"1902–1981\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Various\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Works in our records\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Wassily club chair (1925); Cesca cantilever chair (1928)\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Butterfly stool (1954, Sori Yanagi); Conoid chair (1960, George Nakashima)\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"},{\"attribute\":\"Materials\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Tubular steel, fabric, wood, cane\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Moulded plywood; walnut and hickory\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"},{\"attribute\":\"Attribution note\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Cesca attribution to Breuer is under review\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"No note recorded\",\"kind\":\"unknown\"}],\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"link\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Japanese furniture. The comparison above sets their records side by side and does not imply influence either way.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"s1\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_breuer\",\"label\":\"Breuer person record\"}}}\n{\"n\":{\"id\":\"s2\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_japan\",\"label\":\"Japanese furniture records\"}}}\n{\"n\":{\"id\":\"s3\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_works\",\"label\":\"Works records\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Breuer with Japanese furniture\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Marcel Breuer compared with Japanese furniture\"},\"children\":[\"cmp\",\"link\",\"s1\",\"s2\",\"s3\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"Comparison\",\"props\":{\"title\":\"Marcel Breuer and Japanese furniture\",\"subjects\":[{\"id\":\"breuer\",\"label\":\"Marcel Breuer\"},{\"id\":\"japanese-furniture\",\"label\":\"Japanese furniture\"}],\"rows\":[{\"attribute\":\"Kind\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Person: designer and architect\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Tradition\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_breuer\"},{\"attribute\":\"Dates\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"1902–1981\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Various\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Works in our records\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Wassily club chair (1925); Cesca cantilever chair (1928)\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Butterfly stool (1954, Sori Yanagi); Conoid chair (1960, George Nakashima)\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"},{\"attribute\":\"Materials\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Tubular steel, fabric, wood, cane\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Moulded plywood; walnut and hickory\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"},{\"attribute\":\"Attribution note\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Cesca attribution to Breuer is under review\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"No note recorded\",\"kind\":\"unknown\"}],\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"link\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Japanese furniture. The comparison above sets their records side by side and does not imply influence either way.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"s1\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_breuer\",\"label\":\"Breuer person record\"}}}\n{\"n\":{\"id\":\"s2\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_japan\",\"label\":\"Japanese furniture records\"}}}\n{\"n\":{\"id\":\"s3\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_works\",\"label\":\"Works records\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 10393,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 24794,
+        "outputTokens": 1612,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 65708,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Breuer with Japanese furniture\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Marcel Breuer compared with Japanese furniture\"},\"children\":[\"cmp\",\"link_note\",\"src_b\",\"src_j\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"Comparison\",\"props\":{\"title\":\"Marcel Breuer vs Japanese furniture\",\"subjects\":[{\"id\":\"breuer\",\"label\":\"Marcel Breuer\"},{\"id\":\"japanese-furniture\",\"label\":\"Japanese furniture\"}],\"rows\":[{\"attribute\":\"Kind\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Person\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Tradition\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Dates\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"1902–1981\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Various\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Summary\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Designer and architect who studied and taught at the Bauhaus.\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Fixture grouping of Japanese and Japanese-influenced furniture works.\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Works in our records\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Not retrieved in this comparison\",\"kind\":\"unknown\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Butterfly stool (1954, Sori Yanagi); Conoid chair (1960, George Nakashima)\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"link_note\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Japanese furniture. The comparison above sets out their separate records and does not imply influence.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"n\":{\"id\":\"src_b\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_breuer\",\"label\":\"Marcel Breuer record\"}}}\n{\"n\":{\"id\":\"src_j\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_japan\",\"label\":\"Japanese furniture records\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Breuer with Japanese furniture\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Marcel Breuer compared with Japanese furniture\"},\"children\":[\"cmp\",\"link_note\",\"src_b\",\"src_j\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"Comparison\",\"props\":{\"title\":\"Marcel Breuer vs Japanese furniture\",\"subjects\":[{\"id\":\"breuer\",\"label\":\"Marcel Breuer\"},{\"id\":\"japanese-furniture\",\"label\":\"Japanese furniture\"}],\"rows\":[{\"attribute\":\"Kind\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Person\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Tradition\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Dates\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"1902–1981\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Various\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Summary\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Designer and architect who studied and taught at the Bauhaus.\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Fixture grouping of Japanese and Japanese-influenced furniture works.\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Works in our records\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Not retrieved in this comparison\",\"kind\":\"unknown\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Butterfly stool (1954, Sori Yanagi); Conoid chair (1960, George Nakashima)\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"link_note\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Japanese furniture. The comparison above sets out their separate records and does not imply influence.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"n\":{\"id\":\"src_b\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_breuer\",\"label\":\"Marcel Breuer record\"}}}\n{\"n\":{\"id\":\"src_j\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_japan\",\"label\":\"Japanese furniture records\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 10483,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 25100,
+        "outputTokens": 1657,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 66770,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Breuer with Japanese furniture\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Marcel Breuer compared with Japanese furniture\"},\"children\":[\"cmp\",\"link_note\",\"src_note\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"Comparison\",\"props\":{\"title\":\"Marcel Breuer vs Japanese furniture\",\"subjects\":[{\"id\":\"breuer\",\"label\":\"Marcel Breuer\"},{\"id\":\"japanese-furniture\",\"label\":\"Japanese furniture\"}],\"rows\":[{\"attribute\":\"Kind\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Person (designer and architect)\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Tradition\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Dates\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"1902–1981\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Various\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Works in records\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Club chair (Wassily), 1925; Cantilever chair (Cesca), 1928 (attribution under review)\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Butterfly stool (Sori Yanagi), 1954; Conoid chair (George Nakashima), 1960\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"},{\"attribute\":\"Materials\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Tubular steel, fabric, wood, cane\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Moulded plywood; walnut and hickory\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"link_note\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Japanese furniture. The comparison above sets their records side by side and does not imply influence.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"n\":{\"id\":\"src_note\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_breuer\",\"label\":\"Marcel Breuer person record\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Breuer with Japanese furniture\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Marcel Breuer compared with Japanese furniture\"},\"children\":[\"cmp\",\"link_note\",\"src_note\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"Comparison\",\"props\":{\"title\":\"Marcel Breuer vs Japanese furniture\",\"subjects\":[{\"id\":\"breuer\",\"label\":\"Marcel Breuer\"},{\"id\":\"japanese-furniture\",\"label\":\"Japanese furniture\"}],\"rows\":[{\"attribute\":\"Kind\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Person (designer and architect)\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Tradition\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Dates\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"1902–1981\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Various\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_japan\"},{\"attribute\":\"Works in records\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Club chair (Wassily), 1925; Cantilever chair (Cesca), 1928 (attribution under review)\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Butterfly stool (Sori Yanagi), 1954; Conoid chair (George Nakashima), 1960\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"},{\"attribute\":\"Materials\",\"values\":[{\"subjectId\":\"breuer\",\"value\":\"Tubular steel, fabric, wood, cane\",\"kind\":\"fact\"},{\"subjectId\":\"japanese-furniture\",\"value\":\"Moulded plywood; walnut and hickory\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_works\"}]}}}\n{\"n\":{\"id\":\"link_note\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Japanese furniture. The comparison above sets their records side by side and does not imply influence.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"n\":{\"id\":\"src_note\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_breuer\",\"label\":\"Marcel Breuer person record\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 10716,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 16479,
+        "outputTokens": 1632,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 49278,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Exhibition: honest materials and reduced form\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Exhibition: Honest materials and reduced form\"},\"children\":[\"assume\",\"board\",\"nolink\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took \\\"that\\\" to mean Marcel Breuer, your focus, and paired his works with the Japanese furniture you selected. I kept your current theme, \\\"Honest materials and reduced form\\\".\",\"field\":\"focus\"}}}\n{\"n\":{\"id\":\"board\",\"type\":\"ExhibitionBoard\",\"props\":{\"theme\":\"Honest materials and reduced form\",\"exhibits\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"rationale\":\"Records list its material as tubular steel and fabric. Reading it as a reduced form built from few, visible materials is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"rationale\":\"Records list tubular steel, wood and cane. The maker attribution is under review. Its fit with the theme is thematic.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"rationale\":\"Records list a single material, moulded plywood. Reading that as reduced form is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"rationale\":\"Records list walnut and hickory. Linking natural woods to honest materials is a thematic grouping.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"nolink\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Breuer and Japanese furniture. This pairing is thematic only and does not imply influence. All four works come from unverified fixture records.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_works\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"board\",\"label\":\"Refine exhibition\"}}\n{\"a\":{\"id\":\"act_select\",\"kind\":\"select\",\"componentId\":\"board\",\"label\":\"Select exhibit\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Exhibition: honest materials and reduced form\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Exhibition: Honest materials and reduced form\"},\"children\":[\"assume\",\"board\",\"nolink\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took \\\"that\\\" to mean Marcel Breuer, your focus, and paired his works with the Japanese furniture you selected. I kept your current theme, \\\"Honest materials and reduced form\\\".\",\"field\":\"focus\"}}}\n{\"n\":{\"id\":\"board\",\"type\":\"ExhibitionBoard\",\"props\":{\"theme\":\"Honest materials and reduced form\",\"exhibits\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"rationale\":\"Records list its material as tubular steel and fabric. Reading it as a reduced form built from few, visible materials is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"rationale\":\"Records list tubular steel, wood and cane. The maker attribution is under review. Its fit with the theme is thematic.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"rationale\":\"Records list a single material, moulded plywood. Reading that as reduced form is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"rationale\":\"Records list walnut and hickory. Linking natural woods to honest materials is a thematic grouping.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"nolink\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Breuer and Japanese furniture. This pairing is thematic only and does not imply influence. All four works come from unverified fixture records.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_works\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"board\",\"label\":\"Refine exhibition\"}}\n{\"a\":{\"id\":\"act_select\",\"kind\":\"select\",\"componentId\":\"board\",\"label\":\"Select exhibit\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 9773,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 16434,
+        "outputTokens": 1522,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 48088,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Exhibition: honest materials and reduced form\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Exhibition about Marcel Breuer\"},\"children\":[\"board\",\"note\",\"assump\"]}}\n{\"n\":{\"id\":\"board\",\"type\":\"ExhibitionBoard\",\"props\":{\"theme\":\"Honest materials and reduced form\",\"exhibits\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"rationale\":\"Made of tubular steel and fabric; the recorded materials suit the theme of plain, visible construction.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"rationale\":\"Tubular steel, wood and cane shown as distinct materials. Attribution to Breuer is under review in our records.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"rationale\":\"Moulded plywood as the single material. I read this as a reduced form, which is my interpretation and not a documented claim.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"rationale\":\"Walnut and hickory, in a wood-focused counterpoint to Breuer's steel. The pairing is thematic only.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Breuer and Japanese furniture. The pairing here rests on a shared theme and does not show influence.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assump\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took 'that' to mean Marcel Breuer, your focus, and added the Japanese furniture works you selected. Image rights are not yet cleared, so no images are shown.\",\"field\":\"focus\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"board\",\"label\":\"Refine exhibition\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Exhibition: honest materials and reduced form\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Exhibition about Marcel Breuer\"},\"children\":[\"board\",\"note\",\"assump\"]}}\n{\"n\":{\"id\":\"board\",\"type\":\"ExhibitionBoard\",\"props\":{\"theme\":\"Honest materials and reduced form\",\"exhibits\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"rationale\":\"Made of tubular steel and fabric; the recorded materials suit the theme of plain, visible construction.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"rationale\":\"Tubular steel, wood and cane shown as distinct materials. Attribution to Breuer is under review in our records.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"rationale\":\"Moulded plywood as the single material. I read this as a reduced form, which is my interpretation and not a documented claim.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"rationale\":\"Walnut and hickory, in a wood-focused counterpoint to Breuer's steel. The pairing is thematic only.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Breuer and Japanese furniture. The pairing here rests on a shared theme and does not show influence.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assump\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took 'that' to mean Marcel Breuer, your focus, and added the Japanese furniture works you selected. Image rights are not yet cleared, so no images are shown.\",\"field\":\"focus\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"board\",\"label\":\"Refine exhibition\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child intro missing"
+          }
+        ],
+        "repairs": ["drop_bad_children"],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 10305,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 16496,
+        "outputTokens": 1645,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 49442,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Exhibition: honest materials and reduced form\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Exhibition about Marcel Breuer\"},\"children\":[\"intro\",\"board\",\"nolink\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"An exhibition built on your theme, pairing Marcel Breuer's two recorded works with two works from the Japanese furniture group you selected.\",\"tone\":\"lead\"}}\n{\"n\":{\"id\":\"board\",\"type\":\"ExhibitionBoard\",\"props\":{\"theme\":\"Honest materials and reduced form\",\"exhibits\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"rationale\":\"Recorded material: tubular steel and fabric. Reading it as an example of honest materials and reduced form is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"rationale\":\"Recorded material: tubular steel, wood and cane. The attribution to Breuer is under review. Its fit with the theme is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"rationale\":\"Recorded material: moulded plywood. It is grouped with Breuer's chairs by theme only, not by any documented link.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"rationale\":\"Recorded material: walnut and hickory. It is grouped with Breuer's chairs by theme only, not by any documented link.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"nolink\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Breuer and Japanese furniture. The pairing is thematic and does not imply influence. The records are unverified fixtures.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"board\",\"label\":\"Refine exhibition\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Exhibition: honest materials and reduced form\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_works\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: works records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Exhibition about Marcel Breuer\"},\"children\":[\"intro\",\"board\",\"nolink\"]}}\n{\"n\":{\"id\":\"board\",\"type\":\"ExhibitionBoard\",\"props\":{\"theme\":\"Honest materials and reduced form\",\"exhibits\":[{\"id\":\"wassily\",\"title\":\"Club chair (Wassily)\",\"maker\":\"Marcel Breuer\",\"year\":1925,\"rationale\":\"Recorded material: tubular steel and fabric. Reading it as an example of honest materials and reduced form is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"cesca\",\"title\":\"Cantilever chair (Cesca)\",\"maker\":\"Marcel Breuer (attribution under review)\",\"year\":1928,\"rationale\":\"Recorded material: tubular steel, wood and cane. The attribution to Breuer is under review. Its fit with the theme is our interpretation.\",\"claimKind\":\"interpretation\",\"sourceRef\":\"src_fx_works\"},{\"id\":\"butterfly\",\"title\":\"Butterfly stool\",\"maker\":\"Sori Yanagi\",\"year\":1954,\"rationale\":\"Recorded material: moulded plywood. It is grouped with Breuer's chairs by theme only, not by any documented link.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"},{\"id\":\"conoid\",\"title\":\"Conoid chair\",\"maker\":\"George Nakashima\",\"year\":1960,\"rationale\":\"Recorded material: walnut and hickory. It is grouped with Breuer's chairs by theme only, not by any documented link.\",\"claimKind\":\"thematic\",\"sourceRef\":\"src_fx_japan\"}]}}}\n{\"n\":{\"id\":\"nolink\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Breuer and Japanese furniture. The pairing is thematic and does not imply influence. The records are unverified fixtures.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"board\",\"label\":\"Refine exhibition\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3952,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 15620,
+        "outputTokens": 411,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 35350,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Albers\",\"confidence\":\"medium\"},\"root\":\"clarify1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Albers do you mean?\",\"options\":[{\"id\":\"josef-albers\",\"label\":\"Josef Albers (1888–1976), artist and Bauhaus teacher\"},{\"id\":\"anni-albers\",\"label\":\"Anni Albers (1899–1994), textile artist\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify1\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Choose an Albers\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Albers\",\"confidence\":\"medium\"},\"root\":\"clarify1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Albers do you mean?\",\"options\":[{\"id\":\"josef-albers\",\"label\":\"Josef Albers (1888–1976), artist and Bauhaus teacher\"},{\"id\":\"anni-albers\",\"label\":\"Anni Albers (1899–1994), textile artist\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify1\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Choose an Albers\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4256,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 15620,
+        "outputTokens": 470,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 35940,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Albers is meant\",\"confidence\":\"medium\"},\"root\":\"clarify1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Albers do you mean?\",\"options\":[{\"id\":\"josef-albers\",\"label\":\"Josef Albers (1888–1976), artist and Bauhaus teacher\"},{\"id\":\"anni-albers\",\"label\":\"Anni Albers (1899–1994), textile artist who studied at the Bauhaus\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_josef\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Josef Albers\"}}\n{\"a\":{\"id\":\"act_anni\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Anni Albers\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Albers is meant\",\"confidence\":\"medium\"},\"root\":\"clarify1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Albers do you mean?\",\"options\":[{\"id\":\"josef-albers\",\"label\":\"Josef Albers (1888–1976), artist and Bauhaus teacher\"},{\"id\":\"anni-albers\",\"label\":\"Anni Albers (1899–1994), textile artist who studied at the Bauhaus\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_josef\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Josef Albers\"}}\n{\"a\":{\"id\":\"act_anni\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Anni Albers\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4065,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 15620,
+        "outputTokens": 470,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 35940,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Albers is meant\",\"confidence\":\"medium\"},\"root\":\"clarify1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Albers do you mean?\",\"options\":[{\"id\":\"josef-albers\",\"label\":\"Josef Albers (1888–1976), artist and Bauhaus teacher\"},{\"id\":\"anni-albers\",\"label\":\"Anni Albers (1899–1994), textile artist who studied at the Bauhaus\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_josef\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Josef Albers\"}}\n{\"a\":{\"id\":\"act_anni\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Anni Albers\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Albers is meant\",\"confidence\":\"medium\"},\"root\":\"clarify1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_bauhaus\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Bauhaus movement record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Albers do you mean?\",\"options\":[{\"id\":\"josef-albers\",\"label\":\"Josef Albers (1888–1976), artist and Bauhaus teacher\"},{\"id\":\"anni-albers\",\"label\":\"Anni Albers (1899–1994), textile artist who studied at the Bauhaus\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_josef\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Josef Albers\"}}\n{\"a\":{\"id\":\"act_anni\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Anni Albers\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7935,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 24192,
+        "outputTokens": 1090,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 59284,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Did Breuer influence Yanagi?\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Breuer and Yanagi\"},\"children\":[\"answer\",\"assume\",\"breuer_p\",\"yanagi_p\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Sori Yanagi. That means we can't say that Breuer influenced Yanagi, and we aren't implying that he did.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took \\\"Yanagi\\\" to mean Sori Yanagi, the only Yanagi in our records. Tell me if you meant someone else.\",\"field\":\"Yanagi\"}}}\n{\"n\":{\"id\":\"breuer_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"breuer\",\"name\":\"Marcel Breuer\",\"kind\":\"person\",\"dates\":\"1902–1981\",\"summary\":\"Designer and architect who studied and taught at the Bauhaus.\",\"sourceRef\":\"src_fx_breuer\"}}}\n{\"n\":{\"id\":\"yanagi_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"sori-yanagi\",\"name\":\"Sori Yanagi\",\"kind\":\"person\",\"dates\":\"1915–2011\",\"summary\":\"Japanese industrial designer.\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"a\":{\"id\":\"act_breuer_cmp\",\"kind\":\"compare_add\",\"componentId\":\"breuer_p\",\"label\":\"Add Breuer to comparison\"}}\n{\"a\":{\"id\":\"act_yanagi_cmp\",\"kind\":\"compare_add\",\"componentId\":\"yanagi_p\",\"label\":\"Add Yanagi to comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Did Breuer influence Yanagi?\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Breuer and Yanagi\"},\"children\":[\"answer\",\"assume\",\"breuer_p\",\"yanagi_p\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Sori Yanagi. That means we can't say that Breuer influenced Yanagi, and we aren't implying that he did.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took \\\"Yanagi\\\" to mean Sori Yanagi, the only Yanagi in our records. Tell me if you meant someone else.\",\"field\":\"Yanagi\"}}}\n{\"n\":{\"id\":\"breuer_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"breuer\",\"name\":\"Marcel Breuer\",\"kind\":\"person\",\"dates\":\"1902–1981\",\"summary\":\"Designer and architect who studied and taught at the Bauhaus.\",\"sourceRef\":\"src_fx_breuer\"}}}\n{\"n\":{\"id\":\"yanagi_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"sori-yanagi\",\"name\":\"Sori Yanagi\",\"kind\":\"person\",\"dates\":\"1915–2011\",\"summary\":\"Japanese industrial designer.\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"a\":{\"id\":\"act_breuer_cmp\",\"kind\":\"compare_add\",\"componentId\":\"breuer_p\",\"label\":\"Add Breuer to comparison\"}}\n{\"a\":{\"id\":\"act_yanagi_cmp\",\"kind\":\"compare_add\",\"componentId\":\"yanagi_p\",\"label\":\"Add Yanagi to comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7605,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 24206,
+        "outputTokens": 1100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 59412,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Breuer–Yanagi influence check\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Breuer and Yanagi\"},\"children\":[\"answer\",\"assume\",\"breuer_p\",\"yanagi_p\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Sori Yanagi, so we can't say that Breuer influenced Yanagi.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took \\\"Yanagi\\\" to mean Sori Yanagi, the only Yanagi in our records. If you meant another Yanagi, tell me and I'll check again.\",\"field\":\"Yanagi\"}}}\n{\"n\":{\"id\":\"breuer_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"breuer\",\"name\":\"Marcel Breuer\",\"kind\":\"person\",\"dates\":\"1902–1981\",\"summary\":\"Designer and architect who studied and taught at the Bauhaus.\",\"sourceRef\":\"src_fx_breuer\"}}}\n{\"n\":{\"id\":\"yanagi_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"sori-yanagi\",\"name\":\"Sori Yanagi\",\"kind\":\"person\",\"dates\":\"1915–2011\",\"summary\":\"Japanese industrial designer.\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"a\":{\"id\":\"act_breuer_cmp\",\"kind\":\"compare_add\",\"componentId\":\"breuer_p\",\"label\":\"Add Breuer to comparison\"}}\n{\"a\":{\"id\":\"act_yanagi_cmp\",\"kind\":\"compare_add\",\"componentId\":\"yanagi_p\",\"label\":\"Add Yanagi to comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Breuer–Yanagi influence check\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Breuer and Yanagi\"},\"children\":[\"answer\",\"assume\",\"breuer_p\",\"yanagi_p\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Sori Yanagi, so we can't say that Breuer influenced Yanagi.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took \\\"Yanagi\\\" to mean Sori Yanagi, the only Yanagi in our records. If you meant another Yanagi, tell me and I'll check again.\",\"field\":\"Yanagi\"}}}\n{\"n\":{\"id\":\"breuer_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"breuer\",\"name\":\"Marcel Breuer\",\"kind\":\"person\",\"dates\":\"1902–1981\",\"summary\":\"Designer and architect who studied and taught at the Bauhaus.\",\"sourceRef\":\"src_fx_breuer\"}}}\n{\"n\":{\"id\":\"yanagi_p\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"sori-yanagi\",\"name\":\"Sori Yanagi\",\"kind\":\"person\",\"dates\":\"1915–2011\",\"summary\":\"Japanese industrial designer.\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"a\":{\"id\":\"act_breuer_cmp\",\"kind\":\"compare_add\",\"componentId\":\"breuer_p\",\"label\":\"Add Breuer to comparison\"}}\n{\"a\":{\"id\":\"act_yanagi_cmp\",\"kind\":\"compare_add\",\"componentId\":\"yanagi_p\",\"label\":\"Add Yanagi to comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "MOS-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7540,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 24206,
+        "outputTokens": 1022,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 58632,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Check documented link: Breuer and Yanagi\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Breuer and Yanagi: documented link\"},\"children\":[\"answer\",\"assume\",\"p1\",\"p2\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Sori Yanagi. We can't say from this data that Breuer influenced Yanagi.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took 'Yanagi' to mean Sori Yanagi, the only Yanagi in our records. If you meant someone else, tell me and I'll check again.\",\"field\":\"Yanagi\"}}}\n{\"n\":{\"id\":\"p1\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"breuer\",\"name\":\"Marcel Breuer\",\"kind\":\"person\",\"dates\":\"1902–1981\",\"summary\":\"Designer and architect who studied and taught at the Bauhaus.\",\"sourceRef\":\"src_fx_breuer\"}}}\n{\"n\":{\"id\":\"p2\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"sori-yanagi\",\"name\":\"Sori Yanagi\",\"kind\":\"person\",\"dates\":\"1915–2011\",\"summary\":\"Japanese industrial designer.\",\"sourceRef\":\"src_fx_japan\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Check documented link: Breuer and Yanagi\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_breuer\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Marcel Breuer person record (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_japan\",\"retrievedAt\":\"2026-12-01T00:00:00Z\",\"title\":\"Fixture: Japanese furniture records (Phase 4 fixture, unverified)\",\"tool\":\"mosaic_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Breuer and Yanagi: documented link\"},\"children\":[\"answer\",\"assume\",\"p1\",\"p2\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"Our sources record no documented link between Marcel Breuer and Sori Yanagi. We can't say from this data that Breuer influenced Yanagi.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took 'Yanagi' to mean Sori Yanagi, the only Yanagi in our records. If you meant someone else, tell me and I'll check again.\",\"field\":\"Yanagi\"}}}\n{\"n\":{\"id\":\"p1\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"breuer\",\"name\":\"Marcel Breuer\",\"kind\":\"person\",\"dates\":\"1902–1981\",\"summary\":\"Designer and architect who studied and taught at the Bauhaus.\",\"sourceRef\":\"src_fx_breuer\"}}}\n{\"n\":{\"id\":\"p2\",\"type\":\"EntityProfile\",\"props\":{\"entityId\":\"sori-yanagi\",\"name\":\"Sori Yanagi\",\"kind\":\"person\",\"dates\":\"1915–2011\",\"summary\":\"Japanese industrial designer.\",\"sourceRef\":\"src_fx_japan\"}}}\n{\"end\":true}"
+      }
+    }
+  ]
+}
