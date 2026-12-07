@@ -143,7 +143,8 @@ describe('Portfolio Site step-2 plan', () => {
       maxOutputTokens: 3_000,
       timeoutMs: 120_000,
     });
-    expect(plan.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    // Kept as run; the format plan below is on the current prompt.
+    expect(plan.promptVersion).toBe('portfolio-site-compose-live-v1');
     expect(plan.fixtureVersion).toBe(factsVersion(factsFile));
   });
 
@@ -381,5 +382,25 @@ describe('tools and prompt', () => {
       commit: 'test',
     });
     expect(report.rows[0]).toMatchObject({ outcome: 'pass', pass: true, steps: 2, problems: [] });
+  });
+});
+
+describe('format-check plan (after step 2, 2026-12-07)', () => {
+  const dir = join(import.meta.dirname, '..');
+  const fmt = LivePlanSchema.parse(
+    JSON.parse(readFileSync(join(dir, 'evals', 'live', 'portfolio-site-format.plan.json'), 'utf8')),
+  );
+  it('is on the current prompt and fact set, Haiku only, with the same cases and a $0.25 ceiling', () => {
+    expect(fmt.planId).toBe('portfolio-site-format-2026-12');
+    expect(fmt.approval).toEqual({
+      by: 'Pepe Velazquez (owner)',
+      on: '2026-12-07',
+      ref: 'SIE-151',
+    });
+    expect(fmt.models).toEqual(['claude-haiku-5-5']);
+    expect(fmt.ceilingUsd).toBe(0.25);
+    expect(fmt.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    expect(fmt.fixtureVersion).toBe(factsVersion(join(dir, 'data', 'facts.json')));
+    expect(fmt.cases).toEqual(plan.cases);
   });
 });
