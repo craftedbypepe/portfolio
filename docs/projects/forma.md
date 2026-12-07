@@ -150,6 +150,14 @@ The Sonnet score is lower than its behaviour, for reasons that are partly in the
 
 Sonnet passed every case, and no tool was called by mistake. Four of the five Haiku failures, and three Sonnet runs that were repaired, come from the same format error: a leaf node line (one with no `children`) written without its final `}`. The line is not valid JSON, so the server drops it, and the parent's children are left missing. The same error appears in every project's step-2 run and in the Mosaic re-pilot. It accounts for 22 of the 38 failed step-2 rows. The fifth Haiku failure (FOR-L-04) put `sourceRef` outside `props`. The likely cause is the prompt's single node template, which shows `"children"`; leaving that key out of the template leaves one brace too few. A fix to the shared prompt frame needs a new run to confirm, and that run needs spend approval.
 
+**Format check (live, run 2026-12-07, prompt with the leaf-node fix).** Plan `forma-format-2026-12`, Haiku 5.5 only, 15 of 15 calls. Report in `apps/forma/core/evals/live/runs/forma-format-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 15/15    | 15/15          | $0.042 |
+
+Step 2: 12/15; recheck 10/15. No malformed lines.
+
 ## Shape (same as Mosaic)
 
 `apps/forma/core` (domain schemas, tools, registry extensions, router, eval suite) · `apps/forma/api` (Express

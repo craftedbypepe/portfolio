@@ -1,0 +1,12 @@
+{
+  "planId": "mosaic-format-2026-12",
+  "spentMicro": 812176,
+  "runs": [
+    {
+      "startedAt": "2026-12-07T04:39:00.776Z",
+      "status": "complete",
+      "calls": 15,
+      "spentMicro": 812176
+    }
+  ]
+}

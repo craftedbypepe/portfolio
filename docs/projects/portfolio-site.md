@@ -66,6 +66,14 @@ claims.
 
 Sonnet failed PS-L-01 twice (step limit once, incomplete once, both with almost no output). Haiku fell back once on PS-L-02 and left out ProjectLauncher once in PS-L-01.
 
+**Format check (live, run 2026-12-07, prompt with the leaf-node fix).** Plan `portfolio-site-format-2026-12`, Haiku 5.5 only, 15 of 15 calls. Report in `apps/portfolio-site/core/evals/live/runs/portfolio-site-format-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 14/15    | 14/15          | $0.030 |
+
+Step 2: 13/15. The one failure (PS-L-01) hit the output limit.
+
 ## Architecture
 
 Use the shared foundation described in [architecture](../portfolio-architecture.md). Keep domain tools, data, prompts and components isolated. Verify sources, licensing and project-specific acceptance gates before release.
