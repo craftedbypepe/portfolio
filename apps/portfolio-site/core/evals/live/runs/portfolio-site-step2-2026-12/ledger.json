@@ -1,0 +1,12 @@
+{
+  "planId": "portfolio-site-step2-2026-12",
+  "spentMicro": 699216,
+  "runs": [
+    {
+      "startedAt": "2026-12-07T01:17:31.901Z",
+      "status": "complete",
+      "calls": 30,
+      "spentMicro": 699216
+    }
+  ]
+}

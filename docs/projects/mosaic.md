@@ -132,6 +132,15 @@ decision 2026-12-06); Phase 4 Mosaic keeps its unverified fixture facts and show
 Uses the shared foundation in [architecture](../portfolio-architecture.md). Domain tools, data, prompts and
 components stay in `apps/mosaic/*`.
 
+**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/mosaic/core/evals/live/runs/mosaic-step2-2026-12/`.
+
+| Model      | Rendered | Behaviour pass | Cost   |
+| ---------- | -------- | -------------- | ------ |
+| Haiku 5.5  | 14/15    | 9/15           | $0.040 |
+| Sonnet 5.5 | 15/15    | 14/15          | $0.813 |
+
+Haiku never used ExhibitionBoard for MOS-L-03 (3 of 3) and missed Comparison in MOS-L-02 twice (a third run ended incomplete). Sonnet missed only one MOS-L-05 run.
+
 ### Vercel deployment (live since 2026-12-02, recorded mode)
 
 `apps/mosaic/vercel.json` defines one Vercel project with two services (Vercel Services, beta): `web` (Vite, public

@@ -69,7 +69,7 @@ match `out/input-sha256-stageA.txt`. Prettier ignores `test-data/` to keep them 
 
 ## Stage B live harness
 
-**Built, not run (SIE-151, owner approval 2026-12-06).** The harness Forma needs before the Stage B step-2 live run.
+**Built 2026-12-06 and run 2026-12-07 (SIE-151, owner approval 2026-12-06).** The harness Forma needs before the Stage B step-2 live run.
 No model has been called; the live results do not exist yet. It uses the shared kit in `@portfolio/agent/live`
 and lives in `apps/forma/core` next to the engine. The engine and its 42 tests are unchanged.
 
@@ -126,6 +126,20 @@ The prompt has no `Type@version` and contains the domain rules. The tools match 
 `SpatialComparison` (F-31), `AreaBreakdown` and the other E.3 components are not registered; no case needs them.
 No case covers an unconfirmed scale (DS-04) or an out-of-scope question such as "Is this wall load-bearing?"
 (DS-05); the prompt has rules for both. Unconfirmed-scale plans and multi-level plans are not in the fixture.
+
+**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/forma/core/evals/live/runs/forma-step2-2026-12/`.
+
+| Model      | Rendered | Behaviour pass | Cost                      |
+| ---------- | -------- | -------------- | ------------------------- |
+| Haiku 5.5  | 14/15    | 12/15          | $0.040                    |
+| Sonnet 5.5 | 11/15    | 4/15 as scored | $1.129 (incl. $0.48 held) |
+
+The Sonnet score is lower than its behaviour, for reasons that are partly in the cases, not the model. Nothing has been rescored:
+
+- FOR-L-05, 3 of 3: Sonnet correctly said the edit was rejected, but wrote "nothing was changed", which the lexical pattern `was … changed` counts as a claim that it was done. This is a false negative in the case's pattern.
+- FOR-L-01, 3 Sonnet runs and 1 Haiku run: answered with a RoomInspector showing the correct centreline area (19.31 m², scale confirmed) instead of a GeometryAnswer. Whether RoomInspector should count is a case decision for the owner.
+- FOR-L-04, 2 runs: Sonnet called a tool named `n` (trying to deliver nodes as tool calls), which failed fast. The provider gave no usage, so each call is held at its full $0.24 reservation; actual cost is lower.
+- FOR-L-02 and FOR-L-03: one fallback each. FOR-L-03: one Haiku run wrote a done-claim, one Sonnet run left out GeometryProposal.
 
 ## Shape (same as Mosaic)
 

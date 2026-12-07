@@ -1,0 +1,12 @@
+{
+  "planId": "atelier-step2-2026-12",
+  "spentMicro": 834505,
+  "runs": [
+    {
+      "startedAt": "2026-12-07T01:02:26.624Z",
+      "status": "complete",
+      "calls": 30,
+      "spentMicro": 834505
+    }
+  ]
+}

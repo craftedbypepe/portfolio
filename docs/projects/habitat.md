@@ -80,3 +80,12 @@ calls is $3.78, so a run can end early). Results go to `evals/live/runs/habitat-
 Clarify, Text and LimitationNotice components; rent is kept out of PlaceComparison entirely rather than shown as a
 user-entered row; official rent references, the scorer (F09 ranking), DiscoveryGallery, MobilityProfile, the map,
 and Wikidata QID matching are not built; places are matched by normalised name.
+
+**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/habitat/core/evals/live/runs/habitat-step2-2026-12/`.
+
+| Model      | Rendered | Behaviour pass | Cost   |
+| ---------- | -------- | -------------- | ------ |
+| Haiku 5.5  | 14/15    | 13/15          | $0.046 |
+| Sonnet 5.5 | 13/15    | 13/15          | $0.906 |
+
+HAB-L-02 caused most failures: one Haiku run ended incomplete and two Sonnet runs fell back. One Haiku HAB-L-03 run left out LifestyleSimulator.
