@@ -1,0 +1,123 @@
+{
+  "note": "Phase 4 technical fixture for the Portfolio Site Stage B live harness (SIE-151). Project records are copied from this repository's README.md and docs/projects/*.md and are unverified. Career records are PLACEHOLDERS: no owner-approved career evidence exists yet, so nothing here is a fact about the owner's career. Not the approved knowledge base (PRD F-03).",
+  "sources": [
+    {
+      "id": "src_ps_collection",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, from repo docs, unverified: README.md introduction",
+      "licence": "n/a (repository text, technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_ps_mosaic",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)",
+      "licence": "n/a (repository text, technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_ps_atelier",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)",
+      "licence": "n/a (repository text, technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_ps_atria",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)",
+      "licence": "n/a (repository text, technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_ps_habitat",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)",
+      "licence": "n/a (repository text, technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_ps_forma",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)",
+      "licence": "n/a (repository text, technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_ps_career",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, placeholder: career evidence (not real career data)",
+      "licence": "n/a (placeholder, technical fixture)",
+      "retrievedAt": "2026-12-06"
+    }
+  ],
+  "collection": {
+    "summary": "A design-led collection of interactive AI product experiences, sharing a trusted generative UI runtime and engineering foundation.",
+    "sourceId": "src_ps_collection"
+  },
+  "projects": [
+    {
+      "slug": "mosaic",
+      "name": "Mosaic",
+      "focus": "Creative discovery and design history",
+      "summary": "Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.",
+      "status": "Phase 4 technical harness (recorded, no keys)",
+      "demoState": "recorded",
+      "sourceId": "src_ps_mosaic"
+    },
+    {
+      "slug": "atelier",
+      "name": "Atelier",
+      "focus": "Automotive design atlas",
+      "summary": "Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.",
+      "status": "Planned",
+      "demoState": "planned",
+      "sourceId": "src_ps_atelier"
+    },
+    {
+      "slug": "atria",
+      "name": "Atria",
+      "focus": "London museum discovery and itinerary planning",
+      "summary": "London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.",
+      "status": "Planned",
+      "demoState": "planned",
+      "sourceId": "src_ps_atria"
+    },
+    {
+      "slug": "habitat",
+      "name": "Habitat",
+      "focus": "Lifestyle and geographic intelligence",
+      "summary": "Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.",
+      "status": "Planned",
+      "demoState": "planned",
+      "sourceId": "src_ps_habitat"
+    },
+    {
+      "slug": "forma",
+      "name": "Forma",
+      "focus": "Sketch-to-3D spatial studio",
+      "summary": "Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.",
+      "status": "Spatial engine ported (no UI or API); recognition blocked",
+      "demoState": "planned",
+      "sourceId": "src_ps_forma"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_placeholder_role_a",
+      "topic": "career",
+      "text": "Placeholder role A (Phase 4 fixture, placeholder, not real career data)",
+      "status": "pending",
+      "origin": "PLACEHOLDER",
+      "sourceId": "src_ps_career"
+    },
+    {
+      "id": "claim_placeholder_case_study_a",
+      "topic": "case-study",
+      "text": "Placeholder case study A (Phase 4 fixture, placeholder, not real career data)",
+      "status": "pending",
+      "origin": "PLACEHOLDER",
+      "sourceId": "src_ps_career"
+    }
+  ]
+}
