@@ -3,22 +3,34 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Forma domain core: the deterministic spatial engine (canonical state, validation, typed edit commands, undo/redo), ported from the Stage A run.",
+  "description": "Forma domain core: the deterministic spatial engine (canonical state, validation, typed edit commands, undo/redo), ported from the Stage A run, plus the Stage B live harness (registry extensions and engine tools).",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./live": {
+      "types": "./dist/live.d.ts",
+      "default": "./dist/live.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "data"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --testTimeout=30000",
-    "bench": "bun scripts/bench.ts"
+    "bench": "bun scripts/bench.ts",
+    "eval:live": "bun scripts/live-eval.ts"
+  },
+  "dependencies": {
+    "@portfolio/agent": "workspace:*",
+    "@portfolio/evals": "workspace:*",
+    "@portfolio/genui": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@portfolio/config": "workspace:*",

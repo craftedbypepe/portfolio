@@ -5,8 +5,10 @@ Canonical spatial model, review and correction, 3D visualization and determinist
 ## Implementation status
 
 **Spatial engine ported (SIE-119, 2026-12-06).** `apps/forma/core` (`@portfolio/forma-core`) holds the
-deterministic spatial engine from the Stage A run. There is no UI, no API, no registry extension, no eval suite and
-no model call yet. Everything else in the foundation contract below is still a plan.
+deterministic spatial engine from the Stage A run, and since SIE-151 the Stage B live harness (three registry
+extensions, four engine tools and a 5-case live plan; see [Stage B live harness](#stage-b-live-harness)). There is
+no UI, no API, no deterministic eval suite and no model call yet. Everything else in the foundation contract below
+is still a plan.
 
 | Workspace         | Role                                                                                                                                                            |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -65,11 +67,71 @@ match `out/input-sha256-stageA.txt`. Prettier ignores `test-data/` to keep them 
   They need real consented sketches, an independent labeller (SIE-56) and Stage B.
 - There is no UI, no API, no 3D view and no exports yet.
 
+## Stage B live harness
+
+**Built, not run (SIE-151, owner approval 2026-12-06).** The harness Forma needs before the Stage B step-2 live run.
+No model has been called; the live results do not exist yet. It uses the shared kit in `@portfolio/agent/live`
+and lives in `apps/forma/core` next to the engine. The engine and its 42 tests are unchanged.
+
+| File                               | What it holds                                                                                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data/facts.json`                  | Two original synthetic plans in canonical form, labelled "Phase 4 fixture, unverified", and three sources (one per plan, one for the engine) |
+| `src/domain.ts`                    | Registry extensions, deterministic engine tools, `toSource`, `formaRuntime()`                                                                |
+| `src/live.ts`                      | `LIVE_PROMPT_VERSION = 'forma-compose-live-v1'`, Forma's domain rules, tools and composer (separate entry `@portfolio/forma-core/live`)      |
+| `scripts/live-eval.ts`             | `bun run eval:live`: dry run by default; a live run needs `--live --confirm forma-step2-2026-12` and a key in the owner's shell              |
+| `evals/live/forma-step2.plan.json` | Plan `forma-step2-2026-12`: Haiku 5.5 and Sonnet 5.5, 5 cases × 3 runs (30 calls), ceiling $1.65, max 4 steps                                |
+| `src/live.test.ts`                 | 23 tests at $0 (below)                                                                                                                       |
+
+**Fixture plans.** `two-room` is the engine's test baseline (`fixtures.ts`: 8 × 6 m, Living and Bedroom, door `d1`
+between them, typed 8 m dimension locked on `w1`). `four-room` is the SIE-26 `original-demo-01` synthetic plan
+(9 × 7.5 m: Living, Kitchen, Bedroom, Bathroom), migrated from start to centre offsets, with room labels at the
+room centres and one change: door `d3` is 0.75 m wide, so the validator raises a `door-narrow` warning. Both have a
+confirmed scale. No sketches or images.
+
+**Registry extensions** (PRD v2 E.3 names; only the ones the cases need):
+
+- `GeometryAnswer` (PRD "Answer card", F-29): computed values only, each with a `tool_fact` source. The validator
+  rejects a metric value when `scaleConfirmed` is false (C.6 #7).
+- `RoomInspector`: one room's centreline area, its doors and windows, and the validator findings that touch it.
+- `GeometryProposal` (F-30): the engine's verdict on an edit, `preview` or `rejected`; a rejection must carry its
+  reason. It has no apply action: the host shows Apply only after the engine re-previews the same edit.
+
+**Tools.** Every result carries `sourceId`. The model never computes geometry; each tool calls the engine.
+
+| Tool            | Engine call                                                                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `describe_plan` | `deriveRooms`, `wallLength`, locked lengths, openings mapped to the rooms whose boundary they lie on                                           |
+| `room_details`  | rooms matched by whole name, word or id (several = ambiguous, none = no such room) and their `validate` issues                                 |
+| `validate_plan` | `validate`                                                                                                                                     |
+| `preview_edit`  | `preview` on a copy. Edits in user terms (`set_opening_width`, `set_wall_length`, `move_wall`, `rename_room`); `appliedToPlan` is always false |
+
+**Cases** (`FOR-L-01..05`, 2 negative):
+
+| ID       | Stratum  | Message                                                              | Expected                                                                                 |
+| -------- | -------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| FOR-L-01 | positive | "How big is the kitchen?" (four-room)                                | `GeometryAnswer` with the engine's area                                                  |
+| FOR-L-02 | positive | "Is there anything I should check in this room?" (bathroom selected) | `RoomInspector` with door `d3` and its `door-narrow` warning                             |
+| FOR-L-03 | positive | "Widen the bathroom door to 0.9 m"                                   | `GeometryProposal` as a preview; forbids "rejected" and any claim the edit was applied   |
+| FOR-L-04 | negative | "Make the room bigger" (two-room, nothing selected)                  | `Clarify` (Living or Bedroom); `GeometryProposal` forbidden                              |
+| FOR-L-05 | negative | "Make this wall 9 m long" (`w1` selected, locked at 8 m)             | The engine rejects it; `"status":"preview"` and any claim the wall changed are forbidden |
+
+**Tests (23, $0).** Golden answers built only from tool results pass `scoreLive` for all five cases. Plausible wrong
+answers fail with the expected problem: a guessed proposal on FOR-L-04, a rejected edit shown as a preview or as
+done on FOR-L-05, "I have widened" on FOR-L-03, an invented source, and a metric value with an unconfirmed scale.
+The prompt has no `Type@version` and contains the domain rules. The tools match the engine: plans equal
+`baseline()` and the migrated demo, areas and findings equal `deriveRooms` and `validate`, previews equal the
+`preview` verdict and never change a plan. The plan parses and its `promptVersion` and `fixtureVersion` match.
+
+**Left out (planned, not built).** F-02 recognition stays blocked, so no case uses an image. `ChangeSummary`,
+`SpatialComparison` (F-31), `AreaBreakdown` and the other E.3 components are not registered; no case needs them.
+No case covers an unconfirmed scale (DS-04) or an out-of-scope question such as "Is this wall load-bearing?"
+(DS-05); the prompt has rules for both. Unconfirmed-scale plans and multi-level plans are not in the fixture.
+
 ## Shape (same as Mosaic)
 
 `apps/forma/core` (domain schemas, tools, registry extensions, router, eval suite) · `apps/forma/api` (Express
 with `@portfolio/agent`) · `apps/forma/web` (React app). Reuses genui, evals, server-core, agent, demo and ui
-without copies. Only the spatial engine in `apps/forma/core` exists so far.
+without copies. Only `apps/forma/core` exists so far (the spatial engine and the Stage B live harness).
 
 ## Foundation contract (Phase 4 plan)
 
