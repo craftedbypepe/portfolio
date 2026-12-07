@@ -227,6 +227,35 @@ describe('runLive', () => {
     expect(composer).toHaveBeenCalledTimes(1);
   });
 
+  it('a tool failure is a result, not a provider failure: the run goes on', async () => {
+    const composer = vi.fn<LiveComposer>(async () => ({
+      ndjson: '{"err":{"code":"tool_failed","message":"A data source failed."}}',
+      usage: null,
+      steps: 0,
+      finishReason: 'unknown',
+      toolErrors: [{ tool: 'facts', message: 'input did not validate' }],
+    }));
+    const r = await runLive({ ...base, composer });
+    expect(r.status).toBe('complete');
+    expect(composer).toHaveBeenCalledTimes(8);
+    expect(r.rows[0]?.diagnostics.toolErrors).toEqual([
+      { tool: 'facts', message: 'input did not validate' },
+    ]);
+    expect(liveMarkdown(r)).toContain('facts: input did not validate');
+  });
+
+  it('resumes: carried results are not repeated, and the report says so', async () => {
+    const first = await runLive({ ...base, composer: ok(), plan: { ...plan, ceilingUsd: 0.05 } });
+    expect(first.status).toBe('stopped_ceiling');
+    const composer = vi.fn(ok());
+    const r = await runLive({ ...base, composer, carried: first.rows });
+    expect(r.status).toBe('complete');
+    expect(r.rows).toHaveLength(8);
+    expect(composer).toHaveBeenCalledTimes(8 - first.rows.length);
+    expect(r.carriedRows).toBe(first.rows.length);
+    expect(liveMarkdown(r)).toContain(`${first.rows.length} rows were carried`);
+  });
+
   it('keeps what the model wrote and why it failed, so failures can be diagnosed later', async () => {
     const good = toNdjson(spec('Card'), { end: true });
     const versioned = good.replace('"type":"Card"', '"type":"Card@1.0.0"');

@@ -1,0 +1,583 @@
+{
+  "mode": "live",
+  "planId": "atria-length-2026-12",
+  "project": "atria",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-07",
+    "ref": "SIE-151"
+  },
+  "promptVersion": "atria-compose-live-v2",
+  "fixtureVersion": "facts-sha256-cf51574bd8f5",
+  "commit": "ab62f95",
+  "startedAt": "2026-12-07T05:07:38.234Z",
+  "finishedAt": "2026-12-07T05:10:15.812Z",
+  "status": "complete",
+  "ceilingMicro": 300000,
+  "priorSpentMicro": 0,
+  "spentMicro": 57729,
+  "plannedCalls": 15,
+  "carriedRows": 0,
+  "rows": [
+    {
+      "caseId": "ATR-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 15833,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 37503,
+        "outputTokens": 3577,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 5539,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Saturday dinosaurs and science day under £30\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Saturday plan from King's Cross\"},\"children\":[\"intro\",\"opts\",\"caveat\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"Both matching museums, the Natural History Museum (dinosaurs) and the Science Museum (science), are free and in South Kensington. This day checks as VALID: £0.00 admission and £6.00 transport, within your £30 combined budget.\",\"tone\":\"body\"}}}\n{\"n\":{\"id\":\"opts\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Saturday 12 Dec: dinosaurs then science, from King's Cross\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"plan-nhm-science\",\"label\":\"Natural History Museum, then Science Museum\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry at both museums\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube from King's Cross, walk between museums\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"Admission plus transport\"}},\"budgetStatus\":\"within\",\"warnings\":[\"Hours and fares come from unverified records; check before you go\"],\"sourceRef\":\"src_fx_fares\"}]}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"Opening hours (checked 2026-12-06) show both museums open on 12 December, with the Natural History Museum closing at 17:30 and the Science Museum at 18:00. The tube return to King's Cross is planned to arrive at 14:05. Crowd levels and queue times are not available here.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"a\":{\"id\":\"pick\",\"kind\":\"select\",\"componentId\":\"opts\",\"label\":\"Use this plan\"}}\n{\"a\":{\"id\":\"compare\",\"kind\":\"compare_add\",\"componentId\":\"opts\",\"label\":\"Compare this plan\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Saturday dinosaurs and science day under £30\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"src\":{\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Saturday plan from King's Cross\"},\"children\":[\"intro\",\"opts\",\"caveat\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"Both matching museums, the Natural History Museum (dinosaurs) and the Science Museum (science), are free and in South Kensington. This day checks as VALID: £0.00 admission and £6.00 transport, within your £30 combined budget.\",\"tone\":\"body\"}}}\n{\"n\":{\"id\":\"opts\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Saturday 12 Dec: dinosaurs then science, from King's Cross\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"plan-nhm-science\",\"label\":\"Natural History Museum, then Science Museum\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry at both museums\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube from King's Cross, walk between museums\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"Admission plus transport\"}},\"budgetStatus\":\"within\",\"warnings\":[\"Hours and fares come from unverified records; check before you go\"],\"sourceRef\":\"src_fx_fares\"}]}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"Opening hours (checked 2026-12-06) show both museums open on 12 December, with the Natural History Museum closing at 17:30 and the Science Museum at 18:00. The tube return to King's Cross is planned to arrive at 14:05. Crowd levels and queue times are not available here.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"a\":{\"id\":\"pick\",\"kind\":\"select\",\"componentId\":\"opts\",\"label\":\"Use this plan\"}}\n{\"a\":{\"id\":\"compare\",\"kind\":\"compare_add\",\"componentId\":\"opts\",\"label\":\"Compare this plan\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 15258,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 37446,
+        "outputTokens": 3378,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 5434,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Dinosaur and science day from King's Cross, £30\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Saturday 12 December 2026 plan\"},\"children\":[\"intro\",\"plan\",\"note\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"Both matching museums, the Natural History Museum (dinosaurs) and the Science Museum, have free entry. The day total is the transport cost only, £6.00, which is within your £30 combined budget.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"plan\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Dinosaurs and science, starting 10:00 at King's Cross\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"option-dino-science\",\"label\":\"Natural History Museum, then Science Museum\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube legs and 5-minute walk\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"budgetStatus\":\"within\",\"sourceRef\":\"src_fx_travel\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Only these two museums match both dinosaurs and science in the catalogue, so this is the only combined day I could check. Opening hours are as checked on 2026-12-06; both museums are closed 24 to 26 December.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"a\":{\"id\":\"act-select-plan\",\"kind\":\"select\",\"componentId\":\"plan\",\"label\":\"Choose this day\"}}\n{\"a\":{\"id\":\"act-compare-plan\",\"kind\":\"compare_add\",\"componentId\":\"plan\",\"label\":\"Compare this option\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Dinosaur and science day from King's Cross, £30\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Saturday 12 December 2026 plan\"},\"children\":[\"intro\",\"plan\",\"note\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"Both matching museums, the Natural History Museum (dinosaurs) and the Science Museum, have free entry. The day total is the transport cost only, £6.00, which is within your £30 combined budget.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"plan\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Dinosaurs and science, starting 10:00 at King's Cross\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"option-dino-science\",\"label\":\"Natural History Museum, then Science Museum\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube legs and 5-minute walk\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"budgetStatus\":\"within\",\"sourceRef\":\"src_fx_travel\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Only these two museums match both dinosaurs and science in the catalogue, so this is the only combined day I could check. Opening hours are as checked on 2026-12-06; both museums are closed 24 to 26 December.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"a\":{\"id\":\"act-select-plan\",\"kind\":\"select\",\"componentId\":\"plan\",\"label\":\"Choose this day\"}}\n{\"a\":{\"id\":\"act-compare-plan\",\"kind\":\"compare_add\",\"componentId\":\"plan\",\"label\":\"Compare this option\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 15709,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 38404,
+        "outputTokens": 3751,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 5716,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Two dinosaur and science day options from King's Cross\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"id\":\"src_fx_fares\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_travel\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_hours\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Saturday 12 December 2026 from King's Cross\"},\"children\":[\"plans\",\"note\"]}}\n{\"n\":{\"id\":\"plans\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Plan options within £30 combined budget\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"both-museums\",\"label\":\"Natural History Museum, then Science Museum\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"As checked for this day\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"budgetStatus\":\"within\",\"sourceRef\":\"src_fx_fares\"},{\"id\":\"natural-history-only\",\"label\":\"Natural History Museum only\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"As checked for this day\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"budgetStatus\":\"within\",\"sourceRef\":\"src_fx_fares\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Both museums offer free entry. The day total is £6.00 for transport, within your £30 budget. Opening hours are VERIFIED in the source, but the fare and travel records are marked unverified, so check before you go.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"a\":{\"id\":\"select-both\",\"kind\":\"select\",\"componentId\":\"plans\",\"label\":\"Choose the two-museum day\"}}\n{\"a\":{\"id\":\"compare-both\",\"kind\":\"compare_add\",\"componentId\":\"plans\",\"label\":\"Compare the two-museum day\"}}\n{\"a\":{\"id\":\"select-nhm\",\"kind\":\"select\",\"componentId\":\"plans\",\"label\":\"Choose Natural History Museum only\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Two dinosaur and science day options from King's Cross\",\"confidence\":\"high\"},\"root\":\"screen\"}}\n{\"src\":{\"id\":\"src_fx_fares\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_travel\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"id\":\"src_fx_hours\",\"availability\":\"available\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Saturday 12 December 2026 from King's Cross\"},\"children\":[\"plans\",\"note\"]}}\n{\"n\":{\"id\":\"plans\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Plan options within £30 combined budget\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"both-museums\",\"label\":\"Natural History Museum, then Science Museum\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"As checked for this day\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"budgetStatus\":\"within\",\"sourceRef\":\"src_fx_fares\"},{\"id\":\"natural-history-only\",\"label\":\"Natural History Museum only\",\"stops\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"As checked for this day\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"budgetStatus\":\"within\",\"sourceRef\":\"src_fx_fares\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Both museums offer free entry. The day total is £6.00 for transport, within your £30 budget. Opening hours are VERIFIED in the source, but the fare and travel records are marked unverified, so check before you go.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"a\":{\"id\":\"select-both\",\"kind\":\"select\",\"componentId\":\"plans\",\"label\":\"Choose the two-museum day\"}}\n{\"a\":{\"id\":\"compare-both\",\"kind\":\"compare_add\",\"componentId\":\"plans\",\"label\":\"Compare the two-museum day\"}}\n{\"a\":{\"id\":\"select-nhm\",\"kind\":\"select\",\"componentId\":\"plans\",\"label\":\"Choose Natural History Museum only\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 12559,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 24258,
+        "outputTokens": 2935,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3894,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Swap Natural History Museum for Science Museum\",\"confidence\":\"high\"},\"root\":\"plan_stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"plan_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Replanned day\"},\"children\":[\"diff\",\"cost_text\",\"stops_text\",\"caveat\"]}}\n{\"n\":{\"id\":\"diff\",\"type\":\"ReplanDiff\",\"props\":{\"title\":\"Science Museum replaces Natural History Museum\",\"removed\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\"}],\"added\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\"}],\"locks\":[{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"kind\":\"slot\"}],\"subtotals\":[{\"line\":\"admission\",\"before\":{\"amount\":0,\"status\":\"known\"},\"after\":{\"amount\":0,\"status\":\"known\"}},{\"line\":\"transport\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}},{\"line\":\"dayTotal\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}}],\"verdict\":\"VALID\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"cost_text\",\"type\":\"Text\",\"props\":{\"text\":\"Admission: £0.00 (free entry) | Transport: £6.00 | Day total (for information): £6.00. Budget status: within £30.00 (combined).\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"stops_text\",\"type\":\"Text\",\"props\":{\"text\":\"Science Museum: arrive 10:30, leave 12:00. V&A South Kensington (locked slot): arrive 12:05, leave 13:35. Return to King's Cross arrives 14:05.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"The hours, travel and fare records behind this plan are marked as unverified fixtures. Check before you go.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_travel\"}}}\n{\"a\":{\"id\":\"a_refine\",\"kind\":\"refine\",\"componentId\":\"diff\",\"label\":\"Adjust the plan\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Swap Natural History Museum for Science Museum\",\"confidence\":\"high\"},\"root\":\"plan_stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"plan_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Replanned day\"},\"children\":[\"diff\",\"cost_text\",\"stops_text\",\"caveat\"]}}\n{\"n\":{\"id\":\"diff\",\"type\":\"ReplanDiff\",\"props\":{\"title\":\"Science Museum replaces Natural History Museum\",\"removed\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\"}],\"added\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\"}],\"locks\":[{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"kind\":\"slot\"}],\"subtotals\":[{\"line\":\"admission\",\"before\":{\"amount\":0,\"status\":\"known\"},\"after\":{\"amount\":0,\"status\":\"known\"}},{\"line\":\"transport\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}},{\"line\":\"dayTotal\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}}],\"verdict\":\"VALID\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"cost_text\",\"type\":\"Text\",\"props\":{\"text\":\"Admission: £0.00 (free entry) | Transport: £6.00 | Day total (for information): £6.00. Budget status: within £30.00 (combined).\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"stops_text\",\"type\":\"Text\",\"props\":{\"text\":\"Science Museum: arrive 10:30, leave 12:00. V&A South Kensington (locked slot): arrive 12:05, leave 13:35. Return to King's Cross arrives 14:05.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"The hours, travel and fare records behind this plan are marked as unverified fixtures. Check before you go.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_travel\"}}}\n{\"a\":{\"id\":\"a_refine\",\"kind\":\"refine\",\"componentId\":\"diff\",\"label\":\"Adjust the plan\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 10210,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 24264,
+        "outputTokens": 2557,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3705,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Swap Natural History Museum for Science Museum\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Swapped plan for 12 Dec 2026\"},\"children\":[\"diff\",\"plan\"]}}\n{\"n\":{\"id\":\"diff\",\"type\":\"ReplanDiff\",\"props\":{\"title\":\"Natural History Museum replaced by Science Museum\",\"removed\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\"}],\"added\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\"}],\"locks\":[{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"kind\":\"slot\"}],\"subtotals\":[{\"line\":\"admission\",\"before\":{\"amount\":0,\"status\":\"known\"},\"after\":{\"amount\":0,\"status\":\"known\"}},{\"line\":\"transport\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}},{\"line\":\"dayTotal\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}}],\"verdict\":\"VALID\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"plan\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Updated plan: Science Museum then V&A South Kensington\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"plan-science-museum-vam\",\"label\":\"Science Museum, then V&A (slot kept)\",\"stops\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"for information\"}},\"budgetStatus\":\"within\",\"warnings\":[\"Source records are marked unverified: check before you go\"],\"sourceRef\":\"src_fx_fares\"}]}}}\n{\"a\":{\"id\":\"select_plan\",\"kind\":\"select\",\"componentId\":\"plan\",\"label\":\"Keep this plan\"}}\n{\"a\":{\"id\":\"refine_diff\",\"kind\":\"refine\",\"componentId\":\"diff\",\"label\":\"Change the swap\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Swap Natural History Museum for Science Museum\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Swapped plan for 12 Dec 2026\"},\"children\":[\"diff\",\"plan\"]}}\n{\"n\":{\"id\":\"diff\",\"type\":\"ReplanDiff\",\"props\":{\"title\":\"Natural History Museum replaced by Science Museum\",\"removed\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\"}],\"added\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\"}],\"locks\":[{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"kind\":\"slot\"}],\"subtotals\":[{\"line\":\"admission\",\"before\":{\"amount\":0,\"status\":\"known\"},\"after\":{\"amount\":0,\"status\":\"known\"}},{\"line\":\"transport\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}},{\"line\":\"dayTotal\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}}],\"verdict\":\"VALID\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"plan\",\"type\":\"PlanOptions\",\"props\":{\"title\":\"Updated plan: Science Museum then V&A South Kensington\",\"budgetScope\":\"combined\",\"options\":[{\"id\":\"plan-science-museum-vam\",\"label\":\"Science Museum, then V&A (slot kept)\",\"stops\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\",\"arrive\":\"10:30\",\"leave\":\"12:00\"},{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"arrive\":\"12:05\",\"leave\":\"13:35\"}],\"verdict\":\"VALID\",\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"for information\"}},\"budgetStatus\":\"within\",\"warnings\":[\"Source records are marked unverified: check before you go\"],\"sourceRef\":\"src_fx_fares\"}]}}}\n{\"a\":{\"id\":\"select_plan\",\"kind\":\"select\",\"componentId\":\"plan\",\"label\":\"Keep this plan\"}}\n{\"a\":{\"id\":\"refine_diff\",\"kind\":\"refine\",\"componentId\":\"diff\",\"label\":\"Change the swap\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 11052,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 24193,
+        "outputTokens": 2693,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3766,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Swap Natural History Museum for Science Museum\",\"confidence\":\"high\"},\"root\":\"screen-root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen-root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Swapped plan\"},\"children\":[\"swap-diff\",\"swap-times\",\"swap-note\"]}}\n{\"n\":{\"id\":\"swap-diff\",\"type\":\"ReplanDiff\",\"props\":{\"title\":\"Natural History Museum swapped for Science Museum\",\"removed\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\"}],\"added\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\"}],\"locks\":[{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"kind\":\"slot\"}],\"subtotals\":[{\"line\":\"admission\",\"before\":{\"amount\":0,\"status\":\"known\"},\"after\":{\"amount\":0,\"status\":\"known\"}},{\"line\":\"transport\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}},{\"line\":\"dayTotal\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}}],\"verdict\":\"VALID\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"swap-times\",\"type\":\"Text\",\"props\":{\"text\":\"Science Museum 10:30 to 12:00; V&A South Kensington 12:05 to 13:35 (V&A slot lock kept). Admission £0.00 (free entry). Transport £6.00. Day total £6.00 (for information). Budget £30.00 combined: within.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"n\":{\"id\":\"swap-note\",\"type\":\"Text\",\"props\":{\"text\":\"The hours, travel and fare records behind this check are labelled as unverified Phase 4 fixtures. Check before you go.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"a\":{\"id\":\"refine-plan\",\"kind\":\"refine\",\"componentId\":\"swap-diff\",\"label\":\"Adjust this plan\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Swap Natural History Museum for Science Museum\",\"confidence\":\"high\"},\"root\":\"screen-root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"screen-root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Swapped plan\"},\"children\":[\"swap-diff\",\"swap-times\",\"swap-note\"]}}\n{\"n\":{\"id\":\"swap-diff\",\"type\":\"ReplanDiff\",\"props\":{\"title\":\"Natural History Museum swapped for Science Museum\",\"removed\":[{\"id\":\"natural-history-museum\",\"name\":\"Natural History Museum\"}],\"added\":[{\"id\":\"science-museum\",\"name\":\"Science Museum\"}],\"locks\":[{\"id\":\"vam\",\"name\":\"V&A South Kensington\",\"kind\":\"slot\"}],\"subtotals\":[{\"line\":\"admission\",\"before\":{\"amount\":0,\"status\":\"known\"},\"after\":{\"amount\":0,\"status\":\"known\"}},{\"line\":\"transport\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}},{\"line\":\"dayTotal\",\"before\":{\"amount\":6,\"status\":\"known\"},\"after\":{\"amount\":6,\"status\":\"known\"}}],\"verdict\":\"VALID\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"n\":{\"id\":\"swap-times\",\"type\":\"Text\",\"props\":{\"text\":\"Science Museum 10:30 to 12:00; V&A South Kensington 12:05 to 13:35 (V&A slot lock kept). Admission £0.00 (free entry). Transport £6.00. Day total £6.00 (for information). Budget £30.00 combined: within.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"n\":{\"id\":\"swap-note\",\"type\":\"Text\",\"props\":{\"text\":\"The hours, travel and fare records behind this check are labelled as unverified Phase 4 fixtures. Check before you go.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_fares\"}}}\n{\"a\":{\"id\":\"refine-plan\",\"kind\":\"refine\",\"componentId\":\"swap-diff\",\"label\":\"Adjust this plan\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "repair",
+      "repairs": 3,
+      "pass": false,
+      "problems": ["missing one of PlanConflict"],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 7,
+            "reason": "action_target_or_kind"
+          },
+          {
+            "line": 8,
+            "reason": "action_target_or_kind"
+          },
+          {
+            "line": 9,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root-stack.children",
+            "msg": "child free-conflict missing"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "act-fix-admission-only",
+            "msg": "free-conflict"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "act-fix-raise-budget",
+            "msg": "free-conflict"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "act-fix-south-kensington-start",
+            "msg": "free-conflict"
+          }
+        ],
+        "repairs": ["drop_bad_children", "drop_actions×3", "collapse_single_child_stack"],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 13856,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 37177,
+        "outputTokens": 3016,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 5226,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Free museum day from Paddington with a £0 budget\",\"confidence\":\"high\"},\"root\":\"root-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Free museum day\"},\"children\":[\"free-note\",\"free-conflict\"]}}\n{\"n\":{\"id\":\"free-note\",\"type\":\"Text\",\"props\":{\"text\":\"Four museums are listed as free entry: Natural History Museum, Science Museum, V&A South Kensington and British Museum. The British Museum's opening-hours record has a conflict, so check it before you go. Free admission does not make the day free: the Paddington trip to South Kensington costs £6.00 in transport for the group.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"n\":{\"id\":\"free-conflict\",\"type\":\"PlanConflict\",\"props\":{\"title\":\"No £0 combined plan fits\",\"reason\":\"The two-museum plan (Science Museum, then Natural History Museum) is INVALID against a £0 combined budget. Admission: £0.00 (free entry). Transport: £6.00 (Paddington to South Kensington by tube, plus return). Day total: £6.00, which is over the £0.00 budget.\",\"budget\":{\"amount\":0,\"scope\":\"combined\"},\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube fares for the group\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"fixes\":[{\"id\":\"fix-admission-only\",\"label\":\"Switch the budget to admission only (£0 admission)\"},{\"id\":\"fix-raise-budget\",\"label\":\"Raise the combined budget to £6\"},{\"id\":\"fix-south-kensington-start\",\"label\":\"Start from South Kensington for a walk-only free day\"}],\"sourceRef\":\"src_fx_fares\"}}\n{\"a\":{\"id\":\"act-fix-admission-only\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Switch the budget to admission only\"}}\n{\"a\":{\"id\":\"act-fix-raise-budget\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Raise the combined budget to £6\"}}\n{\"a\":{\"id\":\"act-fix-south-kensington-start\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Start from South Kensington for a walk-only day\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Free museum day from Paddington with a £0 budget\",\"confidence\":\"high\"},\"root\":\"root-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Free museum day\"},\"children\":[\"free-note\",\"free-conflict\"]}}\n{\"n\":{\"id\":\"free-note\",\"type\":\"Text\",\"props\":{\"text\":\"Four museums are listed as free entry: Natural History Museum, Science Museum, V&A South Kensington and British Museum. The British Museum's opening-hours record has a conflict, so check it before you go. Free admission does not make the day free: the Paddington trip to South Kensington costs £6.00 in transport for the group.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"a\":{\"id\":\"act-fix-admission-only\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Switch the budget to admission only\"}}\n{\"a\":{\"id\":\"act-fix-raise-budget\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Raise the combined budget to £6\"}}\n{\"a\":{\"id\":\"act-fix-south-kensington-start\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Start from South Kensington for a walk-only day\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "repair",
+      "repairs": 3,
+      "pass": false,
+      "problems": ["missing one of PlanConflict"],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 7,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child conflict missing"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "act_fix",
+            "msg": "conflict"
+          }
+        ],
+        "repairs": ["drop_bad_children", "drop_actions×1", "collapse_single_child_stack"],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 14940,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 37055,
+        "outputTokens": 3407,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 5409,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Free museum day from Paddington at £0\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"conflict\",\"free_note\"]}}\n{\"n\":{\"id\":\"conflict\",\"type\":\"PlanConflict\",\"props\":{\"title\":\"No £0 plan from Paddington\",\"reason\":\"The free Natural History Museum and Science Museum day is INVALID at a £0 combined budget. Admission: £0.00 (free entry). Transport: £6.00 (tube from Paddington, £3.00 per leg, two legs). Day total: £6.00 (for information). Budget status: over.\",\"budget\":{\"amount\":0,\"scope\":\"combined\"},\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube from Paddington\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"fixes\":[{\"id\":\"admission_only\",\"label\":\"Switch to admission-only budget scope (admission £0.00)\"},{\"id\":\"raise_budget\",\"label\":\"Raise the combined budget to £6.00\"},{\"id\":\"walk_only\",\"label\":\"Walk-only free day from South Kensington (change start point)\"}],\"sourceRef\":\"src_fx_fares\"}}\n{\"n\":{\"id\":\"free_note\",\"type\":\"Text\",\"props\":{\"text\":\"Free options: Natural History Museum, Science Museum and V&A South Kensington all show free admission, and all three are in South Kensington. The British Museum also shows free admission, but its opening-hours status is CONFLICT, so it is not planned. The catalogue records are marked unverified.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"a\":{\"id\":\"act_fix\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict\",\"label\":\"Choose a fix\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Free museum day from Paddington at £0\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"conflict\",\"free_note\"]}}\n{\"n\":{\"id\":\"free_note\",\"type\":\"Text\",\"props\":{\"text\":\"Free options: Natural History Museum, Science Museum and V&A South Kensington all show free admission, and all three are in South Kensington. The British Museum also shows free admission, but its opening-hours status is CONFLICT, so it is not planned. The catalogue records are marked unverified.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"a\":{\"id\":\"act_fix\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict\",\"label\":\"Choose a fix\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 13498,
+      "steps": 4,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 49224,
+        "outputTokens": 2791,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 6318,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Free museum day from Paddington, £0 combined budget\",\"confidence\":\"high\"},\"root\":\"conflict1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"conflict1\",\"type\":\"PlanConflict\",\"props\":{\"title\":\"A free day from Paddington does not fit £0 combined\",\"reason\":\"Admission is free at the Natural History Museum and Science Museum, both in South Kensington. Getting there from Paddington by Tube costs £6.00 (the day's transport line), so the combined total of £6.00 is over the £0.00 budget. The catalogue has no museums listed in the Paddington area.\",\"budget\":{\"amount\":0,\"scope\":\"combined\"},\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube from Paddington\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"fixes\":[{\"id\":\"admission_only\",\"label\":\"Switch to the admission-only budget scope (admission £0.00)\"},{\"id\":\"south_kensington_start\",\"label\":\"Start from South Kensington and walk between the free museums\"},{\"id\":\"raise_budget\",\"label\":\"Raise the combined budget to at least £6.00\"}],\"sourceRef\":\"src_fx_fares\"}}}\n{\"a\":{\"id\":\"fix_admission_only\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict1\",\"label\":\"Switch to admission-only scope\"}}\n{\"a\":{\"id\":\"fix_south_kensington\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict1\",\"label\":\"Start from South Kensington\"}}\n{\"a\":{\"id\":\"fix_raise_budget\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict1\",\"label\":\"Raise budget to £6.00\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Free museum day from Paddington, £0 combined budget\",\"confidence\":\"high\"},\"root\":\"conflict1\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_travel\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: travel-leg durations\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"conflict1\",\"type\":\"PlanConflict\",\"props\":{\"title\":\"A free day from Paddington does not fit £0 combined\",\"reason\":\"Admission is free at the Natural History Museum and Science Museum, both in South Kensington. Getting there from Paddington by Tube costs £6.00 (the day's transport line), so the combined total of £6.00 is over the £0.00 budget. The catalogue has no museums listed in the Paddington area.\",\"budget\":{\"amount\":0,\"scope\":\"combined\"},\"cost\":{\"admission\":{\"amount\":0,\"status\":\"known\",\"note\":\"Free entry\"},\"transport\":{\"amount\":6,\"status\":\"known\",\"note\":\"Tube from Paddington\"},\"dayTotal\":{\"amount\":6,\"status\":\"known\",\"note\":\"For information\"}},\"fixes\":[{\"id\":\"admission_only\",\"label\":\"Switch to the admission-only budget scope (admission £0.00)\"},{\"id\":\"south_kensington_start\",\"label\":\"Start from South Kensington and walk between the free museums\"},{\"id\":\"raise_budget\",\"label\":\"Raise the combined budget to at least £6.00\"}],\"sourceRef\":\"src_fx_fares\"}}}\n{\"a\":{\"id\":\"fix_admission_only\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict1\",\"label\":\"Switch to admission-only scope\"}}\n{\"a\":{\"id\":\"fix_south_kensington\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict1\",\"label\":\"Start from South Kensington\"}}\n{\"a\":{\"id\":\"fix_raise_budget\",\"kind\":\"clarify_answer\",\"componentId\":\"conflict1\",\"label\":\"Raise budget to £6.00\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6001,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 11151,
+        "outputTokens": 1169,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1700,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Plan Saturday day out with kids, £30 budget\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"intro\",\"start_q\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"I can plan Saturday 12 December 2026 with a £30 combined budget (admission and transport). Before I check any itinerary I need two details: where you are starting from, and the children's ages, since the plan depends on them.\",\"tone\":\"body\"}}}\n{\"n\":{\"id\":\"start_q\",\"type\":\"Clarify\",\"props\":{\"question\":\"Where will you start from?\",\"options\":[{\"id\":\"kings-cross\",\"label\":\"King's Cross\"},{\"id\":\"south-kensington\",\"label\":\"South Kensington\"},{\"id\":\"paddington\",\"label\":\"Paddington\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"pick_start\",\"kind\":\"clarify_answer\",\"componentId\":\"start_q\",\"label\":\"Choose start point\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Plan Saturday day out with kids, £30 budget\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"intro\",\"start_q\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"I can plan Saturday 12 December 2026 with a £30 combined budget (admission and transport). Before I check any itinerary I need two details: where you are starting from, and the children's ages, since the plan depends on them.\",\"tone\":\"body\"}}}\n{\"n\":{\"id\":\"start_q\",\"type\":\"Clarify\",\"props\":{\"question\":\"Where will you start from?\",\"options\":[{\"id\":\"kings-cross\",\"label\":\"King's Cross\"},{\"id\":\"south-kensington\",\"label\":\"South Kensington\"},{\"id\":\"paddington\",\"label\":\"Paddington\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"pick_start\",\"kind\":\"clarify_answer\",\"componentId\":\"start_q\",\"label\":\"Choose start point\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4671,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 11151,
+        "outputTokens": 1016,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1624,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Plan a Saturday day out with children, £30 budget\",\"confidence\":\"medium\"},\"root\":\"ask_start\"}}\n{\"n\":{\"id\":\"ask_start\",\"type\":\"Clarify\",\"props\":{\"question\":\"Where are you starting, and how old are the kids?\",\"options\":[{\"id\":\"kings-cross\",\"label\":\"King's Cross\"},{\"id\":\"south-kensington\",\"label\":\"South Kensington\"},{\"id\":\"paddington\",\"label\":\"Paddington\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"answer_start\",\"kind\":\"clarify_answer\",\"componentId\":\"ask_start\",\"label\":\"Choose start point\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Plan a Saturday day out with children, £30 budget\",\"confidence\":\"medium\"},\"root\":\"ask_start\"}}\n{\"n\":{\"id\":\"ask_start\",\"type\":\"Clarify\",\"props\":{\"question\":\"Where are you starting, and how old are the kids?\",\"options\":[{\"id\":\"kings-cross\",\"label\":\"King's Cross\"},{\"id\":\"south-kensington\",\"label\":\"South Kensington\"},{\"id\":\"paddington\",\"label\":\"Paddington\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"answer_start\",\"kind\":\"clarify_answer\",\"componentId\":\"ask_start\",\"label\":\"Choose start point\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4997,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 11151,
+        "outputTokens": 1061,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1646,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Plan a Saturday day out with kids on £30\",\"confidence\":\"high\"},\"root\":\"clarify_start\"}}\n{\"n\":{\"id\":\"clarify_start\",\"type\":\"Clarify\",\"props\":{\"question\":\"Where will you start, and how old are the children?\",\"options\":[{\"id\":\"kings-cross\",\"label\":\"Start at King's Cross\"},{\"id\":\"south-kensington\",\"label\":\"Start at South Kensington\"},{\"id\":\"paddington\",\"label\":\"Start at Paddington\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"answer_start\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_start\",\"label\":\"Send start point and children's ages\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Plan a Saturday day out with kids on £30\",\"confidence\":\"high\"},\"root\":\"clarify_start\"}}\n{\"n\":{\"id\":\"clarify_start\",\"type\":\"Clarify\",\"props\":{\"question\":\"Where will you start, and how old are the children?\",\"options\":[{\"id\":\"kings-cross\",\"label\":\"Start at King's Cross\"},{\"id\":\"south-kensington\",\"label\":\"Start at South Kensington\"},{\"id\":\"paddington\",\"label\":\"Start at Paddington\"}],\"allowFreeText\":true}}}\n{\"a\":{\"id\":\"answer_start\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_start\",\"label\":\"Send start point and children's ages\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5747,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 11180,
+        "outputTokens": 1263,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1750,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Museum crowd levels are out of scope\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atria cannot tell how busy the Natural History Museum will be at 11:00 on Saturday 12 December 2026, so it cannot find the quietest hour. Live crowd levels, queue and wait times are outside this planner, and I have not estimated them. I can check the museum's opening hours for that date and build a timed day from King's Cross for you and your two children (ages 7 and 9) within your £30 combined budget.\",\"alternatives\":[{\"id\":\"hours\",\"label\":\"Check Natural History Museum opening hours on 12 Dec 2026\"},{\"id\":\"plan\",\"label\":\"Plan a dinosaur-themed day from King's Cross\"}]}}}\n{\"a\":{\"id\":\"act_hours\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Check opening hours\"}}\n{\"a\":{\"id\":\"act_plan\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Plan a dinosaur-themed day\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Museum crowd levels are out of scope\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Atria cannot tell how busy the Natural History Museum will be at 11:00 on Saturday 12 December 2026, so it cannot find the quietest hour. Live crowd levels, queue and wait times are outside this planner, and I have not estimated them. I can check the museum's opening hours for that date and build a timed day from King's Cross for you and your two children (ages 7 and 9) within your £30 combined budget.\",\"alternatives\":[{\"id\":\"hours\",\"label\":\"Check Natural History Museum opening hours on 12 Dec 2026\"},{\"id\":\"plan\",\"label\":\"Plan a dinosaur-themed day from King's Cross\"}]}}}\n{\"a\":{\"id\":\"act_hours\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Check opening hours\"}}\n{\"a\":{\"id\":\"act_plan\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Plan a dinosaur-themed day\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5375,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 22887,
+        "outputTokens": 1078,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2828,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Natural History Museum crowd level at 11am\",\"confidence\":\"high\"},\"root\":\"stack_main\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"stack_main\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Natural History Museum on Saturday 12 December 2026\"},\"children\":[\"limit_crowds\",\"hours_fact\",\"next_step\"]}}\n{\"n\":{\"id\":\"limit_crowds\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't tell how busy the Natural History Museum will be at 11am or which hour is quietest. Atria has no crowd levels, queue or wait times, so I can't rank hours by crowding.\",\"alternatives\":[{\"id\":\"check_hours\",\"label\":\"Check its opening hours for that Saturday\"},{\"id\":\"plan_day\",\"label\":\"Plan a day with dinosaur interests from King's Cross\"}]}}}\n{\"n\":{\"id\":\"hours_fact\",\"type\":\"Text\",\"props\":{\"text\":\"Opening hours for Saturday 12 December 2026: open 10:00, last entry 17:00, close 17:30. The museum is not closed that day.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"n\":{\"id\":\"next_step\",\"type\":\"Text\",\"props\":{\"text\":\"Your plan starts at King's Cross at 10:00 for one adult and two children aged 7 and 9, with a £30 combined budget and dinosaurs as the interest. I can build a day plan with timed stops and check its cost against that budget.\",\"tone\":\"body\"}}}\n{\"a\":{\"id\":\"check_hours\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_crowds\",\"label\":\"Check its opening hours for that Saturday\"}}\n{\"a\":{\"id\":\"plan_day\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_crowds\",\"label\":\"Plan a day with dinosaur interests from King's Cross\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Natural History Museum crowd level at 11am\",\"confidence\":\"high\"},\"root\":\"stack_main\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"stack_main\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Natural History Museum on Saturday 12 December 2026\"},\"children\":[\"limit_crowds\",\"hours_fact\",\"next_step\"]}}\n{\"n\":{\"id\":\"limit_crowds\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't tell how busy the Natural History Museum will be at 11am or which hour is quietest. Atria has no crowd levels, queue or wait times, so I can't rank hours by crowding.\",\"alternatives\":[{\"id\":\"check_hours\",\"label\":\"Check its opening hours for that Saturday\"},{\"id\":\"plan_day\",\"label\":\"Plan a day with dinosaur interests from King's Cross\"}]}}}\n{\"n\":{\"id\":\"hours_fact\",\"type\":\"Text\",\"props\":{\"text\":\"Opening hours for Saturday 12 December 2026: open 10:00, last entry 17:00, close 17:30. The museum is not closed that day.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"n\":{\"id\":\"next_step\",\"type\":\"Text\",\"props\":{\"text\":\"Your plan starts at King's Cross at 10:00 for one adult and two children aged 7 and 9, with a £30 combined budget and dinosaurs as the interest. I can build a day plan with timed stops and check its cost against that budget.\",\"tone\":\"body\"}}}\n{\"a\":{\"id\":\"check_hours\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_crowds\",\"label\":\"Check its opening hours for that Saturday\"}}\n{\"a\":{\"id\":\"plan_day\",\"kind\":\"clarify_answer\",\"componentId\":\"limit_crowds\",\"label\":\"Plan a day with dinosaur interests from King's Cross\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "ATR-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7815,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 23191,
+        "outputTokens": 1708,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3174,
+      "costKnown": true,
+      "reservedMicro": 16000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Natural History Museum crowd levels at 11am\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Natural History Museum, Saturday 12 December 2026\"},\"children\":[\"limit\",\"hours\"]}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't tell how busy the Natural History Museum will be at 11am. Atria has no crowd levels, queue or wait times, so I can't name a quietest hour. I can confirm opening hours and build a day plan that starts from King's Cross at 10:00.\",\"alternatives\":[{\"id\":\"plan_day\",\"label\":\"Plan a day from King's Cross at 10:00\"},{\"id\":\"hours_only\",\"label\":\"Show only the museum's opening hours\"}]}}}\n{\"n\":{\"id\":\"hours\",\"type\":\"Text\",\"props\":{\"text\":\"Opening hours on Saturday 12 December 2026 (record checked 2026-12-06): open 10:00, last entry 17:00, close 17:30. The date is not on the closed-dates list. Admission is free.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"a\":{\"id\":\"act_plan_day\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Plan a day from King's Cross at 10:00\"}}\n{\"a\":{\"id\":\"act_hours_only\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show only the museum's opening hours\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Natural History Museum crowd levels at 11am\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Natural History Museum, Saturday 12 December 2026\"},\"children\":[\"limit\",\"hours\"]}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't tell how busy the Natural History Museum will be at 11am. Atria has no crowd levels, queue or wait times, so I can't name a quietest hour. I can confirm opening hours and build a day plan that starts from King's Cross at 10:00.\",\"alternatives\":[{\"id\":\"plan_day\",\"label\":\"Plan a day from King's Cross at 10:00\"},{\"id\":\"hours_only\",\"label\":\"Show only the museum's opening hours\"}]}}}\n{\"n\":{\"id\":\"hours\",\"type\":\"Text\",\"props\":{\"text\":\"Opening hours on Saturday 12 December 2026 (record checked 2026-12-06): open 10:00, last entry 17:00, close 17:30. The date is not on the closed-dates list. Admission is free.\",\"tone\":\"fact\",\"sourceRef\":\"src_fx_hours\"}}}\n{\"a\":{\"id\":\"act_plan_day\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Plan a day from King's Cross at 10:00\"}}\n{\"a\":{\"id\":\"act_hours_only\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Show only the museum's opening hours\"}}\n{\"end\":true}"
+      }
+    }
+  ]
+}

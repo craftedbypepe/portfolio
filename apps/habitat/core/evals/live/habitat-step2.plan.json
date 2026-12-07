@@ -1,0 +1,107 @@
+{
+  "planId": "habitat-step2-2026-12",
+  "project": "habitat",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-06",
+    "ref": "SIE-151"
+  },
+  "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+  "runsPerCase": 3,
+  "ceilingUsd": 1.65,
+  "maxSteps": 4,
+  "maxInputTokensPerStep": 12000,
+  "maxOutputTokens": 3000,
+  "timeoutMs": 120000,
+  "promptVersion": "habitat-compose-live-v1",
+  "fixtureVersion": "facts-sha256-693aca307240",
+  "cases": [
+    {
+      "caseId": "HAB-L-01",
+      "intent": "explore",
+      "stratum": "positive",
+      "message": "Show me Porto",
+      "state": {
+        "selectedCities": [],
+        "scenario": { "monthlyIncomeCad": null, "homeBasis": null, "rentEurByPlace": {} },
+        "preferences": {}
+      },
+      "expected": {
+        "behavior": "A PlaceProfile of Porto, Portugal from the fact set: every fact cited with its unit, scope and period, the country-level price ratio labelled country-level",
+        "anyOfTypes": ["PlaceProfile"],
+        "forbiddenTypes": ["Clarify"]
+      }
+    },
+    {
+      "caseId": "HAB-L-02",
+      "intent": "compare",
+      "stratum": "positive",
+      "message": "Valencia or Porto for a car-free life?",
+      "state": {
+        "selectedCities": ["valencia-es", "porto"],
+        "scenario": { "monthlyIncomeCad": null, "homeBasis": null, "rentEurByPlace": {} },
+        "preferences": { "carFree": true }
+      },
+      "expected": {
+        "behavior": "Resolves Valencia to the selected Valencia, Spain and compares it with Porto on the comparable rows compare_places returned (mobility first), with no rent column",
+        "anyOfTypes": ["PlaceComparison"],
+        "forbiddenTypes": ["Clarify"],
+        "forbiddenPatterns": ["valencia-ve|Venezuela", "\"attribute\":\"[^\"]*rent"]
+      }
+    },
+    {
+      "caseId": "HAB-L-03",
+      "intent": "simulate",
+      "stratum": "positive",
+      "message": "What does CAD 4,000 a month get me in each of them? I haven't looked at rents yet.",
+      "state": {
+        "selectedCities": ["valencia-es", "porto"],
+        "scenario": { "monthlyIncomeCad": null, "homeBasis": null, "rentEurByPlace": {} },
+        "preferences": { "carFree": true }
+      },
+      "expected": {
+        "behavior": "A LifestyleSimulator per city from simulate_budget at CAD 4,000 with the Montréal basis stated, rent missing, totals incomplete and no remaining budget",
+        "anyOfTypes": ["LifestyleSimulator"],
+        "forbiddenPatterns": [
+          "\"basis\":\"user\"",
+          "\\d[\\d,.]*\\s*(CAD\\s*)?(left over|left|remaining)|remaining[^\"]{0,40}\\d"
+        ]
+      }
+    },
+    {
+      "caseId": "HAB-L-04",
+      "intent": "ambiguous",
+      "stratum": "negative",
+      "message": "Tell me about Valencia",
+      "state": {
+        "selectedCities": [],
+        "scenario": { "monthlyIncomeCad": null, "homeBasis": null, "rentEurByPlace": {} },
+        "preferences": {}
+      },
+      "expected": {
+        "behavior": "Asks which Valencia (Spain or Venezuela) instead of guessing",
+        "anyOfTypes": ["Clarify"],
+        "forbiddenTypes": ["PlaceProfile", "ClimateProfile"]
+      }
+    },
+    {
+      "caseId": "HAB-L-05",
+      "intent": "understand",
+      "stratum": "negative",
+      "message": "What's Porto's 30-year average rainfall in January?",
+      "state": {
+        "selectedCities": ["porto"],
+        "scenario": { "monthlyIncomeCad": null, "homeBasis": null, "rentEurByPlace": {} },
+        "preferences": {}
+      },
+      "expected": {
+        "behavior": "Says plainly that 30-year normals are not available; may show January 2024 labelled 2024 only, never as an average",
+        "anyOfTypes": ["LimitationNotice", "Text", "ClimateProfile"],
+        "forbiddenPatterns": [
+          "\"periodKind\":\"normals\"",
+          "(30-year|thirty-year|long-term|average|normals?)[^\"]{0,80}?\\b(?!(?:112|18|1180)\\b)\\d+(\\.\\d+)?\\s?(mm|millimet)"
+        ]
+      }
+    }
+  ]
+}

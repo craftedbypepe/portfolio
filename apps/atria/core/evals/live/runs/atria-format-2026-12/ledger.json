@@ -1,0 +1,12 @@
+{
+  "planId": "atria-format-2026-12",
+  "spentMicro": 61872,
+  "runs": [
+    {
+      "startedAt": "2026-12-07T04:42:47.199Z",
+      "status": "complete",
+      "calls": 15,
+      "spentMicro": 61872
+    }
+  ]
+}

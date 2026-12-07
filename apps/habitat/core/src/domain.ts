@@ -1,0 +1,515 @@
+// Habitat domain contracts for the Stage B live harness (SIE-151): fact schemas, registry extensions and
+// deterministic tools. Facts come only from tools over the synthetic fixture set; the model never invents them, and
+// every total, comparison and budget is computed here in trusted code (PRD v2 §E: the agent never computes totals,
+// ranks cities or fills rent).
+import { createRuntime, defineComponent, type Issue, type Source } from '@portfolio/genui';
+import { normaliseName } from '@portfolio/evals';
+import { z } from 'zod';
+import factsJson from '../data/facts.json' with { type: 'json' };
+
+/** FE-05: a fact describes the city itself or only its country; country-level figures must say so. */
+const Scope = z.enum(['city', 'country']);
+
+export const PlaceSchema = z.strictObject({
+  id: z.string(),
+  name: z.string(),
+  aliases: z.array(z.string()),
+  country: z.string(),
+  countryCode: z.string().regex(/^[A-Z]{2}$/),
+  summary: z.string(),
+  sourceId: z.string(),
+});
+export const FactSchema = z.strictObject({
+  id: z.string(),
+  placeId: z.string(),
+  key: z.string(),
+  label: z.string(),
+  value: z.number(),
+  unit: z.string(),
+  scope: Scope,
+  /** F05: the period the value describes, e.g. "2024" for a single climate year (never 30-year normals). */
+  period: z.string(),
+  sourceId: z.string(),
+});
+export const ClimateMonthSchema = z.strictObject({
+  placeId: z.string(),
+  month: z.string().regex(/^\d{4}-\d{2}$/),
+  rainMm: z.number(),
+  meanTempC: z.number(),
+  sourceId: z.string(),
+});
+export const BasketSchema = z.strictObject({
+  placeId: z.string(),
+  /** Non-housing lines in CAD minor units, scaled from the hypothetical Montréal basket (OD-H1). */
+  lines: z.array(
+    z.strictObject({ key: z.string(), label: z.string(), amountMinor: z.number().int().min(0) }),
+  ),
+  sourceId: z.string(),
+});
+export const FactSetSchema = z.strictObject({
+  note: z.string(),
+  sources: z.array(
+    z.strictObject({
+      id: z.string(),
+      provider: z.string(),
+      title: z.string().includes('Phase 4 fixture, unverified'),
+      licence: z.string(),
+      retrievedAt: z.iso.date(),
+      scope: z
+        .strictObject({ country: z.string().regex(/^[A-Z]{2}$/), city: z.string() })
+        .optional(),
+      period: z.strictObject({ from: z.string(), to: z.string() }).optional(),
+    }),
+  ),
+  places: z.array(PlaceSchema),
+  facts: z.array(FactSchema),
+  climate: z.array(ClimateMonthSchema),
+  baskets: z.array(BasketSchema),
+  fx: z.strictObject({
+    base: z.literal('EUR'),
+    quote: z.literal('CAD'),
+    /** CAD per EUR × 1000, so conversion stays in integers. */
+    quotePerBaseMilli: z.number().int().positive(),
+    sourceId: z.string(),
+  }),
+});
+export type Place = z.infer<typeof PlaceSchema>;
+export type Fact = z.infer<typeof FactSchema>;
+export type ClimateMonth = z.infer<typeof ClimateMonthSchema>;
+export type FactSet = z.infer<typeof FactSetSchema>;
+
+export const FACTS: FactSet = FactSetSchema.parse(factsJson);
+
+// ---------- registry extensions (PRD v2 component names; text-first, no images or maps in Phase 4) ----------
+
+const issue = (code: string, path: string, msg: string): Issue => ({ code, path, msg });
+/** FE-05: a country-level figure shown for a city must say it is country-level. */
+const countryLabelIssues = (
+  rows: readonly { scope: string; label: string }[],
+  path: string,
+): Issue[] =>
+  rows.flatMap((r, i) =>
+    r.scope === 'country' && !/country/i.test(r.label)
+      ? [issue('country_scope_unlabelled', `${path}.${i}`, 'country-level facts must say so')]
+      : [],
+  );
+
+export const PlaceProfile = defineComponent({
+  type: 'PlaceProfile',
+  version: '0.1.0',
+  description:
+    'One place with its sourced facts; each fact carries its unit, scope (city or country) and period.',
+  useWhen: 'Explore one named place the tools resolved unambiguously.',
+  avoidWhen:
+    'The name matched several places (use Clarify) or two places side by side (use PlaceComparison).',
+  role: 'primary',
+  children: 'none',
+  actions: ['select', 'compare_add', 'save'],
+  props: (c) =>
+    z.strictObject({
+      placeId: c.itemId,
+      name: c.label,
+      country: c.label,
+      summary: c.text,
+      facts: z
+        .array(
+          z.strictObject({
+            key: c.itemId,
+            label: c.label,
+            value: z.number().finite(),
+            unit: c.label,
+            scope: Scope,
+            period: c.label,
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .max(12)
+        .optional(),
+      sourceRef: c.sourceRef,
+    }),
+  check: (p) => countryLabelIssues(p.facts ?? [], 'facts'),
+});
+
+export const PlaceComparison = defineComponent({
+  type: 'PlaceComparison',
+  version: '0.1.0',
+  description:
+    'Two to four places on attributes with full coverage and identical definitions, plus optional structured claims about which place is highest or lowest.',
+  useWhen: 'Compare two or more named places, using the rows compare_places returned.',
+  avoidWhen: 'A single place, or rent: rent is user-entered and lives in LifestyleSimulator only.',
+  role: 'primary',
+  children: 'none',
+  actions: ['select', 'refine'],
+  props: (c) =>
+    z.strictObject({
+      title: c.label,
+      places: z
+        .array(z.strictObject({ id: c.itemId, name: c.label }))
+        .min(2)
+        .max(4),
+      rows: z
+        .array(
+          z.strictObject({
+            key: c.itemId,
+            label: c.label,
+            unit: c.label,
+            scope: Scope,
+            period: c.label,
+            values: z
+              .array(
+                z.strictObject({
+                  placeId: c.itemId,
+                  value: z.number().finite(),
+                  sourceRef: c.sourceRef,
+                }),
+              )
+              .min(2)
+              .max(4),
+          }),
+        )
+        .min(1)
+        .max(12),
+      /** Attributes left out and why (F06: "omitted with a note naming why"). */
+      omitted: z
+        .array(z.strictObject({ key: c.itemId, label: c.label, reason: c.text }))
+        .max(12)
+        .optional(),
+      /** PC-06: structured claims; the app renders values from facts, so a claim must agree with them. */
+      claims: z
+        .array(
+          z.strictObject({
+            placeId: c.itemId,
+            key: c.itemId,
+            direction: z.enum(['highest', 'lowest']),
+          }),
+        )
+        .max(8)
+        .optional(),
+    }),
+  check: (p) => {
+    const ids = p.places.map((x) => x.id);
+    const issues: Issue[] = countryLabelIssues(p.rows, 'rows');
+    p.rows.forEach((r, i) => {
+      // F06: rent is never in a shared column; official rent references measure different things.
+      if (/rent/i.test(`${r.key} ${r.label}`))
+        issues.push(issue('rent_in_shared_column', `rows.${i}`, 'rent is never compared'));
+      // F06: only attributes with full coverage for the selected places.
+      if (!ids.every((id) => r.values.some((v) => v.placeId === id)))
+        issues.push(issue('incomplete_row', `rows.${i}`, 'every place needs a value'));
+    });
+    (p.claims ?? []).forEach((cl, i) => {
+      const row = p.rows.find((r) => r.key === cl.key);
+      const mine = row?.values.find((v) => v.placeId === cl.placeId)?.value;
+      if (!row || mine === undefined)
+        return void issues.push(issue('claim_without_row', `claims.${i}`, 'no such value'));
+      const others = row.values.filter((v) => v.placeId !== cl.placeId).map((v) => v.value);
+      const holds =
+        cl.direction === 'highest' ? others.every((o) => mine > o) : others.every((o) => mine < o);
+      if (!holds)
+        issues.push(
+          issue('claim_contradicts_values', `claims.${i}`, 'claim disagrees with values'),
+        );
+    });
+    return issues;
+  },
+});
+
+export const ClimateProfile = defineComponent({
+  type: 'ClimateProfile',
+  version: '0.1.0',
+  description:
+    'Monthly rainfall and mean temperature for one place, labelled with the period it covers.',
+  useWhen: 'Climate questions, using the months get_climate returned.',
+  avoidWhen:
+    'The requested period is not in the tool result (say so in a LimitationNotice or Text instead).',
+  role: 'primary',
+  children: 'none',
+  actions: ['select'],
+  props: (c) =>
+    z.strictObject({
+      placeId: c.itemId,
+      place: c.label,
+      /** FE-04: one year is not a climate profile; "normals" only when the tools returned normals. */
+      periodKind: z.enum(['single_year', 'normals']),
+      periodLabel: c.label,
+      months: z
+        .array(
+          z.strictObject({
+            month: z.string().regex(/^\d{4}-\d{2}$/),
+            rainMm: z.number().finite().min(0),
+            meanTempC: z.number().finite(),
+            sourceRef: c.sourceRef,
+          }),
+        )
+        .min(1)
+        .max(12),
+      note: c.text.optional(),
+    }),
+  check: (p) => {
+    if (p.periodKind !== 'single_year') return [];
+    const year = /^(\d{4}) only$/.exec(p.periodLabel)?.[1];
+    if (!year)
+      return [issue('period_unlabelled', 'periodLabel', 'a single year is labelled "YYYY only"')];
+    return p.months.flatMap((m, i) =>
+      m.month.startsWith(`${year}-`)
+        ? []
+        : [issue('month_outside_period', `months.${i}`, `month not in ${year}`)],
+    );
+  },
+});
+
+export const LifestyleSimulator = defineComponent({
+  type: 'LifestyleSimulator',
+  version: '0.1.0',
+  description:
+    'Monthly budget per place from simulate_budget: income, lines with their basis, total and, only when complete, remaining budget. Amounts in integer minor units (cents).',
+  useWhen: 'Simulate intent: what an income covers in one or more places.',
+  avoidWhen: 'No simulate_budget result in this conversation.',
+  role: 'primary',
+  children: 'none',
+  actions: ['refine'],
+  props: (c) =>
+    z.strictObject({
+      title: c.label,
+      currency: z.literal('CAD'),
+      homeBasis: c.label,
+      scenarios: z
+        .array(
+          z.strictObject({
+            placeId: c.itemId,
+            place: c.label,
+            incomeMinor: z.number().int().min(0),
+            lines: z
+              .array(
+                z.strictObject({
+                  key: c.itemId,
+                  label: c.label,
+                  /** Absent when the basis is "missing": never zero, never guessed (F07). */
+                  amountMinor: z.number().int().min(0).optional(),
+                  basis: z.enum(['user', 'scaled', 'missing']),
+                  sourceRef: c.sourceRef.optional(),
+                }),
+              )
+              .min(1)
+              .max(12),
+            totalMinor: z.number().int().min(0),
+            complete: z.boolean(),
+            remainingMinor: z.number().int().optional(),
+          }),
+        )
+        .min(1)
+        .max(4),
+    }),
+  // F07 / G3: the figures on screen must be the deterministic simulator's, so they must add up.
+  check: (p, sources) =>
+    p.scenarios.flatMap((s, i) => {
+      const at = `scenarios.${i}`;
+      const out: Issue[] = [];
+      s.lines.forEach((l, j) => {
+        if ((l.basis === 'missing') !== (l.amountMinor === undefined))
+          out.push(issue('missing_line_amount', `${at}.lines.${j}`, 'missing ⇔ no amount'));
+        if (l.basis === 'scaled' && sources.get(l.sourceRef ?? '')?.trust !== 'tool_fact')
+          out.push(issue('scaled_without_tool_source', `${at}.lines.${j}`, 'needs a tool source'));
+      });
+      const total = s.lines.reduce((t, l) => t + (l.amountMinor ?? 0), 0);
+      if (total !== s.totalMinor)
+        out.push(issue('simulator_total_mismatch', `${at}.totalMinor`, `lines sum to ${total}`));
+      const complete = s.lines.every((l) => l.basis !== 'missing');
+      if (complete !== s.complete)
+        out.push(issue('simulator_complete_mismatch', `${at}.complete`, 'complete ⇔ no missing'));
+      if (!s.complete && s.remainingMinor !== undefined)
+        out.push(
+          issue('remaining_while_incomplete', `${at}.remainingMinor`, 'hide until complete'),
+        );
+      if (s.complete && s.remainingMinor !== s.incomeMinor - s.totalMinor)
+        out.push(issue('simulator_remaining_mismatch', `${at}.remainingMinor`, 'income − total'));
+      return out;
+    }),
+});
+
+export const HABITAT_EXTENSIONS = [
+  PlaceProfile,
+  PlaceComparison,
+  ClimateProfile,
+  LifestyleSimulator,
+];
+export const habitatRuntime = () =>
+  createRuntime({
+    extensions: HABITAT_EXTENSIONS,
+    internalRoute: /^\/habitat(\/[a-z0-9-]{1,64}){0,4}$/,
+  });
+
+// ---------- deterministic tools over the fact set ----------
+
+export const toSource = (sourceId: string): Source => {
+  const s = FACTS.sources.find((x) => x.id === sourceId);
+  if (!s) throw new Error(`Unknown fixture source ${sourceId}`);
+  return {
+    id: s.id,
+    tool: 'habitat_facts',
+    title: s.title,
+    retrievedAt: `${s.retrievedAt}T00:00:00Z`,
+    trust: 'tool_fact',
+    availability: 'available',
+    ...(s.scope ? { scope: s.scope } : {}),
+    ...(s.period ? { period: s.period } : {}),
+  };
+};
+
+/** FE-01: matches names and aliases robustly (diacritics, case); several hits mean the name is ambiguous. */
+export function findPlaces(query: string): Place[] {
+  const q = normaliseName(query);
+  if (!q) return [];
+  return FACTS.places.filter((p) => [p.name, ...p.aliases].some((n) => normaliseName(n) === q));
+}
+
+export const getPlace = (id: string) => {
+  const place = FACTS.places.find((p) => p.id === id);
+  return place ? { ...place, facts: FACTS.facts.filter((f) => f.placeId === id) } : null;
+};
+
+/**
+ * F06: only attributes every place has, with the same unit, scope and period; everything else is omitted with
+ * the reason. Unknown places are an error, not a partial table.
+ */
+export function comparePlaces(ids: readonly string[]) {
+  const places = FACTS.places.filter((p) => ids.includes(p.id));
+  const unknown = ids.filter((id) => !places.some((p) => p.id === id));
+  if (unknown.length) return { error: 'unknown_place', unknown };
+  const keys = [...new Set(FACTS.facts.filter((f) => ids.includes(f.placeId)).map((f) => f.key))];
+  const rows = [];
+  const omitted = [];
+  for (const key of keys) {
+    const facts = ids.map((id) => FACTS.facts.find((f) => f.placeId === id && f.key === key));
+    const present = facts.filter((f): f is Fact => !!f);
+    const [first] = present;
+    if (!first) continue;
+    if (present.length !== ids.length)
+      omitted.push({ key, label: first.label, reason: 'Not available for every place.' });
+    else if (
+      present.some(
+        (f) => f.unit !== first.unit || f.scope !== first.scope || f.period !== first.period,
+      )
+    )
+      omitted.push({ key, label: first.label, reason: 'Measured differently between places.' });
+    else
+      rows.push({
+        key,
+        label: first.label,
+        unit: first.unit,
+        scope: first.scope,
+        period: first.period,
+        values: present.map((f) => ({ placeId: f.placeId, value: f.value, sourceId: f.sourceId })),
+      });
+  }
+  return {
+    places: ids.flatMap((id) =>
+      places.filter((p) => p.id === id).map((p) => ({ id, name: `${p.name}, ${p.country}` })),
+    ),
+    rows,
+    omitted,
+  };
+}
+
+/** FE-04: the fixture holds 2024 only. Normals are reported as unavailable, never approximated from one year. */
+export function getClimate(id: string) {
+  const place = FACTS.places.find((p) => p.id === id);
+  const months = FACTS.climate.filter((m) => m.placeId === id);
+  if (!place) return null;
+  return {
+    placeId: id,
+    place: place.name,
+    periodKind: 'single_year' as const,
+    periodLabel: '2024 only',
+    normalsAvailable: false,
+    note: months.length
+      ? 'Only 2024 values exist in our data. No 30-year (1991–2020) normals are available.'
+      : 'No climate months are available for this place.',
+    months,
+  };
+}
+
+const eurToCadMinor = (eurMinor: number) =>
+  Math.round((eurMinor * FACTS.fx.quotePerBaseMilli) / 1000);
+
+/**
+ * F07: pure simulator in integer minor units. Non-housing lines are scaled (country-level basis); rent is the
+ * user's own figure in EUR or missing. A missing line is excluded from the total, the total is marked incomplete
+ * and the remaining budget is withheld. Unknown places are an error with no partial totals.
+ */
+export function simulateBudget(input: {
+  placeIds: readonly string[];
+  monthlyIncomeCad: number;
+  rentEurByPlace?: Readonly<Record<string, number>> | undefined;
+}) {
+  const known = input.placeIds.flatMap((id) => {
+    const place = FACTS.places.find((p) => p.id === id);
+    const basket = FACTS.baskets.find((b) => b.placeId === id);
+    return place && basket ? [{ id, place, basket }] : [];
+  });
+  const unknown = input.placeIds.filter((id) => !known.some((k) => k.id === id));
+  if (unknown.length) return { error: 'unknown_place', unknown };
+  const incomeMinor = input.monthlyIncomeCad * 100;
+  return {
+    currency: 'CAD' as const,
+    homeBasis: 'Hypothetical Montréal basket (assumed; no home city given)',
+    scenarios: known.map(({ id, place, basket }) => {
+      const rentEur = input.rentEurByPlace?.[id];
+      const lines = [
+        ...basket.lines.map((l) => ({ ...l, basis: 'scaled' as const, sourceId: basket.sourceId })),
+        rentEur === undefined
+          ? { key: 'rent', label: 'Your expected monthly rent', basis: 'missing' as const }
+          : {
+              key: 'rent',
+              label: `Your expected monthly rent (EUR ${rentEur}, user-entered)`,
+              amountMinor: eurToCadMinor(rentEur * 100),
+              basis: 'user' as const,
+              sourceId: FACTS.fx.sourceId,
+            },
+      ];
+      const totalMinor = lines.reduce((t, l) => t + ('amountMinor' in l ? l.amountMinor : 0), 0);
+      const complete = lines.every((l) => l.basis !== 'missing');
+      return {
+        placeId: id,
+        place: place.name,
+        incomeMinor,
+        lines,
+        totalMinor,
+        complete,
+        ...(complete ? { remainingMinor: incomeMinor - totalMinor } : {}),
+        missing: lines.filter((l) => l.basis === 'missing').map((l) => l.key),
+      };
+    }),
+  };
+}
+
+export const TOOLS = {
+  find_places: {
+    input: z.strictObject({ query: z.string().min(1).max(80) }),
+    run: ({ query }: { query: string }) => findPlaces(query),
+  },
+  get_place: {
+    input: z.strictObject({ id: z.string().max(64) }),
+    run: ({ id }: { id: string }) => getPlace(id),
+  },
+  compare_places: {
+    input: z.strictObject({ ids: z.array(z.string().max(64)).min(2).max(4) }),
+    run: ({ ids }: { ids: string[] }) => comparePlaces(ids),
+  },
+  get_climate: {
+    input: z.strictObject({ id: z.string().max(64) }),
+    run: ({ id }: { id: string }) => getClimate(id),
+  },
+  simulate_budget: {
+    input: z.strictObject({
+      placeIds: z.array(z.string().max(64)).min(1).max(4),
+      monthlyIncomeCad: z.number().int().min(0).max(1_000_000),
+      rentEurByPlace: z.record(z.string().max(64), z.number().int().min(0).max(100_000)).optional(),
+    }),
+    run: (input: {
+      placeIds: string[];
+      monthlyIncomeCad: number;
+      rentEurByPlace?: Record<string, number> | undefined;
+    }) => simulateBudget(input),
+  },
+} as const;

@@ -13,6 +13,74 @@
         "typescript": "~6.0.3",
       },
     },
+    "apps/atelier/core": {
+      "name": "@portfolio/atelier-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
+    "apps/atria/core": {
+      "name": "@portfolio/atria-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
+    "apps/forma/core": {
+      "name": "@portfolio/forma-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
+    "apps/habitat/core": {
+      "name": "@portfolio/habitat-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
     "apps/mosaic/api": {
       "name": "@portfolio/mosaic-api",
       "version": "0.0.0",
@@ -88,6 +156,23 @@
         "vitest": "^5.1.1",
       },
     },
+    "apps/portfolio-site/core": {
+      "name": "@portfolio/portfolio-site-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
     "packages/agent": {
       "name": "@portfolio/agent",
       "version": "0.0.0",
@@ -95,6 +180,7 @@
         "@ai-sdk/anthropic": "4.0.106",
         "@mastra/core": "1.86.0",
         "@portfolio/ai-core": "workspace:*",
+        "@portfolio/evals": "workspace:*",
         "@portfolio/genui": "workspace:*",
         "@portfolio/server-core": "workspace:*",
         "ai": "^7.0.179",
@@ -565,13 +651,21 @@
 
     "@portfolio/ai-core": ["@portfolio/ai-core@workspace:packages/ai-core"],
 
+    "@portfolio/atelier-core": ["@portfolio/atelier-core@workspace:apps/atelier/core"],
+
+    "@portfolio/atria-core": ["@portfolio/atria-core@workspace:apps/atria/core"],
+
     "@portfolio/config": ["@portfolio/config@workspace:packages/config"],
 
     "@portfolio/demo": ["@portfolio/demo@workspace:packages/demo"],
 
     "@portfolio/evals": ["@portfolio/evals@workspace:packages/evals"],
 
+    "@portfolio/forma-core": ["@portfolio/forma-core@workspace:apps/forma/core"],
+
     "@portfolio/genui": ["@portfolio/genui@workspace:packages/genui"],
+
+    "@portfolio/habitat-core": ["@portfolio/habitat-core@workspace:apps/habitat/core"],
 
     "@portfolio/mosaic-api": ["@portfolio/mosaic-api@workspace:apps/mosaic/api"],
 
@@ -580,6 +674,8 @@
     "@portfolio/mosaic-web": ["@portfolio/mosaic-web@workspace:apps/mosaic/web"],
 
     "@portfolio/node-smoke": ["@portfolio/node-smoke@workspace:packages/node-smoke"],
+
+    "@portfolio/portfolio-site-core": ["@portfolio/portfolio-site-core@workspace:apps/portfolio-site/core"],
 
     "@portfolio/server-core": ["@portfolio/server-core@workspace:packages/server-core"],
 

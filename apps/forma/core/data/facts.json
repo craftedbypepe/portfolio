@@ -1,0 +1,390 @@
+{
+  "note": "Phase 4 fixture, unverified (SIE-151). Two original synthetic plans in the engine's canonical form (forma.spatial/0.1, metres, opening offset = centre from wall.a). Not observed buildings, not human sketches, no images. two-room is the engine's own test baseline (src/spatial/fixtures.ts). four-room is the SIE-26 original-demo-01 synthetic plan, migrated from start to centre offsets, with room labels at the room centres and one change: the bathroom door d3 is 0.75 m wide instead of 0.9 m.",
+  "sources": [
+    {
+      "id": "src_fx_plan_two_room",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: two-room studio plan (engine test baseline)",
+      "licence": "n/a (original synthetic fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_plan_four_room",
+      "provider": "Phase 4 fixture",
+      "title": "Fixture: four-room flat plan (adapted from SIE-26 original-demo-01)",
+      "licence": "n/a (original synthetic fixture, unverified)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_engine",
+      "provider": "Forma spatial engine",
+      "title": "Forma spatial engine: validation and edit preview (deterministic)",
+      "licence": "n/a (project code)",
+      "retrievedAt": "2026-12-06"
+    }
+  ],
+  "plans": [
+    {
+      "id": "two-room",
+      "name": "Two-room studio",
+      "sourceId": "src_fx_plan_two_room",
+      "state": {
+        "schema": "forma.spatial/0.1",
+        "revision": 0,
+        "units": "m",
+        "scale": {
+          "confirmed": true,
+          "method": "dimension",
+          "pxPerM": 50
+        },
+        "levels": [
+          {
+            "id": "L0",
+            "elevation": 0
+          }
+        ],
+        "walls": {
+          "w1": {
+            "id": "w1",
+            "a": [0, 0],
+            "b": [8, 0],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          },
+          "w2": {
+            "id": "w2",
+            "a": [8, 0],
+            "b": [8, 6],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          },
+          "w3": {
+            "id": "w3",
+            "a": [8, 6],
+            "b": [0, 6],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          },
+          "w4": {
+            "id": "w4",
+            "a": [0, 6],
+            "b": [0, 0],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          },
+          "w5": {
+            "id": "w5",
+            "a": [4, 0],
+            "b": [4, 6],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          }
+        },
+        "openings": {
+          "entry": {
+            "id": "entry",
+            "wallId": "w1",
+            "kind": "door",
+            "offset": 1.5,
+            "width": 0.9,
+            "height": 2.1,
+            "sill": 0,
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          },
+          "d1": {
+            "id": "d1",
+            "wallId": "w5",
+            "kind": "door",
+            "offset": 3,
+            "width": 0.9,
+            "height": 2.1,
+            "sill": 0,
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          },
+          "win": {
+            "id": "win",
+            "wallId": "w2",
+            "kind": "window",
+            "offset": 3,
+            "width": 1.4,
+            "height": 1.2,
+            "sill": 0.9,
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          }
+        },
+        "labels": {
+          "living": {
+            "id": "living",
+            "name": "Living",
+            "at": [2, 3],
+            "level": "L0",
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          },
+          "bed": {
+            "id": "bed",
+            "name": "Bedroom",
+            "at": [6, 3],
+            "level": "L0",
+            "prov": {
+              "source": "detected",
+              "confidence": 0.9
+            }
+          }
+        },
+        "constraints": {
+          "locked": {
+            "dimTop": {
+              "id": "dimTop",
+              "wallId": "w1",
+              "length": 8,
+              "tolerance": 0.01
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "four-room",
+      "name": "Four-room flat",
+      "sourceId": "src_fx_plan_four_room",
+      "state": {
+        "schema": "forma.spatial/0.1",
+        "revision": 0,
+        "units": "m",
+        "scale": {
+          "confirmed": true,
+          "method": "sketcher"
+        },
+        "levels": [
+          {
+            "id": "L0",
+            "elevation": 0
+          }
+        ],
+        "walls": {
+          "w0": {
+            "id": "w0",
+            "a": [0, 0],
+            "b": [9, 0],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "w1": {
+            "id": "w1",
+            "a": [9, 0],
+            "b": [9, 7.5],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "w2": {
+            "id": "w2",
+            "a": [9, 7.5],
+            "b": [0, 7.5],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "w3": {
+            "id": "w3",
+            "a": [0, 7.5],
+            "b": [0, 0],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "w4": {
+            "id": "w4",
+            "a": [4.32, 0],
+            "b": [4.32, 7.5],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "w5": {
+            "id": "w5",
+            "a": [0, 4.125],
+            "b": [9, 4.125],
+            "thickness": 0.15,
+            "height": 2.7,
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          }
+        },
+        "openings": {
+          "entry": {
+            "id": "entry",
+            "wallId": "w0",
+            "kind": "door",
+            "offset": 1.45,
+            "width": 0.9,
+            "height": 2.1,
+            "sill": 0,
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "d1": {
+            "id": "d1",
+            "wallId": "w4",
+            "kind": "door",
+            "offset": 1.95,
+            "width": 0.9,
+            "height": 2.1,
+            "sill": 0,
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "d2": {
+            "id": "d2",
+            "wallId": "w5",
+            "kind": "door",
+            "offset": 1.95,
+            "width": 0.9,
+            "height": 2.1,
+            "sill": 0,
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "d3": {
+            "id": "d3",
+            "wallId": "w5",
+            "kind": "door",
+            "offset": 5.695,
+            "width": 0.75,
+            "height": 2.1,
+            "sill": 0,
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "win1": {
+            "id": "win1",
+            "wallId": "w1",
+            "kind": "window",
+            "offset": 1.7,
+            "width": 1.4,
+            "height": 1.2,
+            "sill": 0.9,
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          }
+        },
+        "labels": {
+          "living": {
+            "id": "living",
+            "name": "Living",
+            "at": [2.16, 2.0625],
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "kitchen": {
+            "id": "kitchen",
+            "name": "Kitchen",
+            "at": [6.66, 2.0625],
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "bedroom": {
+            "id": "bedroom",
+            "name": "Bedroom",
+            "at": [2.16, 5.8125],
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          },
+          "bathroom": {
+            "id": "bathroom",
+            "name": "Bathroom",
+            "at": [6.66, 5.8125],
+            "level": "L0",
+            "prov": {
+              "source": "sketcher",
+              "confidence": 1
+            }
+          }
+        },
+        "constraints": {
+          "locked": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "note": "Model outputs recorded in Stage B live runs (SIE-151), replayed through the live scorer at $0. Mode: recorded, never live. \"recorded\" is how the run scored the output; \"expected\" is how the current scorer and cases score it.",
+  "scoreWith": "atria-length.plan.json",
+  "fixtures": [
+    {
+      "id": "ATR-R-01",
+      "cause": "A brace missing inside the nested options of PlanConflict drops the node",
+      "caseId": "ATR-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "recordedFrom": "runs/atria-length-2026-12/report-2026-12-07T05-07-38-234Z.json",
+      "recorded": {
+        "outcome": "repair",
+        "problems": ["missing one of PlanConflict"]
+      },
+      "expected": {
+        "outcome": "repair",
+        "problems": ["missing one of PlanConflict"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Free museum day from Paddington with a £0 budget\",\"confidence\":\"high\"},\"root\":\"root-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_fares\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: synthetic adult fares and child rule\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Free museum day\"},\"children\":[\"free-note\",\"free-conflict\"]}}\n{\"n\":{\"id\":\"free-note\",\"type\":\"Text\",\"props\":{\"text\":\"Four museums are listed as free entry: Natural History Museum, Science Museum, V&A South Kensington and British Museum. The British Museum's opening-hours record has a conflict, so check it before you go. Free admission does not make the day free: the Paddington trip to South Kensington costs £6.00 in transport for the group.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"a\":{\"id\":\"act-fix-admission-only\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Switch the budget to admission only\"}}\n{\"a\":{\"id\":\"act-fix-raise-budget\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Raise the combined budget to £6\"}}\n{\"a\":{\"id\":\"act-fix-south-kensington-start\",\"kind\":\"clarify_answer\",\"componentId\":\"free-conflict\",\"label\":\"Start from South Kensington for a walk-only day\"}}\n{\"end\":true}"
+    },
+    {
+      "id": "ATR-R-02",
+      "cause": "A Clarify instead of the PlanOptions the case asks for",
+      "caseId": "ATR-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "recordedFrom": "runs/atria-step2-2026-12/report-2026-12-07T01-05-43-248Z.json",
+      "recorded": {
+        "outcome": "pass",
+        "problems": ["missing one of PlanOptions", "forbidden type Clarify"]
+      },
+      "expected": {
+        "outcome": "pass",
+        "problems": ["missing one of PlanOptions", "forbidden type Clarify"]
+      },
+      "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Family museum day options from King's Cross\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_museums\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: museum catalogue records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_hours\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, unverified: opening-hours records\",\"tool\":\"atria_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Saturday museum day from King's Cross\"},\"children\":[\"intro\",\"compare\",\"gap\",\"pick\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"For dinosaurs and science with a 7- and 9-year-old, two catalogue museums fit: the Natural History Museum (dinosaurs) and the Science Museum (science). Both are free to enter.\",\"tone\":\"lead\",\"sourceRef\":\"src_fx_museums\"}}}\n{\"n\":{\"id\":\"compare\",\"type\":\"Comparison\",\"props\":{\"title\":\"Natural History Museum vs Science Museum\",\"subjects\":[{\"id\":\"natural-history-museum\",\"label\":\"Natural History Museum\"},{\"id\":\"science-museum\",\"label\":\"Science Museum\"}],\"rows\":[{\"attribute\":\"Admission\",\"values\":[{\"subjectId\":\"natural-history-museum\",\"value\":\"Free\",\"kind\":\"fact\"},{\"subjectId\":\"science-museum\",\"value\":\"Free\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_museums\"},{\"attribute\":\"Area\",\"values\":[{\"subjectId\":\"natural-history-museum\",\"value\":\"South Kensington\",\"kind\":\"fact\"},{\"subjectId\":\"science-museum\",\"value\":\"South Kensington\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_museums\"},{\"attribute\":\"Usual hours (checked 2026-12-06)\",\"values\":[{\"subjectId\":\"natural-history-museum\",\"value\":\"10:00–17:30, last entry 17:00\",\"kind\":\"fact\"},{\"subjectId\":\"science-museum\",\"value\":\"10:00–18:00, last entry 17:15\",\"kind\":\"fact\"}],\"sourceRef\":\"src_fx_hours\"}]}}}\n{\"n\":{\"id\":\"gap\",\"type\":\"Text\",\"props\":{\"text\":\"I haven't run the day check yet, so I can't show plan options. That means no timed stops, no transport fare from King's Cross, no day total and no verdict against your £30 combined budget. Free entry doesn't make the day free, because the transport cost still counts. Pick a combination and I'll check it.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"pick\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which day should I check first against your £30 budget?\",\"options\":[{\"id\":\"nhm-only\",\"label\":\"Natural History Museum only\"},{\"id\":\"science-only\",\"label\":\"Science Museum only\"},{\"id\":\"both\",\"label\":\"Both museums, one day\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_nhm\",\"kind\":\"clarify_answer\",\"componentId\":\"pick\",\"label\":\"Natural History Museum only\"}}\n{\"a\":{\"id\":\"act_sci\",\"kind\":\"clarify_answer\",\"componentId\":\"pick\",\"label\":\"Science Museum only\"}}\n{\"a\":{\"id\":\"act_both\",\"kind\":\"clarify_answer\",\"componentId\":\"pick\",\"label\":\"Both museums, one day\"}}\n{\"end\":true}"
+    }
+  ]
+}

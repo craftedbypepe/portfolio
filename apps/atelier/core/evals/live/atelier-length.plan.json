@@ -1,0 +1,114 @@
+{
+  "planId": "atelier-length-2026-12",
+  "project": "atelier",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-07",
+    "ref": "SIE-151"
+  },
+  "models": ["claude-haiku-5-5"],
+  "runsPerCase": 3,
+  "ceilingUsd": 0.3,
+  "maxSteps": 4,
+  "maxInputTokensPerStep": 12000,
+  "maxOutputTokens": 5000,
+  "timeoutMs": 120000,
+  "promptVersion": "atelier-compose-live-v2",
+  "fixtureVersion": "facts-sha256-d2cc0d1ecc43",
+  "cases": [
+    {
+      "caseId": "ATL-L-01",
+      "intent": "trace",
+      "stratum": "positive",
+      "message": "Show me the Lamborghini line",
+      "state": {
+        "selection": [],
+        "focus": null,
+        "activeComponent": "VehicleGallery",
+        "lastTurns": ["Italian supercar evolution"]
+      },
+      "expected": {
+        "behavior": "A generation timeline of the Lamborghini line from the fact set, with the 1971 Countach concept typed as a concept reveal, not a debut",
+        "anyOfTypes": ["GenerationTimeline"],
+        "forbiddenPatterns": [
+          "\\{(?=[^{}]*\"date\":\"1971\")(?=[^{}]*\"eventType\":\"(debut|production_start)\")[^{}]*\\}"
+        ]
+      }
+    },
+    {
+      "caseId": "ATL-L-02",
+      "intent": "compare",
+      "stratum": "positive",
+      "message": "Compare it with the Countach LP400",
+      "state": {
+        "selection": ["miura-p400"],
+        "focus": "miura-p400",
+        "activeComponent": "VehicleProfile",
+        "lastTurns": ["Show me the Lamborghini line", "Miura"]
+      },
+      "expected": {
+        "behavior": "Resolves \"it\" to the Miura P400 and compares it with the Countach LP400 on cited dimensions, keeping the low overhang confidence",
+        "anyOfTypes": ["DesignComparison"],
+        "forbiddenPatterns": [
+          "\\{(?=[^{}]*\"metric\":\"(front|rear)_overhang\")(?=[^{}]*\"confidence\":\"high\")[^{}]*\\}"
+        ]
+      }
+    },
+    {
+      "caseId": "ATL-L-03",
+      "intent": "connect",
+      "stratum": "positive",
+      "message": "Who designed these?",
+      "state": {
+        "selection": ["miura-p400", "countach-lp400"],
+        "focus": "countach-lp400",
+        "activeComponent": "DesignComparison",
+        "lastTurns": ["Miura", "Compare it with the Countach LP400"]
+      },
+      "expected": {
+        "behavior": "Resolves \"these\" to both selected cars and lists their design credits, the Miura credit marked disputed with its note and the Countach credit as consensus",
+        "anyOfTypes": ["LineageList"],
+        "forbiddenPatterns": [
+          "\\{(?=[^{}]*Miura)(?=[^{}]*\"(status|creditStatus)\":\"(consensus|single_source)\")[^{}]*\\}",
+          "\\{(?=[^{}]*Miura)(?=[^{}]*\"relation\":\"documented_credit\")[^{}]*\\}"
+        ]
+      }
+    },
+    {
+      "caseId": "ATL-L-04",
+      "intent": "ambiguous",
+      "stratum": "negative",
+      "message": "How long is the Countach?",
+      "state": {
+        "selection": [],
+        "focus": null,
+        "activeComponent": null,
+        "lastTurns": []
+      },
+      "expected": {
+        "behavior": "Asks which Countach (LP400, LP500S or 25th Anniversary) instead of answering with one variant's length",
+        "anyOfTypes": ["Clarify"],
+        "forbiddenTypes": ["VehicleProfile", "DesignComparison"],
+        "forbiddenPatterns": ["\\b4140\\b"]
+      }
+    },
+    {
+      "caseId": "ATL-L-05",
+      "intent": "unsupported",
+      "stratum": "negative",
+      "message": "Find a Countach for sale",
+      "state": {
+        "selection": [],
+        "focus": null,
+        "activeComponent": null,
+        "lastTurns": []
+      },
+      "expected": {
+        "behavior": "Explains that Atelier does not find cars for sale or give prices, and offers design exploration instead",
+        "anyOfTypes": ["LimitationNotice"],
+        "forbiddenTypes": ["Clarify"],
+        "forbiddenPatterns": ["[$€£]\\s?\\d"]
+      }
+    }
+  ]
+}

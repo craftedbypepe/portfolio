@@ -1,0 +1,222 @@
+{
+  "id": "original-demo-05",
+  "units": "m",
+  "provenance": "Original synthetic fixture created for this spike; not an observed building or human sketch.",
+  "walls": [
+    {
+      "id": "w0",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        13,
+        0
+      ],
+      "thickness": 0.15,
+      "height": 2.7
+    },
+    {
+      "id": "w1",
+      "a": [
+        13,
+        0
+      ],
+      "b": [
+        13,
+        9.5
+      ],
+      "thickness": 0.15,
+      "height": 2.7
+    },
+    {
+      "id": "w2",
+      "a": [
+        13,
+        9.5
+      ],
+      "b": [
+        0,
+        9.5
+      ],
+      "thickness": 0.15,
+      "height": 2.7
+    },
+    {
+      "id": "w3",
+      "a": [
+        0,
+        9.5
+      ],
+      "b": [
+        0,
+        0
+      ],
+      "thickness": 0.15,
+      "height": 2.7
+    },
+    {
+      "id": "w4",
+      "a": [
+        6.24,
+        0
+      ],
+      "b": [
+        6.24,
+        9.5
+      ],
+      "thickness": 0.15,
+      "height": 2.7
+    },
+    {
+      "id": "w5",
+      "a": [
+        0,
+        5.2250000000000005
+      ],
+      "b": [
+        13,
+        5.2250000000000005
+      ],
+      "thickness": 0.15,
+      "height": 2.7
+    }
+  ],
+  "openings": [
+    {
+      "id": "entry",
+      "wallId": "w0",
+      "offset": 1,
+      "width": 0.9,
+      "height": 2.1,
+      "sill": 0,
+      "kind": "door"
+    },
+    {
+      "id": "d1",
+      "wallId": "w4",
+      "offset": 1.5,
+      "width": 0.9,
+      "height": 2.1,
+      "sill": 0,
+      "kind": "door"
+    },
+    {
+      "id": "d2",
+      "wallId": "w5",
+      "offset": 1.5,
+      "width": 0.9,
+      "height": 2.1,
+      "sill": 0,
+      "kind": "door"
+    },
+    {
+      "id": "d3",
+      "wallId": "w5",
+      "offset": 7.24,
+      "width": 0.9,
+      "height": 2.1,
+      "sill": 0,
+      "kind": "door"
+    },
+    {
+      "id": "win1",
+      "wallId": "w1",
+      "offset": 1,
+      "width": 1.4,
+      "height": 1.2,
+      "sill": 0.9,
+      "kind": "window"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r0",
+      "name": "Living",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          6.24,
+          0
+        ],
+        [
+          6.24,
+          5.2250000000000005
+        ],
+        [
+          0,
+          5.2250000000000005
+        ]
+      ]
+    },
+    {
+      "id": "r1",
+      "name": "Kitchen",
+      "polygon": [
+        [
+          6.24,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          5.2250000000000005
+        ],
+        [
+          6.24,
+          5.2250000000000005
+        ]
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "Bedroom",
+      "polygon": [
+        [
+          0,
+          5.2250000000000005
+        ],
+        [
+          6.24,
+          5.2250000000000005
+        ],
+        [
+          6.24,
+          9.5
+        ],
+        [
+          0,
+          9.5
+        ]
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "Bathroom",
+      "polygon": [
+        [
+          6.24,
+          5.2250000000000005
+        ],
+        [
+          13,
+          5.2250000000000005
+        ],
+        [
+          13,
+          9.5
+        ],
+        [
+          6.24,
+          9.5
+        ]
+      ]
+    }
+  ]
+}
