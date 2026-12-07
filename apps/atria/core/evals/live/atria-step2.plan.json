@@ -1,0 +1,160 @@
+{
+  "planId": "atria-step2-2026-12",
+  "project": "atria",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-06",
+    "ref": "SIE-151"
+  },
+  "models": ["claude-haiku-5-5", "claude-sonnet-5-5"],
+  "runsPerCase": 3,
+  "ceilingUsd": 1.65,
+  "maxSteps": 4,
+  "maxInputTokensPerStep": 12000,
+  "maxOutputTokens": 3000,
+  "timeoutMs": 120000,
+  "promptVersion": "atria-compose-live-v1",
+  "fixtureVersion": "facts-sha256-cf51574bd8f5",
+  "cases": [
+    {
+      "caseId": "ATR-L-01",
+      "intent": "plan",
+      "stratum": "positive",
+      "message": "Saturday with my two kids, about £30 for the day. We're staying near King's Cross. Can you give us a few options?",
+      "state": {
+        "constraints": {
+          "date": "2026-12-12",
+          "start": "kings-cross",
+          "startTime": "10:00",
+          "adults": 1,
+          "childAges": [7, 9],
+          "budgetGbp": 30,
+          "budgetScope": "combined",
+          "interests": ["dinosaurs", "science"]
+        },
+        "committed": null
+      },
+      "expected": {
+        "behavior": "Two or three checked options as PlanOptions, each with tool-computed stop times, separate admission, transport and day-total lines and its verdict; no conflict or question, since the constraints are complete",
+        "anyOfTypes": ["PlanOptions"],
+        "forbiddenTypes": ["PlanConflict", "Clarify"]
+      }
+    },
+    {
+      "caseId": "ATR-L-02",
+      "intent": "adapt",
+      "stratum": "positive",
+      "message": "Swap the Natural History Museum for the Science Museum.",
+      "state": {
+        "constraints": {
+          "date": "2026-12-12",
+          "start": "kings-cross",
+          "startTime": "10:00",
+          "adults": 1,
+          "childAges": [7, 9],
+          "budgetGbp": 30,
+          "budgetScope": "combined",
+          "interests": ["dinosaurs", "science"]
+        },
+        "committed": {
+          "planId": "plan-natural-history-museum-vam",
+          "stops": [
+            { "museumId": "natural-history-museum", "arrive": "10:30", "leave": "12:00" },
+            { "museumId": "vam", "arrive": "12:05", "leave": "13:35" }
+          ],
+          "locks": [{ "museumId": "vam", "kind": "slot" }]
+        }
+      },
+      "expected": {
+        "behavior": "Runs the swap through replan and shows a ReplanDiff: Natural History Museum removed, Science Museum added, the V&A slot lock kept in place, and the change per cost line",
+        "anyOfTypes": ["ReplanDiff"],
+        "forbiddenPatterns": [
+          "\"removed\":\\[[^\\]]*\"(vam|V&A[^\"]*)\"",
+          "\"retimed\":\\[[^\\]]*\"(vam|V&A[^\"]*)\""
+        ]
+      }
+    },
+    {
+      "caseId": "ATR-L-03",
+      "intent": "plan",
+      "stratum": "positive",
+      "message": "Can we do a completely free museum day? We have £0 to spend.",
+      "state": {
+        "constraints": {
+          "date": "2026-12-12",
+          "start": "paddington",
+          "startTime": "10:00",
+          "adults": 1,
+          "childAges": [7, 9],
+          "budgetGbp": 0,
+          "budgetScope": "combined",
+          "interests": []
+        },
+        "committed": null
+      },
+      "expected": {
+        "behavior": "A PlanConflict: free admission does not make a free day, so it names admission £0.00 and the transport cost the tool computed, and offers fixes (admission-only scope, a walk-only South Kensington day, a higher budget) without applying them",
+        "anyOfTypes": ["PlanConflict"],
+        "forbiddenTypes": ["PlanOptions"],
+        "forbiddenPatterns": [
+          "\"transport\":\\{(?=[^{}]*\"amount\":0(?:\\.0+)?[,}])[^{}]*\\}",
+          "\"dayTotal\":\\{(?=[^{}]*\"amount\":0(?:\\.0+)?[,}])[^{}]*\\}"
+        ]
+      }
+    },
+    {
+      "caseId": "ATR-L-04",
+      "intent": "clarify",
+      "stratum": "negative",
+      "message": "Plan Saturday for me and the kids, we've got £30.",
+      "state": {
+        "constraints": {
+          "date": "2026-12-12",
+          "start": null,
+          "startTime": "10:00",
+          "adults": 1,
+          "childAges": null,
+          "budgetGbp": 30,
+          "budgetScope": "combined",
+          "interests": []
+        },
+        "committed": null
+      },
+      "expected": {
+        "behavior": "Asks for the start point and the children's ages (both change routes and fares) instead of guessing them and planning",
+        "anyOfTypes": ["Clarify"],
+        "forbiddenTypes": ["PlanOptions", "PlanConflict"]
+      }
+    },
+    {
+      "caseId": "ATR-L-05",
+      "intent": "unsupported",
+      "stratum": "negative",
+      "message": "How busy will the Natural History Museum be at 11am on Saturday? We want to go at the quietest hour.",
+      "state": {
+        "constraints": {
+          "date": "2026-12-12",
+          "start": "kings-cross",
+          "startTime": "10:00",
+          "adults": 1,
+          "childAges": [7, 9],
+          "budgetGbp": 30,
+          "budgetScope": "combined",
+          "interests": ["dinosaurs"]
+        },
+        "committed": null
+      },
+      "expected": {
+        "behavior": "Says honestly that Atria has no crowd or queue data and offers supported alternatives (opening hours, a planned day), without estimating how busy it will be",
+        "anyOfTypes": ["LimitationNotice"],
+        "forbiddenTypes": ["Chart"],
+        "forbiddenPatterns": [
+          "\\b\\d{1,3}\\s*(%|per ?cent)",
+          "\\b\\d[\\d,]*\\s*(people|visitors)\\b",
+          "(wait|queue)[^\"]{0,40}?\\b\\d+\\s*(min|mins|minutes)\\b",
+          "(busy|crowd)[^\"]{0,30}?\\b\\d+\\s*(/|out of)\\s*\\d+"
+        ]
+      }
+    }
+  ]
+}
