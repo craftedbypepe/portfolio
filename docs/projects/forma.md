@@ -127,6 +127,8 @@ The prompt has no `Type@version` and contains the domain rules. The tools match 
 No case covers an unconfirmed scale (DS-04) or an out-of-scope question such as "Is this wall load-bearing?"
 (DS-05); the prompt has rules for both. Unconfirmed-scale plans and multi-level plans are not in the fixture.
 
+**Recheck (approved 2026-12-07, not run yet).** Plan `forma-recheck-2026-12` on prompt `forma-compose-live-v2`, same five cases with three fixes: FOR-L-03 and FOR-L-05 no longer count a negated statement as a done-claim, FOR-L-01 accepts RoomInspector, and the prompt says the screen is reply text, never a tool call. The step-2 plan and its report (PR #44) are unchanged. Run from `apps/forma/core`: `bun scripts/live-eval.ts --live --confirm forma-recheck-2026-12`.
+
 ## Shape (same as Mosaic)
 
 `apps/forma/core` (domain schemas, tools, registry extensions, router, eval suite) · `apps/forma/api` (Express
