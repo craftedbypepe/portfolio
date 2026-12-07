@@ -13,6 +13,23 @@
         "typescript": "~6.0.3",
       },
     },
+    "apps/atelier/core": {
+      "name": "@portfolio/atelier-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "@portfolio/agent": "workspace:*",
+        "@portfolio/evals": "workspace:*",
+        "@portfolio/genui": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@portfolio/config": "workspace:*",
+        "@types/node": "^26.6.6",
+        "eslint": "^10.15.0",
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.1",
+      },
+    },
     "apps/forma/core": {
       "name": "@portfolio/forma-core",
       "version": "0.0.0",
@@ -593,6 +610,8 @@
     "@portfolio/agent": ["@portfolio/agent@workspace:packages/agent"],
 
     "@portfolio/ai-core": ["@portfolio/ai-core@workspace:packages/ai-core"],
+
+    "@portfolio/atelier-core": ["@portfolio/atelier-core@workspace:apps/atelier/core"],
 
     "@portfolio/config": ["@portfolio/config@workspace:packages/config"],
 
