@@ -1,0 +1,1154 @@
+{
+  "mode": "live",
+  "planId": "habitat-step2-2026-12",
+  "project": "habitat",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-06",
+    "ref": "SIE-151"
+  },
+  "promptVersion": "habitat-compose-live-v1",
+  "fixtureVersion": "facts-sha256-693aca307240",
+  "commit": "40aa65a",
+  "startedAt": "2026-12-07T01:10:44.617Z",
+  "finishedAt": "2026-12-07T01:14:49.544Z",
+  "status": "complete",
+  "ceilingMicro": 1650000,
+  "priorSpentMicro": 0,
+  "spentMicro": 951675,
+  "plannedCalls": 30,
+  "carriedRows": 0,
+  "rows": [
+    {
+      "caseId": "HAB-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7801,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 29335,
+        "outputTokens": 1705,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3786,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Show Porto place profile\",\"confidence\":\"high\"},\"root\":\"porto_profile\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"porto_profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"sourceRef\":\"src_fx_porto\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}]}}}\n{\"a\":{\"id\":\"porto_compare\",\"kind\":\"compare_add\",\"componentId\":\"porto_profile\",\"label\":\"Compare with another city\"}}\n{\"a\":{\"id\":\"porto_save\",\"kind\":\"save\",\"componentId\":\"porto_profile\",\"label\":\"Save Porto\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Show Porto place profile\",\"confidence\":\"high\"},\"root\":\"porto_profile\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"porto_profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"sourceRef\":\"src_fx_porto\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}]}}}\n{\"a\":{\"id\":\"porto_compare\",\"kind\":\"compare_add\",\"componentId\":\"porto_profile\",\"label\":\"Compare with another city\"}}\n{\"a\":{\"id\":\"porto_save\",\"kind\":\"save\",\"componentId\":\"porto_profile\",\"label\":\"Save Porto\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7319,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 29313,
+        "outputTokens": 1818,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3841,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"porto_profile\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"porto_profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"sourceRef\":\"src_fx_porto\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}]}}}\n{\"a\":{\"id\":\"porto_select\",\"kind\":\"select\",\"componentId\":\"porto_profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"porto_compare\",\"kind\":\"compare_add\",\"componentId\":\"porto_profile\",\"label\":\"Add Porto to comparison\"}}\n{\"a\":{\"id\":\"porto_save\",\"kind\":\"save\",\"componentId\":\"porto_profile\",\"label\":\"Save Porto\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"porto_profile\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"porto_profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"sourceRef\":\"src_fx_porto\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}]}}}\n{\"a\":{\"id\":\"porto_select\",\"kind\":\"select\",\"componentId\":\"porto_profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"porto_compare\",\"kind\":\"compare_add\",\"componentId\":\"porto_profile\",\"label\":\"Add Porto to comparison\"}}\n{\"a\":{\"id\":\"porto_save\",\"kind\":\"save\",\"componentId\":\"porto_profile\",\"label\":\"Save Porto\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7733,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 29336,
+        "outputTokens": 1804,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3836,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore the city of Porto\",\"confidence\":\"high\"},\"root\":\"porto-profile\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"porto-profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"sourceRef\":\"src_fx_porto\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}]}}}\n{\"a\":{\"id\":\"porto-select\",\"kind\":\"select\",\"componentId\":\"porto-profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"porto-compare\",\"kind\":\"compare_add\",\"componentId\":\"porto-profile\",\"label\":\"Add Porto to comparison\"}}\n{\"a\":{\"id\":\"porto-save\",\"kind\":\"save\",\"componentId\":\"porto-profile\",\"label\":\"Save Porto\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore the city of Porto\",\"confidence\":\"high\"},\"root\":\"porto-profile\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"porto-profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"sourceRef\":\"src_fx_porto\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}]}}}\n{\"a\":{\"id\":\"porto-select\",\"kind\":\"select\",\"componentId\":\"porto-profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"porto-compare\",\"kind\":\"compare_add\",\"componentId\":\"porto-profile\",\"label\":\"Add Porto to comparison\"}}\n{\"a\":{\"id\":\"porto-save\",\"kind\":\"save\",\"componentId\":\"porto-profile\",\"label\":\"Save Porto\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8929,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 29260,
+        "outputTokens": 1348,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 72000,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto\"},\"children\":[\"profile\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}],\"sourceRef\":\"src_fx_porto\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Climate values cover 2024 only, not long-term averages. The price level is a country-level figure for Portugal, not specific to Porto, and excludes housing.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"act_select\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"act_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add Porto to compare\"}}\n{\"a\":{\"id\":\"act_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Porto\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto\"},\"children\":[\"profile\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}],\"sourceRef\":\"src_fx_porto\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Climate values cover 2024 only, not long-term averages. The price level is a country-level figure for Portugal, not specific to Porto, and excludes housing.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"act_select\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"act_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add Porto to compare\"}}\n{\"a\":{\"id\":\"act_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Porto\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8954,
+      "steps": 4,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 40805,
+        "outputTokens": 1389,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 95500,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto\"},\"children\":[\"profile\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}],\"sourceRef\":\"src_fx_porto\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Rainfall and temperature are 2024 only, not 30-year averages. The price level is country-level (Portugal), not specific to Porto.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"act_select\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"act_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"a\":{\"id\":\"act_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Porto\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto\"},\"children\":[\"profile\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}],\"sourceRef\":\"src_fx_porto\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Rainfall and temperature are 2024 only, not 30-year averages. The price level is country-level (Portugal), not specific to Porto.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"act_select\",\"kind\":\"select\",\"componentId\":\"profile\",\"label\":\"Select Porto\"}}\n{\"a\":{\"id\":\"act_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"a\":{\"id\":\"act_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Porto\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8833,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 29260,
+        "outputTokens": 1303,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 71550,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto overview\"},\"children\":[\"profile\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}],\"sourceRef\":\"src_fx_porto\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Climate values cover 2024 only, not 30-year averages. The price level is a country-level figure for Portugal, not specific to Porto.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"act_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Porto\"}}\n{\"a\":{\"id\":\"act_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_porto\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"scope\":{\"city\":\"Porto\",\"country\":\"PT\"},\"title\":\"Fixture: Porto place record (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto overview\"},\"children\":[\"profile\",\"note\"]}}\n{\"n\":{\"id\":\"profile\",\"type\":\"PlaceProfile\",\"props\":{\"placeId\":\"porto\",\"name\":\"Porto\",\"country\":\"Portugal\",\"summary\":\"City on the Douro estuary in northern Portugal.\",\"facts\":[{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"value\":1180,\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"value\":15.6,\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"sourceRef\":\"src_fx_climate_2024\"},{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"value\":610,\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"value\":70,\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"sourceRef\":\"src_fx_mobility\"},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Portugal)\",\"value\":0.71,\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"sourceRef\":\"src_fx_price_level\"}],\"sourceRef\":\"src_fx_porto\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Climate values cover 2024 only, not 30-year averages. The price level is a country-level figure for Portugal, not specific to Porto.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"act_save\",\"kind\":\"save\",\"componentId\":\"profile\",\"label\":\"Save Porto\"}}\n{\"a\":{\"id\":\"act_compare\",\"kind\":\"compare_add\",\"componentId\":\"profile\",\"label\":\"Add to comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 0,
+      "pass": false,
+      "problems": [
+        "fallback: stream_error:incomplete"
+      ],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 14257,
+      "steps": 2,
+      "finishReason": "length",
+      "usage": {
+        "inputTokens": 21890,
+        "outputTokens": 3303,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3841,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia vs Porto for car-free living\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia vs Porto, car-free lens\"},\"children\":[\"lead\",\"cmp\",\"caveat\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"Using the mapped data we have, Valencia shows more public transport stops (880 vs 610) and more mapped cycleways (160 km vs 70 km) than Porto. Car-free living depends on more than these counts, so treat this as a starting point.\",\"tone\":\"lead\",\"sourceRef\":\"src_fx_mobility\"}}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Car-free indicators: Valencia vs Porto\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":410,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":1180,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":18.9,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":15.6,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level,",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia vs Porto for car-free living\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia vs Porto, car-free lens\"},\"children\":[\"lead\",\"cmp\",\"caveat\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"Using the mapped data we have, Valencia shows more public transport stops (880 vs 610) and more mapped cycleways (160 km vs 70 km) than Porto. Car-free living depends on more than these counts, so treat this as a starting point.\",\"tone\":\"lead\",\"sourceRef\":\"src_fx_mobility\"}}}\n{\"err\":{\"code\":\"incomplete\",\"message\":\"The answer was cut off before it finished.\"}}"
+      }
+    },
+    {
+      "caseId": "HAB-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 12158,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 21946,
+        "outputTokens": 2666,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3528,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia or Porto for car-free living\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Car-free comparison\"},\"children\":[\"lead\",\"cmp\",\"note\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"On the mapped data we hold, Valencia has more public transport stops and more cycleways than Porto. These counts show what is mapped, not how practical car-free life is day to day.\",\"tone\":\"lead\"}}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: car-free basics\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Spain and Portugal)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_transit_stops\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_cycleway_km\",\"direction\":\"lowest\"},{\"placeId\":\"porto\",\"key\":\"price_level_vs_canada\",\"direction\":\"lowest\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Transit stops and cycleways are 2026 counts of mapped features. The price level is country-level (Spain and Portugal), not a city figure. Car-free comfort also depends on distances, hills and weather, which this comparison does not measure.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"refine_cmp\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine this comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia or Porto for car-free living\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Car-free comparison\"},\"children\":[\"lead\",\"cmp\",\"note\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"On the mapped data we hold, Valencia has more public transport stops and more cycleways than Porto. These counts show what is mapped, not how practical car-free life is day to day.\",\"tone\":\"lead\"}}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: car-free basics\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level, Spain and Portugal)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_transit_stops\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_cycleway_km\",\"direction\":\"lowest\"},{\"placeId\":\"porto\",\"key\":\"price_level_vs_canada\",\"direction\":\"lowest\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Transit stops and cycleways are 2026 counts of mapped features. The price level is country-level (Spain and Portugal), not a city figure. Car-free comfort also depends on distances, hills and weather, which this comparison does not measure.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"refine_cmp\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine this comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 14567,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 21970,
+        "outputTokens": 3293,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3844,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia or Porto for car-free living: compare\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto, car-free\"},\"children\":[\"lead\",\"cmp\",\"caveat\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"Neither source measures car ownership or how far people can live without a car. On the mapped counts, Valencia has more public transport stops and more cycleways than Porto.\",\"tone\":\"lead\"}}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: getting around without a car\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":410,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":1180,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"price_level_vs_canada\",\"direction\":\"lowest\"}]}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"Mapped counts show what is mapped, not how well transit or cycling works. Rainfall is 2024 only, not an average. The price ratio is country-level (Spain and Portugal), not city-level. The source records are marked by the tool as unverified Phase 4 fixtures. Car ownership and car dependence are not in our data. Rent and income are not included here; the budget simulator can show them once you enter them.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"a1\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine the comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia or Porto for car-free living: compare\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto, car-free\"},\"children\":[\"lead\",\"cmp\",\"caveat\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"Neither source measures car ownership or how far people can live without a car. On the mapped counts, Valencia has more public transport stops and more cycleways than Porto.\",\"tone\":\"lead\"}}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: getting around without a car\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":410,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":1180,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"price_level_vs_canada\",\"direction\":\"lowest\"}]}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"Mapped counts show what is mapped, not how well transit or cycling works. Rainfall is 2024 only, not an average. The price ratio is country-level (Spain and Portugal), not city-level. The source records are marked by the tool as unverified Phase 4 fixtures. Car ownership and car dependence are not in our data. Rent and income are not included here; the budget simulator can show them once you enter them.\",\"tone\":\"caption\"}}}\n{\"a\":{\"id\":\"a1\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine the comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 2,
+      "pass": false,
+      "problems": [
+        "fallback: repair_would_drop_too_much"
+      ],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child lead missing"
+          },
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child cmp missing"
+          },
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child caveat missing"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children",
+          "collapse_single_child_stack"
+        ],
+        "droppedLines": 3,
+        "toolErrors": []
+      },
+      "latencyMs": 14606,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 21837,
+        "outputTokens": 2392,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 67594,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia vs Porto for car-free living\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto for a car-free life\"},\"children\":[\"lead\",\"cmp\",\"caveat\",\"assume\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"On the mapped mobility data we have, Valencia comes out ahead for car-free living. It has more mapped public transport stops (880 vs 610) and more mapped cycleways (160 km vs 70 km) than Porto.\",\"tone\":\"lead\",\"sourceRef\":\"src_fx_mobility\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: car-free factors\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":410,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":1180,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":18.9,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":15.6,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level: Spain, Portugal)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"omitted\":[],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_transit_stops\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_cycleway_km\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"rain_total_2024\",\"direction\":\"lowest\"},{\"placeId\":\"porto\",\"key\":\"rain_total_2024\",\"direction\":\"highest\"}]}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"Read this with care. Mapped stop and cycleway counts show how much is mapped, not how frequent, reliable or walkable the service is. Rainfall and temperature cover 2024 only, not 30-year averages. The price level is country-level (Spain and Portugal), not specific to either city. We have no data here on walkability, transit frequency or hills.\",\"tone\":\"interpretation\"}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took 'car-free life' to mean getting around by public transport, bike and walking. Rent is not compared here because it is user-entered. Give me your rent for each city and an income and I can run a budget.\",\"field\":\"carFree\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Valencia vs Porto for car-free living\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto for a car-free life\"},\"children\":[\"lead\",\"cmp\",\"caveat\",\"assume\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I took 'car-free life' to mean getting around by public transport, bike and walking. Rent is not compared here because it is user-entered. Give me your rent for each city and an income and I can run a budget.\",\"field\":\"carFree\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 3,
+      "pass": false,
+      "problems": [
+        "fallback: repair_would_drop_too_much"
+      ],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 7,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child lead missing"
+          },
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child cmp missing"
+          },
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child caveat missing"
+          },
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child climate_note missing"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "act_refine",
+            "msg": "cmp"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children",
+          "drop_actions×1",
+          "collapse_single_child_stack"
+        ],
+        "droppedLines": 4,
+        "toolErrors": []
+      },
+      "latencyMs": 14773,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 21818,
+        "outputTokens": 2440,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 68036,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Car-free life: Valencia vs Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto for a car-free life\"},\"children\":[\"lead\",\"cmp\",\"caveat\",\"climate_note\",\"src_mobility\"]}}\n{\"n\":{\"id\":\"lead\",\"type\":\"Text\",\"props\":{\"text\":\"On the mobility data we have, Valencia looks stronger for going car-free. It has more mapped public transport stops (880 vs 610) and more mapped cycleways (160 km vs 70 km) than Porto.\",\"tone\":\"interpretation\",\"sourceRef\":\"src_fx_mobility\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: mobility, climate and prices\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":410,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":1180,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":18.9,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":15.6,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level: Spain / Portugal)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"omitted\":[],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"rain_total_2024\",\"direction\":\"highest\"}]}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"These are counts of mapped features, not measures of service frequency, reliability or walkability. They can't tell you how easy daily life is without a car. The price-level row is country-level (Spain and Portugal), not specific to either city. Rent isn't compared here because it is user-entered.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_mobility\"}}\n{\"n\":{\"id\":\"climate_note\",\"type\":\"Text\",\"props\":{\"text\":\"Climate figures cover 2024 only. They are a single year, not 30-year averages. Porto's rainfall that year was higher (1180 mm vs 410 mm), which may matter if you walk or cycle a lot.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}\n{\"n\":{\"id\":\"src_mobility\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_mobility\",\"label\":\"Mobility data source\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Car-free life: Valencia vs Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto for a car-free life\"},\"children\":[\"lead\",\"cmp\",\"caveat\",\"climate_note\",\"src_mobility\"]}}\n{\"n\":{\"id\":\"src_mobility\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_mobility\",\"label\":\"Mobility data source\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child intro missing"
+          },
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child caveat missing"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children"
+        ],
+        "droppedLines": 2,
+        "toolErrors": []
+      },
+      "latencyMs": 13731,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 21820,
+        "outputTokens": 2414,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 67780,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Valencia and Porto for car-free living\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto for a car-free life\"},\"children\":[\"intro\",\"cmp\",\"caveat\",\"note\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"On the mapped mobility data we have, Valencia comes out ahead for car-free living: more mapped public transport stops and more mapped cycleways than Porto. Porto is wetter and cooler in the 2024 figures, which may matter if you walk or cycle a lot.\",\"tone\":\"interpretation\",\"sourceRef\":\"src_fx_mobility\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: mobility, climate and prices\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":410,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":1180,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":18.9,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":15.6,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level: Spain, Portugal)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_transit_stops\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_cycleway_km\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"rain_total_2024\",\"direction\":\"lowest\"},{\"placeId\":\"porto\",\"key\":\"rain_total_2024\",\"direction\":\"highest\"}]}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"Limits: stop and cycleway figures are counts of mapped features, not service frequency, coverage or quality. Climate values cover 2024 only, not long-term averages. The price level is country-level (Spain and Portugal), not specific to either city. Rent is not compared here because it is user-entered.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_price_level\"}}\n{\"n\":{\"id\":\"note\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I treated your car-free preference as being about public transport and cycling infrastructure. Tell me if walkability, hills or climate matter more to you.\",\"field\":\"carFree\"}}}\n{\"a\":{\"id\":\"act_cmp_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}\n{\"a\":{\"id\":\"act_note_refine\",\"kind\":\"refine\",\"componentId\":\"note\",\"label\":\"Adjust assumption\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Valencia and Porto for car-free living\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_mobility\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: mapped mobility feature counts (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_price_level\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Valencia or Porto for a car-free life\"},\"children\":[\"intro\",\"cmp\",\"caveat\",\"note\"]}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"PlaceComparison\",\"props\":{\"title\":\"Valencia vs Porto: mobility, climate and prices\",\"places\":[{\"id\":\"valencia-es\",\"name\":\"Valencia, Spain\"},{\"id\":\"porto\",\"name\":\"Porto, Portugal\"}],\"rows\":[{\"key\":\"mapped_transit_stops\",\"label\":\"Mapped public transport stops\",\"unit\":\"mapped features\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":880,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":610,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"mapped_cycleway_km\",\"label\":\"Mapped cycleways\",\"unit\":\"km\",\"scope\":\"city\",\"period\":\"2026\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":160,\"sourceRef\":\"src_fx_mobility\"},{\"placeId\":\"porto\",\"value\":70,\"sourceRef\":\"src_fx_mobility\"}]},{\"key\":\"rain_total_2024\",\"label\":\"Total rainfall, 2024 only\",\"unit\":\"mm\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":410,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":1180,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"temp_mean_2024\",\"label\":\"Mean temperature, 2024 only\",\"unit\":\"°C\",\"scope\":\"city\",\"period\":\"2024\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":18.9,\"sourceRef\":\"src_fx_climate_2024\"},{\"placeId\":\"porto\",\"value\":15.6,\"sourceRef\":\"src_fx_climate_2024\"}]},{\"key\":\"price_level_vs_canada\",\"label\":\"Non-housing price level vs Canada (country-level: Spain, Portugal)\",\"unit\":\"ratio\",\"scope\":\"country\",\"period\":\"2021\",\"values\":[{\"placeId\":\"valencia-es\",\"value\":0.74,\"sourceRef\":\"src_fx_price_level\"},{\"placeId\":\"porto\",\"value\":0.71,\"sourceRef\":\"src_fx_price_level\"}]}],\"claims\":[{\"placeId\":\"valencia-es\",\"key\":\"mapped_transit_stops\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_transit_stops\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"mapped_cycleway_km\",\"direction\":\"highest\"},{\"placeId\":\"porto\",\"key\":\"mapped_cycleway_km\",\"direction\":\"lowest\"},{\"placeId\":\"valencia-es\",\"key\":\"rain_total_2024\",\"direction\":\"lowest\"},{\"placeId\":\"porto\",\"key\":\"rain_total_2024\",\"direction\":\"highest\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"I treated your car-free preference as being about public transport and cycling infrastructure. Tell me if walkability, hills or climate matter more to you.\",\"field\":\"carFree\"}}}\n{\"a\":{\"id\":\"act_cmp_refine\",\"kind\":\"refine\",\"componentId\":\"cmp\",\"label\":\"Refine comparison\"}}\n{\"a\":{\"id\":\"act_note_refine\",\"kind\":\"refine\",\"componentId\":\"note\",\"label\":\"Adjust assumption\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8185,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19536,
+        "outputTokens": 2095,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3002,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Monthly budget for CAD 4,000 in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Monthly budget at CAD 4,000\"},\"children\":[\"assume\",\"sim\",\"note\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"You did not give a home city, so costs use a hypothetical Montréal basket for non-housing lines. Rent is not entered yet, so totals exclude it and no remaining budget is shown.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"What CAD 4,000 covers before rent\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Figures are non-rent costs only. The basket source is an unverified fixture on a Montréal basis, so treat these amounts as rough. Add your expected rent in EUR to complete each total.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"a_rent\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Enter expected rent in EUR\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Monthly budget for CAD 4,000 in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Monthly budget at CAD 4,000\"},\"children\":[\"assume\",\"sim\",\"note\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"You did not give a home city, so costs use a hypothetical Montréal basket for non-housing lines. Rent is not entered yet, so totals exclude it and no remaining budget is shown.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"What CAD 4,000 covers before rent\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Figures are non-rent costs only. The basket source is an unverified fixture on a Montréal basis, so treat these amounts as rough. Add your expected rent in EUR to complete each total.\",\"tone\":\"caption\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"a_rent\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Enter expected rent in EUR\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8491,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19547,
+        "outputTokens": 2150,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3030,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"CAD 4,000 monthly budget in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"assume\",\"sim\",\"note\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so costs are shown against a hypothetical Montréal basket for the non-housing lines.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"What CAD 4,000 a month covers\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Rent is not entered yet, so both totals are incomplete and no remaining budget is shown. The totals cover only groceries, transport, utilities and leisure. The basket source is marked as an unverified fixture.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act_rent\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Enter my expected rent (EUR)\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"CAD 4,000 monthly budget in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"assume\",\"sim\",\"note\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so costs are shown against a hypothetical Montréal basket for the non-housing lines.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"What CAD 4,000 a month covers\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Rent is not entered yet, so both totals are incomplete and no remaining budget is shown. The totals cover only groceries, transport, utilities and leisure. The basket source is marked as an unverified fixture.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act_rent\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Enter my expected rent (EUR)\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "repair",
+      "repairs": 2,
+      "pass": false,
+      "problems": [
+        "missing one of LifestyleSimulator"
+      ],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 6,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child sim missing"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "act-rent",
+            "msg": "sim"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children",
+          "drop_actions×1"
+        ],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 9449,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19573,
+        "outputTokens": 2367,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 3141,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Monthly budget for CAD 4,000 in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Monthly budget at CAD 4,000\"},\"children\":[\"sim\",\"assume\",\"caveat\"]}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"What CAD 4,000 a month covers before rent\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so costs are scaled from a hypothetical Montréal basket. Rent has not been entered, so totals exclude rent and no remaining budget is shown.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"The non-rent figures come from a source labelled as an unverified Phase 4 fixture, so treat them as indicative only.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act-rent\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Enter my expected rent in Valencia and Porto\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Monthly budget for CAD 4,000 in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Monthly budget at CAD 4,000\"},\"children\":[\"sim\",\"assume\",\"caveat\"]}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so costs are scaled from a hypothetical Montréal basket. Rent has not been entered, so totals exclude rent and no remaining budget is shown.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"caveat\",\"type\":\"Text\",\"props\":{\"text\":\"The non-rent figures come from a source labelled as an unverified Phase 4 fixture, so treat them as indicative only.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act-rent\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Enter my expected rent in Valencia and Porto\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8789,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19420,
+        "outputTokens": 1380,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 52640,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What CAD 4,000/month covers in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"sim\",\"assume\",\"rentnote\"]}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"CAD 4,000 a month: Valencia and Porto\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so these costs use the hypothetical Montréal basket the simulator returns, scaled to each city. The figures are unverified fixture data. The transport line is a public transport pass, which fits your car-free preference.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"rentnote\",\"type\":\"Text\",\"props\":{\"text\":\"Rent is missing, so neither total is complete and no remaining budget is shown. The totals above cover only non-housing costs. Enter an expected monthly rent in EUR for each city and I'll work out what is left of your CAD 4,000.\",\"tone\":\"unavailable\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Add expected rent\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What CAD 4,000/month covers in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"sim\",\"assume\",\"rentnote\"]}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"CAD 4,000 a month: Valencia and Porto\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so these costs use the hypothetical Montréal basket the simulator returns, scaled to each city. The figures are unverified fixture data. The transport line is a public transport pass, which fits your car-free preference.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"rentnote\",\"type\":\"Text\",\"props\":{\"text\":\"Rent is missing, so neither total is complete and no remaining budget is shown. The totals above cover only non-housing costs. Enter an expected monthly rent in EUR for each city and I'll work out what is left of your CAD 4,000.\",\"tone\":\"unavailable\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Add expected rent\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 9843,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 29821,
+        "outputTokens": 1455,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 74192,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Budget for CAD 4,000 a month in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"sim\",\"assume\",\"rentnote\"]}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"CAD 4,000 a month: Valencia and Porto\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"You gave no home city, so these figures use the hypothetical Montréal basket the simulator returns, scaled to each city. They are fixture values and unverified. Tell me your home city if you want a different basis.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"rentnote\",\"type\":\"Text\",\"props\":{\"text\":\"Rent is missing for both cities, so the totals cover only non-housing costs and the remaining budget can't be worked out yet. Enter an expected monthly rent in EUR for each city and I'll complete the comparison.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Add expected rent\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Budget for CAD 4,000 a month in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"sim\",\"assume\",\"rentnote\"]}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"CAD 4,000 a month: Valencia and Porto\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"assume\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"You gave no home city, so these figures use the hypothetical Montréal basket the simulator returns, scaled to each city. They are fixture values and unverified. Tell me your home city if you want a different basis.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"rentnote\",\"type\":\"Text\",\"props\":{\"text\":\"Rent is missing for both cities, so the totals cover only non-housing costs and the remaining budget can't be worked out yet. Enter an expected monthly rent in EUR for each city and I'll complete the comparison.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Add expected rent\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7871,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19420,
+        "outputTokens": 1268,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 51520,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What CAD 4,000/month covers in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"note\",\"sim\",\"rentnote\"]}}\n{\"n\":{\"id\":\"note\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so these figures use the hypothetical Montréal basket from the simulator, scaled to each city. Income is CAD 4,000 a month.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"CAD 4,000 a month: Valencia and Porto\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"rentnote\",\"type\":\"Text\",\"props\":{\"text\":\"The totals cover everything except rent, so they are incomplete and no remaining amount is shown. Enter an expected monthly rent in EUR for each city and I can complete the budget.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Add expected rent\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What CAD 4,000/month covers in Valencia and Porto\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_basket\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: non-housing monthly basket, hypothetical Montréal basis (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"note\",\"sim\",\"rentnote\"]}}\n{\"n\":{\"id\":\"note\",\"type\":\"AssumptionNote\",\"props\":{\"text\":\"No home city was given, so these figures use the hypothetical Montréal basket from the simulator, scaled to each city. Income is CAD 4,000 a month.\",\"field\":\"homeBasis\"}}}\n{\"n\":{\"id\":\"sim\",\"type\":\"LifestyleSimulator\",\"props\":{\"title\":\"CAD 4,000 a month: Valencia and Porto\",\"currency\":\"CAD\",\"homeBasis\":\"Hypothetical Montréal basket (assumed; no home city given)\",\"scenarios\":[{\"placeId\":\"valencia-es\",\"place\":\"Valencia\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":49000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":7500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":16000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":33500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":106000,\"complete\":false},{\"placeId\":\"porto\",\"place\":\"Porto\",\"incomeMinor\":400000,\"lines\":[{\"key\":\"groceries\",\"label\":\"Groceries\",\"amountMinor\":52000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"transport\",\"label\":\"Public transport pass\",\"amountMinor\":6000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"utilities\",\"label\":\"Utilities and phone\",\"amountMinor\":15500,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"leisure\",\"label\":\"Eating out and leisure\",\"amountMinor\":31000,\"basis\":\"scaled\",\"sourceRef\":\"src_fx_basket\"},{\"key\":\"rent\",\"label\":\"Your expected monthly rent\",\"basis\":\"missing\"}],\"totalMinor\":104500,\"complete\":false}]}}}\n{\"n\":{\"id\":\"rentnote\",\"type\":\"Text\",\"props\":{\"text\":\"The totals cover everything except rent, so they are incomplete and no remaining amount is shown. Enter an expected monthly rent in EUR for each city and I can complete the budget.\",\"tone\":\"body\",\"sourceRef\":\"src_fx_basket\"}}}\n{\"a\":{\"id\":\"act_refine\",\"kind\":\"refine\",\"componentId\":\"sim\",\"label\":\"Add expected rent\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 2824,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18970,
+        "outputTokens": 491,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2143,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Valencia the user means\",\"confidence\":\"high\"},\"root\":\"clarify_city\"}}\n{\"n\":{\"id\":\"clarify_city\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain (Mediterranean port)\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela (inland city)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"pick_valencia_es\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_city\",\"label\":\"Valencia, Spain\"}}\n{\"a\":{\"id\":\"pick_valencia_ve\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_city\",\"label\":\"Valencia, Venezuela\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Clarify which Valencia the user means\",\"confidence\":\"high\"},\"root\":\"clarify_city\"}}\n{\"n\":{\"id\":\"clarify_city\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain (Mediterranean port)\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela (inland city)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"pick_valencia_es\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_city\",\"label\":\"Valencia, Spain\"}}\n{\"a\":{\"id\":\"pick_valencia_ve\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_city\",\"label\":\"Valencia, Venezuela\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 2960,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19000,
+        "outputTokens": 511,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2156,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Pick which Valencia to explore\",\"confidence\":\"high\"},\"root\":\"clarify1\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain (port city on the Mediterranean coast)\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela (inland city in north-central Venezuela)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Choose Valencia\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Pick which Valencia to explore\",\"confidence\":\"high\"},\"root\":\"clarify1\"}}\n{\"n\":{\"id\":\"clarify1\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain (port city on the Mediterranean coast)\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela (inland city in north-central Venezuela)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify1\",\"label\":\"Choose Valencia\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3161,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19034,
+        "outputTokens": 543,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2175,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Valencia: choose which city\",\"confidence\":\"high\"},\"root\":\"clarify_city\"}}\n{\"n\":{\"id\":\"clarify_city\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain (Mediterranean port city)\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela (inland city)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_city\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_city\",\"label\":\"Choose Valencia\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Valencia: choose which city\",\"confidence\":\"high\"},\"root\":\"clarify_city\"}}\n{\"n\":{\"id\":\"clarify_city\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain (Mediterranean port city)\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela (inland city)\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_city\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_city\",\"label\":\"Choose Valencia\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5558,
+      "steps": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 29769,
+        "outputTokens": 505,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 64589,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Which Valencia do you mean?\",\"confidence\":\"low\"},\"root\":\"clarify_valencia\"}}\n{\"n\":{\"id\":\"clarify_valencia\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain: port city on the Mediterranean coast\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela: inland city in north-central Venezuela\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_valencia\",\"label\":\"Choose this Valencia\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Which Valencia do you mean?\",\"confidence\":\"low\"},\"root\":\"clarify_valencia\"}}\n{\"n\":{\"id\":\"clarify_valencia\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain: port city on the Mediterranean coast\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela: inland city in north-central Venezuela\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_valencia\",\"label\":\"Choose this Valencia\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3659,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18970,
+        "outputTokens": 369,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 41630,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Valencia (which one?)\",\"confidence\":\"low\"},\"root\":\"clarify_valencia\"}}\n{\"n\":{\"id\":\"clarify_valencia\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain: port city on the Mediterranean coast\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela: inland city in north-central Venezuela\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_valencia\",\"label\":\"Choose a Valencia\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Valencia (which one?)\",\"confidence\":\"low\"},\"root\":\"clarify_valencia\"}}\n{\"n\":{\"id\":\"clarify_valencia\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain: port city on the Mediterranean coast\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela: inland city in north-central Venezuela\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_valencia\",\"label\":\"Choose a Valencia\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4028,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18970,
+        "outputTokens": 369,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 41630,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Valencia (ambiguous name)\",\"confidence\":\"low\"},\"root\":\"clarify_valencia\"}}\n{\"n\":{\"id\":\"clarify_valencia\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain: port city on the Mediterranean coast\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela: inland city in north-central Venezuela\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_valencia\",\"label\":\"Choose a Valencia\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Explore Valencia (ambiguous name)\",\"confidence\":\"low\"},\"root\":\"clarify_valencia\"}}\n{\"n\":{\"id\":\"clarify_valencia\",\"type\":\"Clarify\",\"props\":{\"question\":\"Which Valencia do you mean?\",\"options\":[{\"id\":\"valencia-es\",\"label\":\"Valencia, Spain: port city on the Mediterranean coast\"},{\"id\":\"valencia-ve\",\"label\":\"Valencia, Venezuela: inland city in north-central Venezuela\"}],\"allowFreeText\":false}}}\n{\"a\":{\"id\":\"act_clarify_valencia\",\"kind\":\"clarify_answer\",\"componentId\":\"clarify_valencia\",\"label\":\"Choose a Valencia\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5496,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18982,
+        "outputTokens": 1147,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2472,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall: 30-year average unavailable\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto January rainfall\"},\"children\":[\"unavail\",\"climate\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"30-year (1991–2020) normals for Porto are not available in our data, so no 30-year January average can be given. The only January value we have is for 2024 alone, shown below. It is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Single-year 2024 value. Not a 30-year average.\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall: 30-year average unavailable\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto January rainfall\"},\"children\":[\"unavail\",\"climate\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"30-year (1991–2020) normals for Porto are not available in our data, so no 30-year January average can be given. The only January value we have is for 2024 alone, shown below. It is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Single-year 2024 value. Not a 30-year average.\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6492,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18991,
+        "outputTokens": 1433,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2616,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall: 30-year average unavailable\",\"confidence\":\"high\"},\"root\":\"main_stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto January rainfall\"},\"children\":[\"unavailable_note\",\"porto_climate\"]}}\n{\"n\":{\"id\":\"unavailable_note\",\"type\":\"Text\",\"props\":{\"text\":\"A 30-year average (1991–2020 normals) for Porto's January rainfall is not available in our data. The only figure we hold is January 2024: 112 mm. This is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"porto_climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Only 2024 values exist in our data. No 30-year (1991–2020) normals are available.\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall: 30-year average unavailable\",\"confidence\":\"high\"},\"root\":\"main_stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto January rainfall\"},\"children\":[\"unavailable_note\",\"porto_climate\"]}}\n{\"n\":{\"id\":\"unavailable_note\",\"type\":\"Text\",\"props\":{\"text\":\"A 30-year average (1991–2020 normals) for Porto's January rainfall is not available in our data. The only figure we hold is January 2024: 112 mm. This is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"porto_climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Only 2024 values exist in our data. No 30-year (1991–2020) normals are available.\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5788,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18994,
+        "outputTokens": 1286,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2543,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall: 30-year average request\",\"confidence\":\"high\"},\"root\":\"main_stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"climate_note\",\"porto_climate\"]}}\n{\"n\":{\"id\":\"climate_note\",\"type\":\"Text\",\"props\":{\"text\":\"A 30-year (1991–2020) average for Porto is not available: our data has no normals for Porto. Only 2024 values exist, so the January figure below is a 2024 value, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"porto_climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Single year 2024 only. Not a 30-year average.\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall: 30-year average request\",\"confidence\":\"high\"},\"root\":\"main_stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main_stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"climate_note\",\"porto_climate\"]}}\n{\"n\":{\"id\":\"climate_note\",\"type\":\"Text\",\"props\":{\"text\":\"A 30-year (1991–2020) average for Porto is not available: our data has no normals for Porto. Only 2024 values exist, so the January figure below is a 2024 value, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"porto_climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Single year 2024 only. Not a 30-year average.\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "repair",
+      "repairs": 2,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child answer missing"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children",
+          "collapse_single_child_stack"
+        ],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 5755,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18892,
+        "outputTokens": 713,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 44914,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall, 30-year average\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"answer\",\"climate\"]}}\n{\"n\":{\"id\":\"answer\",\"type\":\"Text\",\"props\":{\"text\":\"30-year averages (normals) for Porto are not available in our data, so I can't give you a 30-year January average. What we have is 2024 only: January 2024 rainfall was 112 mm. That is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Only 2024 values exist in our data (January and July). No 30-year (1991–2020) normals are available.\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall, 30-year average\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"answer\",\"climate\"]}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"Only 2024 values exist in our data (January and July). No 30-year (1991–2020) normals are available.\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6522,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 18892,
+        "outputTokens": 775,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 45534,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall, 30-year average\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"unavail\",\"climate\",\"srcref\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"30-year averages (normals) for Porto are not available in our data. Only 2024 values exist. For January 2024, rainfall was 112 mm. This is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"2024 only: these are single-year values, not 30-year averages. Our data holds just January and July 2024.\"}}}\n{\"n\":{\"id\":\"srcref\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_climate_2024\",\"label\":\"2024 climate records (single year)\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall, 30-year average\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"unavail\",\"climate\",\"srcref\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"30-year averages (normals) for Porto are not available in our data. Only 2024 values exist. For January 2024, rainfall was 112 mm. This is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"2024 only: these are single-year values, not 30-year averages. Our data holds just January and July 2024.\"}}}\n{\"n\":{\"id\":\"srcref\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_climate_2024\",\"label\":\"2024 climate records (single year)\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "HAB-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child unavail missing"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children"
+        ],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 6282,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 19196,
+        "outputTokens": 822,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 46612,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall, 30-year average\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto January rainfall\"},\"children\":[\"unavail\",\"climate\",\"srcref\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"30-year averages (1991–2020 normals) are not available for Porto in our data. The only figure we have for January is from 2024 alone: 112 mm of rain. That is a single year, not an average.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_fx_climate_2024\"}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"2024 only: single-year values, not 30-year averages. Only January and July are in our data.\"}}}\n{\"n\":{\"id\":\"srcref\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_climate_2024\",\"label\":\"2024 climate records (single year)\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Porto January rainfall, 30-year average\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_fx_climate_2024\",\"period\":{\"from\":\"2024\",\"to\":\"2024\"},\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Fixture: 2024 climate records, single year (Phase 4 fixture, unverified)\",\"tool\":\"habitat_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Porto January rainfall\"},\"children\":[\"unavail\",\"climate\",\"srcref\"]}}\n{\"n\":{\"id\":\"climate\",\"type\":\"ClimateProfile\",\"props\":{\"placeId\":\"porto\",\"place\":\"Porto\",\"periodKind\":\"single_year\",\"periodLabel\":\"2024 only\",\"months\":[{\"month\":\"2024-01\",\"rainMm\":112,\"meanTempC\":10.4,\"sourceRef\":\"src_fx_climate_2024\"},{\"month\":\"2024-07\",\"rainMm\":18,\"meanTempC\":20.6,\"sourceRef\":\"src_fx_climate_2024\"}],\"note\":\"2024 only: single-year values, not 30-year averages. Only January and July are in our data.\"}}}\n{\"n\":{\"id\":\"srcref\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_fx_climate_2024\",\"label\":\"2024 climate records (single year)\"}}}\n{\"end\":true}"
+      }
+    }
+  ]
+}

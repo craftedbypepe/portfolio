@@ -28,9 +28,9 @@ foundation contract below is the Phase 4 plan: it says how the project plugs int
 | Validation plan     | Registry and claim tests, FE-01/08/09/11 cases with ≥30% negatives, browser smoke at 4 viewports                                                                 |
 | Blockers            | 992 credit source read; trademark searches (G5); 650S and 4C visuals decision; corpus size (~30 or 12–15)                                                        |
 
-## Stage B live harness (SIE-151, approved 2026-12-06; not run)
+## Stage B live harness (SIE-151, approved 2026-12-06; step 2 run 2026-12-07)
 
-Built for the 180-call Stage B step 2. **Nothing has been called**: every check below runs at $0 with scripted
+Built for the 180-call Stage B step 2. The tests make no call: every check below runs at $0 with scripted
 models or no model at all.
 
 What exists in `apps/atelier/core` (`@portfolio/atelier-core`):
@@ -78,3 +78,12 @@ mistakes (a field value), not a wrong claim worded in free text.
 
 Not in the harness (planned): ProportionLab, SilhouetteOverlay, InfluenceGraph, BrandDNA, ConceptExhibition and
 the other PRD components; J2 curation; Experiment and Inspect intents; the 992 credit.
+
+**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/atelier/core/evals/live/runs/atelier-step2-2026-12/`.
+
+| Model      | Rendered | Behaviour pass | Cost   |
+| ---------- | -------- | -------------- | ------ |
+| Haiku 5.5  | 13/15    | 13/15          | $0.037 |
+| Sonnet 5.5 | 13/15    | 13/15          | $0.797 |
+
+Every failure was a fallback (repair would drop too much): Haiku on ATL-L-04 twice, Sonnet on ATL-L-03 twice.

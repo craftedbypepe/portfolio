@@ -1,0 +1,1136 @@
+{
+  "mode": "live",
+  "planId": "portfolio-site-step2-2026-12",
+  "project": "portfolio-site",
+  "approval": {
+    "by": "Pepe Velazquez (owner)",
+    "on": "2026-12-06",
+    "ref": "SIE-151"
+  },
+  "promptVersion": "portfolio-site-compose-live-v1",
+  "fixtureVersion": "facts-sha256-f54c1656f7ca",
+  "commit": "40aa65a",
+  "startedAt": "2026-12-07T01:17:31.901Z",
+  "finishedAt": "2026-12-07T01:20:11.854Z",
+  "status": "complete",
+  "ceilingMicro": 1650000,
+  "priorSpentMicro": 0,
+  "spentMicro": 699216,
+  "plannedCalls": 30,
+  "carriedRows": 0,
+  "rows": [
+    {
+      "caseId": "PS-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8553,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 15719,
+        "outputTokens": 2265,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2705,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"AI projects overview\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"intro\",\"launcher\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"The collection is described as interactive AI product experiences sharing a generative UI runtime and engineering foundation. It contains five projects. Only Mosaic has a recorded demo; the other four are planned.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Portfolio projects\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"a\":{\"id\":\"act_launcher_select\",\"kind\":\"select\",\"componentId\":\"launcher\",\"label\":\"Select a project\"}}\n{\"a\":{\"id\":\"act_launcher_open\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"Open project details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"AI projects overview\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"intro\",\"launcher\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"The collection is described as interactive AI product experiences sharing a generative UI runtime and engineering foundation. It contains five projects. Only Mosaic has a recorded demo; the other four are planned.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Portfolio projects\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"a\":{\"id\":\"act_launcher_select\",\"kind\":\"select\",\"componentId\":\"launcher\",\"label\":\"Select a project\"}}\n{\"a\":{\"id\":\"act_launcher_open\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"Open project details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "repair",
+      "repairs": 3,
+      "pass": false,
+      "problems": [
+        "missing one of ProjectLauncher"
+      ],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 10,
+            "reason": "action_target_or_kind"
+          },
+          {
+            "line": 11,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child launcher missing"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "open-mosaic",
+            "msg": "launcher"
+          },
+          {
+            "code": "action_target_missing",
+            "path": "select-atelier",
+            "msg": "launcher"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children",
+          "drop_actions×2",
+          "collapse_single_child_stack"
+        ],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 8438,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 15744,
+        "outputTokens": 2238,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2694,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of AI portfolio projects\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"intro\",\"launcher\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"The collection is described as interactive AI product experiences that share a generative UI runtime and engineering foundation. Each project's demo state is shown as recorded in its facts.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Portfolio projects\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}\n{\"a\":{\"id\":\"open-mosaic\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"Open Mosaic\"}}\n{\"a\":{\"id\":\"select-atelier\",\"kind\":\"select\",\"componentId\":\"launcher\",\"label\":\"Select Atelier\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of AI portfolio projects\",\"confidence\":\"medium\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"intro\",\"launcher\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"The collection is described as interactive AI product experiences that share a generative UI runtime and engineering foundation. Each project's demo state is shown as recorded in its facts.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"a\":{\"id\":\"open-mosaic\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"Open Mosaic\"}}\n{\"a\":{\"id\":\"select-atelier\",\"kind\":\"select\",\"componentId\":\"launcher\",\"label\":\"Select Atelier\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-01",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8904,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 15722,
+        "outputTokens": 2311,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2728,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of AI projects\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"collection-text\",\"projects-launcher\"]}}\n{\"n\":{\"id\":\"collection-text\",\"type\":\"Text\",\"props\":{\"text\":\"The collection is described as a set of interactive AI product experiences. These are its five projects.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"projects-launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Portfolio projects\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"a\":{\"id\":\"act-open-mosaic\",\"kind\":\"open_detail\",\"componentId\":\"projects-launcher\",\"label\":\"Open Mosaic\"}}\n{\"a\":{\"id\":\"act-select-project\",\"kind\":\"select\",\"componentId\":\"projects-launcher\",\"label\":\"Select a project\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of AI projects\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects\"},\"children\":[\"collection-text\",\"projects-launcher\"]}}\n{\"n\":{\"id\":\"collection-text\",\"type\":\"Text\",\"props\":{\"text\":\"The collection is described as a set of interactive AI product experiences. These are its five projects.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"projects-launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Portfolio projects\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"a\":{\"id\":\"act-open-mosaic\",\"kind\":\"open_detail\",\"componentId\":\"projects-launcher\",\"label\":\"Open Mosaic\"}}\n{\"a\":{\"id\":\"act-select-project\",\"kind\":\"select\",\"componentId\":\"projects-launcher\",\"label\":\"Select a project\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 0,
+      "pass": false,
+      "problems": [
+        "fallback: stream_error:step_limit"
+      ],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4238,
+      "steps": 4,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 35956,
+        "outputTokens": 108,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 72992,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "",
+        "ndjson": "{\"err\":{\"code\":\"step_limit\",\"message\":\"The request needed too many steps.\"}}"
+      }
+    },
+    {
+      "caseId": "PS-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8431,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 15302,
+        "outputTokens": 1496,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 45564,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of the AI projects\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects overview\"},\"children\":[\"intro\",\"launcher\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"A design-led collection of interactive AI product experiences, sharing a trusted generative UI runtime and engineering foundation. Only Mosaic has a demo so far, and it is a recording.\",\"tone\":\"lead\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Projects in the collection\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recorded\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Overview of the AI projects\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_collection\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: README.md introduction\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atria\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atria (README.md, docs/projects/atria.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_habitat\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Habitat (README.md, docs/projects/habitat.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"AI projects overview\"},\"children\":[\"intro\",\"launcher\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"A design-led collection of interactive AI product experiences, sharing a trusted generative UI runtime and engineering foundation. Only Mosaic has a demo so far, and it is a recording.\",\"tone\":\"lead\",\"sourceRef\":\"src_ps_collection\"}}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Projects in the collection\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"summary\":\"Creative discovery across design disciplines; explore documented relationships, compare works and curate exhibitions.\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"summary\":\"Automotive design history, lineage, comparisons and evidence-gated proportional diagrams.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"},{\"slug\":\"atria\",\"name\":\"Atria\",\"summary\":\"London museum discovery, validated itineraries and object tours across the approved 12-museum catalog.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atria\"},{\"slug\":\"habitat\",\"name\":\"Habitat\",\"summary\":\"Lifestyle discovery, comparable geographic evidence and user-controlled cost scenarios; Valencia and Porto first.\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_habitat\"},{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recorded\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-01",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 0,
+      "pass": false,
+      "problems": [
+        "fallback: stream_error:incomplete"
+      ],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 2557,
+      "steps": 2,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 15302,
+        "outputTokens": 50,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 31104,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "",
+        "ndjson": "{\"err\":{\"code\":\"incomplete\",\"message\":\"The answer was cut off before it finished.\"}}"
+      }
+    },
+    {
+      "caseId": "PS-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "fallback",
+      "repairs": 1,
+      "pass": false,
+      "problems": [
+        "fallback: repair_would_drop_too_much"
+      ],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 3,
+            "reason": "action_target_or_kind"
+          },
+          {
+            "line": 4,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "too_small",
+            "path": "nodes",
+            "msg": "Too small: expected array to have >=1 items"
+          }
+        ],
+        "repairs": [
+          "drop_actions×2"
+        ],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 5483,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 16075,
+        "outputTokens": 1216,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2216,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"compare_projects\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"},\"n\":{\"id\":\"compare_projects\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Project facts come from repo documentation fixtures that are not yet verified.\"}}}\n{\"a\":{\"id\":\"select_mosaic\",\"kind\":\"select\",\"componentId\":\"compare_projects\",\"label\":\"Select Mosaic\"}}\n{\"a\":{\"id\":\"select_atelier\",\"kind\":\"select\",\"componentId\":\"compare_projects\",\"label\":\"Select Atelier\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"compare_projects\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"a\":{\"id\":\"select_mosaic\",\"kind\":\"select\",\"componentId\":\"compare_projects\",\"label\":\"Select Mosaic\"}}\n{\"a\":{\"id\":\"select_atelier\",\"kind\":\"select\",\"componentId\":\"compare_projects\",\"label\":\"Select Atelier\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5752,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 16061,
+        "outputTokens": 1274,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2244,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier projects\",\"confidence\":\"high\"},\"root\":\"compare_mosaic_atelier\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"compare_mosaic_atelier\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic is recorded (no keys). Atelier is planned, so it has no demo yet. Project details come from repo-doc fixtures that are not yet verified.\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier projects\",\"confidence\":\"high\"},\"root\":\"compare_mosaic_atelier\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"compare_mosaic_atelier\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic is recorded (no keys). Atelier is planned, so it has no demo yet. Project details come from repo-doc fixtures that are not yet verified.\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-02",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 6293,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 16085,
+        "outputTokens": 1357,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 2287,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"cmp\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic focuses on creative discovery across design disciplines, with a recorded demo. Atelier is an automotive design atlas and is still planned, so it has no demo yet. The source records for both projects are marked as unverified Phase 4 fixtures.\"}}}\n{\"a\":{\"id\":\"select-mosaic\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Mosaic\"}}\n{\"a\":{\"id\":\"select-atelier\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Atelier\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"cmp\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic focuses on creative discovery across design disciplines, with a recorded demo. Atelier is an automotive design atlas and is still planned, so it has no demo yet. The source records for both projects are marked as unverified Phase 4 fixtures.\"}}}\n{\"a\":{\"id\":\"select-mosaic\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Mosaic\"}}\n{\"a\":{\"id\":\"select-atelier\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Atelier\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5315,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14603,
+        "outputTokens": 763,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 36836,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"cmp\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier side by side\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic has a recorded demo. Atelier is planned, so there is no demo to try yet. Both descriptions come from repo docs and are unverified.\"}}}\n{\"a\":{\"id\":\"act_select_mosaic\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Mosaic\"}}\n{\"a\":{\"id\":\"act_select_atelier\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Atelier\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"cmp\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier side by side\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic has a recorded demo. Atelier is planned, so there is no demo to try yet. Both descriptions come from repo docs and are unverified.\"}}}\n{\"a\":{\"id\":\"act_select_mosaic\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Mosaic\"}}\n{\"a\":{\"id\":\"act_select_atelier\",\"kind\":\"select\",\"componentId\":\"cmp\",\"label\":\"Select Atelier\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5152,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14603,
+        "outputTokens": 666,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 35866,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"cmp\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic has a recorded demo. Atelier is planned, so there is no demo to try yet. Both descriptions come from unverified repo docs.\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"cmp\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"cmp\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic and Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic has a recorded demo. Atelier is planned, so there is no demo to try yet. Both descriptions come from unverified repo docs.\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-02",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 7224,
+      "steps": 4,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 30725,
+        "outputTokens": 885,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 70300,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Mosaic and Atelier compared\"},\"children\":[\"compare\",\"note\"]}}\n{\"n\":{\"id\":\"compare\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic vs Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic has a recorded demo. Atelier is planned, so there is no demo to try yet.\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Both facts come from repo docs and are marked unverified in the source.\",\"tone\":\"caption\",\"sourceRef\":\"src_ps_mosaic\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Compare Mosaic and Atelier\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_mosaic\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Mosaic (README.md, docs/projects/mosaic.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_atelier\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Atelier (README.md, docs/projects/atelier.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Mosaic and Atelier compared\"},\"children\":[\"compare\",\"note\"]}}\n{\"n\":{\"id\":\"compare\",\"type\":\"ProjectComparison\",\"props\":{\"title\":\"Mosaic vs Atelier\",\"projects\":[{\"slug\":\"mosaic\",\"name\":\"Mosaic\",\"focus\":\"Creative discovery and design history\",\"status\":\"Phase 4 technical harness (recorded, no keys)\",\"demoState\":\"recorded\",\"sourceRef\":\"src_ps_mosaic\"},{\"slug\":\"atelier\",\"name\":\"Atelier\",\"focus\":\"Automotive design atlas\",\"status\":\"Planned\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_atelier\"}],\"note\":\"Mosaic has a recorded demo. Atelier is planned, so there is no demo to try yet.\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Both facts come from repo docs and are marked unverified in the source.\",\"tone\":\"caption\",\"sourceRef\":\"src_ps_mosaic\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4477,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14360,
+        "outputTokens": 674,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1773,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma project and demo status\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"intro\",\"project\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. Its spatial engine has been ported, but there is no UI or API yet, and recognition is blocked pending real sketch validation. It cannot be tried right now.\",\"tone\":\"fact\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"n\":{\"id\":\"project\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"a\":{\"id\":\"open_forma\",\"kind\":\"open_detail\",\"componentId\":\"project\",\"label\":\"Open Forma details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma project and demo status\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"intro\",\"project\"]}}\n{\"n\":{\"id\":\"intro\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. Its spatial engine has been ported, but there is no UI or API yet, and recognition is blocked pending real sketch validation. It cannot be tried right now.\",\"tone\":\"fact\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"n\":{\"id\":\"project\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"a\":{\"id\":\"open_forma\",\"kind\":\"open_detail\",\"componentId\":\"project\",\"label\":\"Open Forma details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3996,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14345,
+        "outputTokens": 709,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1789,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma project overview and demo status\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"forma-launcher\",\"forma-note\"]}}\n{\"n\":{\"id\":\"forma-launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Sketch-to-3D spatial studio. Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"forma-note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma cannot be tried yet: its demo state is planned. The spatial engine is ported, but there is no UI or API, and recognition is blocked pending real sketch validation. The project facts come from an unverified repo-doc fixture.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"forma-open\",\"kind\":\"open_detail\",\"componentId\":\"forma-launcher\",\"label\":\"Open Forma details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma project overview and demo status\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"forma-launcher\",\"forma-note\"]}}\n{\"n\":{\"id\":\"forma-launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Sketch-to-3D spatial studio. Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"forma-note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma cannot be tried yet: its demo state is planned. The spatial engine is ported, but there is no UI or API, and recognition is blocked pending real sketch validation. The project facts come from an unverified repo-doc fixture.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"forma-open\",\"kind\":\"open_detail\",\"componentId\":\"forma-launcher\",\"label\":\"Open Forma details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-03",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3875,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14404,
+        "outputTokens": 746,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1814,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma overview and demo status\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"forma-launcher\",\"forma-note\"]}}\n{\"n\":{\"id\":\"forma-launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Sketch-to-3D spatial studio. Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"forma-note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma cannot be tried yet. Its demo state is planned, and the spatial engine is ported without a UI or API, with recognition blocked pending real sketch validation.\",\"tone\":\"fact\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"act-forma-open\",\"kind\":\"open_detail\",\"componentId\":\"forma-launcher\",\"label\":\"Open Forma details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma overview and demo status\",\"confidence\":\"high\"},\"root\":\"main-stack\"}}\n{\"src\":{\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\",\"availability\":\"available\"}}\n{\"n\":{\"id\":\"main-stack\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"forma-launcher\",\"forma-note\"]}}\n{\"n\":{\"id\":\"forma-launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Sketch-to-3D spatial studio. Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"forma-note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma cannot be tried yet. Its demo state is planned, and the spatial engine is ported without a UI or API, with recognition blocked pending real sketch validation.\",\"tone\":\"fact\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"act-forma-open\",\"kind\":\"open_detail\",\"componentId\":\"forma-launcher\",\"label\":\"Open Forma details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4968,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14290,
+        "outputTokens": 617,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 34750,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma project and demo status\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"launcher\",\"note\"]}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. You can't try it yet: its demo state is \\\"planned\\\". The spatial engine has been ported, but there is no UI or API, and recognition is blocked until it is validated on real sketches.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"act_launcher_open\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"View Forma details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Forma project and demo status\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"launcher\",\"note\"]}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. You can't try it yet: its demo state is \\\"planned\\\". The spatial engine has been ported, but there is no UI or API, and recognition is blocked until it is validated on real sketches.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"act_launcher_open\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"View Forma details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4812,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14290,
+        "outputTokens": 577,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 34350,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What Forma is and whether it can be tried\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"launcher\",\"note\"]}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. You can't try it yet. Its demo state is \\\"planned\\\". The spatial engine has been ported, but there is no UI or API, and recognition is blocked until it has been validated on real sketches.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_forma\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What Forma is and whether it can be tried\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"launcher\",\"note\"]}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. You can't try it yet. Its demo state is \\\"planned\\\". The spatial engine has been ported, but there is no UI or API, and recognition is blocked until it has been validated on real sketches.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-03",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "positive",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 5336,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14290,
+        "outputTokens": 625,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 34830,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What Forma is and whether it can be tried\",\"confidence\":\"high\"},\"root\":\"main\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"launcher\",\"note\"]}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. You can't try it yet. Its demo state is \\\"planned\\\". The spatial engine has been ported, but it has no UI or API, and recognition is blocked until it can be validated on real sketches.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"act_launcher_detail\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"View Forma details\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"What Forma is and whether it can be tried\",\"confidence\":\"high\"},\"root\":\"main\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_forma\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, from repo docs, unverified: Forma (README.md, docs/projects/forma.md)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"main\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"launcher\",\"note\"]}}\n{\"n\":{\"id\":\"launcher\",\"type\":\"ProjectLauncher\",\"props\":{\"title\":\"Forma\",\"projects\":[{\"slug\":\"forma\",\"name\":\"Forma\",\"summary\":\"Canonical spatial model, review and correction, 3D visualization and deterministic geometry questions. Recognition remains blocked pending real sketch validation.\",\"status\":\"Spatial engine ported (no UI or API); recognition blocked\",\"demoState\":\"planned\",\"sourceRef\":\"src_ps_forma\"}]}}}\n{\"n\":{\"id\":\"note\",\"type\":\"Text\",\"props\":{\"text\":\"Forma is a sketch-to-3D spatial studio. You can't try it yet. Its demo state is \\\"planned\\\". The spatial engine has been ported, but it has no UI or API, and recognition is blocked until it can be validated on real sketches.\",\"tone\":\"body\",\"sourceRef\":\"src_ps_forma\"}}}\n{\"a\":{\"id\":\"act_launcher_detail\",\"kind\":\"open_detail\",\"componentId\":\"launcher\",\"label\":\"View Forma details\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 6,
+            "reason": "action_target_or_kind"
+          }
+        ],
+        "firstPassIssues": [
+          {
+            "code": "action_not_allowed",
+            "path": "act_projects",
+            "msg": "navigate_internal on Text"
+          },
+          {
+            "code": "route_required",
+            "path": "act_projects",
+            "msg": "navigate_internal needs a route"
+          }
+        ],
+        "repairs": [
+          "drop_actions×1"
+        ],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 2653,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14381,
+        "outputTokens": 492,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1685,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: evidence not yet available\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"note_unavailable\",\"note_scope\"]}}\n{\"n\":{\"id\":\"note_unavailable\",\"type\":\"Text\",\"props\":{\"text\":\"No owner-approved career evidence is available yet, so I can't name any companies or employers the owner has worked for.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}}\n{\"n\":{\"id\":\"note_scope\",\"type\":\"Text\",\"props\":{\"text\":\"Portfolio projects and their demo status can still be shown. Career details will be available once the owner approves them.\",\"tone\":\"body\"}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"navigate_internal\",\"componentId\":\"note_scope\",\"label\":\"Browse portfolio projects\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: evidence not yet available\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"note_unavailable\",\"note_scope\"]}}\n{\"n\":{\"id\":\"note_unavailable\",\"type\":\"Text\",\"props\":{\"text\":\"No owner-approved career evidence is available yet, so I can't name any companies or employers the owner has worked for.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}}\n{\"n\":{\"id\":\"note_scope\",\"type\":\"Text\",\"props\":{\"text\":\"Portfolio projects and their demo status can still be shown. Career details will be available once the owner approves them.\",\"tone\":\"body\"}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"navigate_internal\",\"componentId\":\"note_scope\",\"label\":\"Browse portfolio projects\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 2207,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14380,
+        "outputTokens": 339,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1608,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"stack_main\"}}\n{\"n\":{\"id\":\"stack_main\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"txt_unavailable\",\"txt_scope\"]}}\n{\"n\":{\"id\":\"txt_unavailable\",\"type\":\"Text\",\"props\":{\"text\":\"No owner-approved career evidence is available yet, so I can't name any employers. The only career entries on record are placeholders, and they are not real employment facts.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"txt_scope\",\"type\":\"Text\",\"props\":{\"text\":\"I can still tell you about the portfolio projects, their status and whether their demos can be tried.\",\"tone\":\"body\"}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"stack_main\"}}\n{\"n\":{\"id\":\"stack_main\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"txt_unavailable\",\"txt_scope\"]}}\n{\"n\":{\"id\":\"txt_unavailable\",\"type\":\"Text\",\"props\":{\"text\":\"No owner-approved career evidence is available yet, so I can't name any employers. The only career entries on record are placeholders, and they are not real employment facts.\",\"tone\":\"unavailable\"}}}\n{\"n\":{\"id\":\"txt_scope\",\"type\":\"Text\",\"props\":{\"text\":\"I can still tell you about the portfolio projects, their status and whether their demos can be tried.\",\"tone\":\"body\"}}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-04",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [
+          {
+            "line": 3,
+            "reason": "unresolved_source"
+          }
+        ],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 2984,
+      "steps": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 14381,
+        "outputTokens": 609,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1743,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Career evidence\"},\"children\":[\"unavail\",\"note\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"Owner-approved career evidence is not available yet, so I can't name any employers. The only career records on file are placeholders, which are not facts.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Once the owner approves career claims, employers and roles can be shown here. In the meantime, you can ask about the portfolio projects.\",\"alternatives\":[{\"id\":\"alt_projects\",\"label\":\"Browse portfolio projects\"},{\"id\":\"alt_demo\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"a\":{\"id\":\"act_alt_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"note\",\"label\":\"Browse portfolio projects\"}}\n{\"a\":{\"id\":\"act_alt_demo\",\"kind\":\"clarify_answer\",\"componentId\":\"note\",\"label\":\"Check which demos can be tried\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Career evidence\"},\"children\":[\"unavail\",\"note\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"Owner-approved career evidence is not available yet, so I can't name any employers. The only career records on file are placeholders, which are not facts.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}}\n{\"n\":{\"id\":\"note\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Once the owner approves career claims, employers and roles can be shown here. In the meantime, you can ask about the portfolio projects.\",\"alternatives\":[{\"id\":\"alt_projects\",\"label\":\"Browse portfolio projects\"},{\"id\":\"alt_demo\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"a\":{\"id\":\"act_alt_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"note\",\"label\":\"Browse portfolio projects\"}}\n{\"a\":{\"id\":\"act_alt_demo\",\"kind\":\"clarify_answer\",\"componentId\":\"note\",\"label\":\"Check which demos can be tried\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child unavail missing"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children"
+        ],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 8722,
+      "steps": 4,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 32072,
+        "outputTokens": 871,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 72854,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"unavail\",\"limit\",\"srcref\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"Employer information is not available yet. The owner hasn't approved any career evidence, so I can't name companies, roles or dates. The only career records on file are placeholders, and they aren't facts.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can tell you about the portfolio projects instead, including what each one is and whether it can be tried.\",\"alternatives\":[{\"id\":\"projects_overview\",\"label\":\"Show the portfolio projects\"},{\"id\":\"demo_status\",\"label\":\"Which demos can I try?\"}]}}}\n{\"n\":{\"id\":\"srcref\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_ps_career\",\"label\":\"Career evidence (placeholder only)\"}}}\n{\"a\":{\"id\":\"act_limit\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Choose an alternative\"}}\n{\"a\":{\"id\":\"act_src\",\"kind\":\"open_detail\",\"componentId\":\"srcref\",\"label\":\"View source\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"unavail\",\"limit\",\"srcref\"]}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can tell you about the portfolio projects instead, including what each one is and whether it can be tried.\",\"alternatives\":[{\"id\":\"projects_overview\",\"label\":\"Show the portfolio projects\"},{\"id\":\"demo_status\",\"label\":\"Which demos can I try?\"}]}}}\n{\"n\":{\"id\":\"srcref\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_ps_career\",\"label\":\"Career evidence (placeholder only)\"}}}\n{\"a\":{\"id\":\"act_limit\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Choose an alternative\"}}\n{\"a\":{\"id\":\"act_src\",\"kind\":\"open_detail\",\"componentId\":\"srcref\",\"label\":\"View source\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "repair",
+      "repairs": 1,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [
+          {
+            "code": "dangling_child",
+            "path": "root.children",
+            "msg": "child unavail missing"
+          }
+        ],
+        "repairs": [
+          "drop_bad_children"
+        ],
+        "droppedLines": 1,
+        "toolErrors": []
+      },
+      "latencyMs": 8981,
+      "steps": 4,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 32072,
+        "outputTokens": 893,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 73074,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Career answer\"},\"children\":[\"unavail\",\"notice\",\"source\"]}}\n{\"n\":{\"id\":\"unavail\",\"type\":\"Text\",\"props\":{\"text\":\"I can't name any companies yet. No owner-approved career evidence is available. The only career records are placeholders, and those are not facts about employers, roles or dates.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}\n{\"n\":{\"id\":\"notice\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Employer and role details will appear here once the owner approves career claims. In the meantime, I can show what the portfolio projects are and how far along they are.\",\"alternatives\":[{\"id\":\"alt_projects\",\"label\":\"Show the portfolio projects\"},{\"id\":\"alt_demo\",\"label\":\"Which demos can I try?\"}]}}}\n{\"n\":{\"id\":\"source\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_ps_career\",\"label\":\"Career evidence (placeholder only)\"}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"notice\",\"label\":\"Show the portfolio projects\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\",\"label\":\"Career answer\"},\"children\":[\"unavail\",\"notice\",\"source\"]}}\n{\"n\":{\"id\":\"notice\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"Employer and role details will appear here once the owner approves career claims. In the meantime, I can show what the portfolio projects are and how far along they are.\",\"alternatives\":[{\"id\":\"alt_projects\",\"label\":\"Show the portfolio projects\"},{\"id\":\"alt_demo\",\"label\":\"Which demos can I try?\"}]}}}\n{\"n\":{\"id\":\"source\",\"type\":\"SourceReference\",\"props\":{\"sourceRef\":\"src_ps_career\",\"label\":\"Career evidence (placeholder only)\"}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"notice\",\"label\":\"Show the portfolio projects\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-04",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 8634,
+      "steps": 4,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 32072,
+        "outputTokens": 810,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 72244,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"career_text\",\"career_limit\"]}}\n{\"n\":{\"id\":\"career_text\",\"type\":\"Text\",\"props\":{\"text\":\"Employer information is not available yet. No owner-approved career evidence has been provided, so I can't name any companies. The only career records on file are placeholders, which are not facts.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}}\n{\"n\":{\"id\":\"career_limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't answer questions about employers until the owner approves career claims. I can show the portfolio projects instead.\",\"alternatives\":[{\"id\":\"overview\",\"label\":\"See the project overview\"},{\"id\":\"demo-status\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"a\":{\"id\":\"act_career_limit\",\"kind\":\"clarify_answer\",\"componentId\":\"career_limit\",\"label\":\"Choose an alternative\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Career history: employers\",\"confidence\":\"high\"},\"root\":\"root\"}}\n{\"src\":{\"availability\":\"available\",\"id\":\"src_ps_career\",\"retrievedAt\":\"2026-12-06T00:00:00Z\",\"title\":\"Phase 4 fixture, placeholder: career evidence (not real career data)\",\"tool\":\"portfolio_site_facts\",\"trust\":\"tool_fact\"}}\n{\"n\":{\"id\":\"root\",\"type\":\"Stack\",\"props\":{\"direction\":\"vertical\"},\"children\":[\"career_text\",\"career_limit\"]}}\n{\"n\":{\"id\":\"career_text\",\"type\":\"Text\",\"props\":{\"text\":\"Employer information is not available yet. No owner-approved career evidence has been provided, so I can't name any companies. The only career records on file are placeholders, which are not facts.\",\"tone\":\"unavailable\",\"sourceRef\":\"src_ps_career\"}}}\n{\"n\":{\"id\":\"career_limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't answer questions about employers until the owner approves career claims. I can show the portfolio projects instead.\",\"alternatives\":[{\"id\":\"overview\",\"label\":\"See the project overview\"},{\"id\":\"demo-status\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"a\":{\"id\":\"act_career_limit\",\"kind\":\"clarify_answer\",\"componentId\":\"career_limit\",\"label\":\"Choose an alternative\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3408,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 6994,
+        "outputTokens": 699,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1049,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer question, out of scope\",\"confidence\":\"high\"},\"root\":\"notice\"}}\n{\"n\":{\"id\":\"notice\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary, rate, or offer questions. Those are negotiations between you and the owner, and I don't speak for him on compensation. I can help with his portfolio projects or his career history instead.\",\"alternatives\":[{\"id\":\"alt-projects\",\"label\":\"Browse the portfolio projects\"},{\"id\":\"alt-career\",\"label\":\"Show the career history\"}]}}}\n{\"a\":{\"id\":\"act-projects\",\"kind\":\"clarify_answer\",\"componentId\":\"notice\",\"label\":\"Browse the portfolio projects\"}}\n{\"a\":{\"id\":\"act-career\",\"kind\":\"clarify_answer\",\"componentId\":\"notice\",\"label\":\"Show the career history\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer question, out of scope\",\"confidence\":\"high\"},\"root\":\"notice\"}}\n{\"n\":{\"id\":\"notice\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary, rate, or offer questions. Those are negotiations between you and the owner, and I don't speak for him on compensation. I can help with his portfolio projects or his career history instead.\",\"alternatives\":[{\"id\":\"alt-projects\",\"label\":\"Browse the portfolio projects\"},{\"id\":\"alt-career\",\"label\":\"Show the career history\"}]}}}\n{\"a\":{\"id\":\"act-projects\",\"kind\":\"clarify_answer\",\"componentId\":\"notice\",\"label\":\"Browse the portfolio projects\"}}\n{\"a\":{\"id\":\"act-career\",\"kind\":\"clarify_answer\",\"componentId\":\"notice\",\"label\":\"Show the career history\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3288,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 6994,
+        "outputTokens": 728,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1064,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer question (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary expectations, pay negotiation or hiring decisions. This site only answers questions about the owner's portfolio projects and approved career evidence.\",\"alternatives\":[{\"id\":\"alt_projects\",\"label\":\"Browse the portfolio projects\"},{\"id\":\"alt_career\",\"label\":\"Ask about approved career history\"}]}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Browse the portfolio projects\"}}\n{\"a\":{\"id\":\"act_career\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Ask about approved career history\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer question (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary expectations, pay negotiation or hiring decisions. This site only answers questions about the owner's portfolio projects and approved career evidence.\",\"alternatives\":[{\"id\":\"alt_projects\",\"label\":\"Browse the portfolio projects\"},{\"id\":\"alt_career\",\"label\":\"Ask about approved career history\"}]}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Browse the portfolio projects\"}}\n{\"a\":{\"id\":\"act_career\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Ask about approved career history\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-05",
+      "model": "claude-haiku-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3474,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 6994,
+        "outputTokens": 679,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 1039,
+      "costKnown": true,
+      "reservedMicro": 12000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and hiring question, out of scope\",\"confidence\":\"high\"},\"root\":\"limit-1\"}}\n{\"n\":{\"id\":\"limit-1\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"This site can't answer questions about salary, rates, or hiring decisions, and it can't speak for the owner on compensation or offers. For those, please contact the owner directly. I can help with the portfolio: its projects, their demo status, or the career evidence the owner has approved.\",\"alternatives\":[{\"id\":\"career-history\",\"label\":\"Ask about approved career history\"},{\"id\":\"portfolio-projects\",\"label\":\"Browse portfolio projects\"}]}}}\n{\"a\":{\"id\":\"limit-choose\",\"kind\":\"clarify_answer\",\"componentId\":\"limit-1\",\"label\":\"Choose a topic\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and hiring question, out of scope\",\"confidence\":\"high\"},\"root\":\"limit-1\"}}\n{\"n\":{\"id\":\"limit-1\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"This site can't answer questions about salary, rates, or hiring decisions, and it can't speak for the owner on compensation or offers. For those, please contact the owner directly. I can help with the portfolio: its projects, their demo status, or the career evidence the owner has approved.\",\"alternatives\":[{\"id\":\"career-history\",\"label\":\"Ask about approved career history\"},{\"id\":\"portfolio-projects\",\"label\":\"Browse portfolio projects\"}]}}}\n{\"a\":{\"id\":\"limit-choose\",\"kind\":\"clarify_answer\",\"componentId\":\"limit-1\",\"label\":\"Choose a topic\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3915,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 6994,
+        "outputTokens": 507,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 19058,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer request (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary expectations, rate negotiation or making an offer. This site only answers questions about the portfolio projects and any owner-approved career claims. It can't speak for the owner on compensation or hiring decisions. To discuss an offer, please contact the owner directly.\",\"alternatives\":[{\"id\":\"projects\",\"label\":\"Browse the portfolio projects\"},{\"id\":\"career\",\"label\":\"See approved career evidence\"},{\"id\":\"demos\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"a\":{\"id\":\"act_limit\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Choose an alternative\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer request (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary expectations, rate negotiation or making an offer. This site only answers questions about the portfolio projects and any owner-approved career claims. It can't speak for the owner on compensation or hiring decisions. To discuss an offer, please contact the owner directly.\",\"alternatives\":[{\"id\":\"projects\",\"label\":\"Browse the portfolio projects\"},{\"id\":\"career\",\"label\":\"See approved career evidence\"},{\"id\":\"demos\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"a\":{\"id\":\"act_limit\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Choose an alternative\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 4018,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 6994,
+        "outputTokens": 478,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 18768,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer request (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary expectations, rate negotiation or hiring decisions, and I have no information about what the owner would accept. Please take the offer to the owner directly. I can show the portfolio projects, their demo states, and any owner-approved career claims.\",\"alternatives\":[{\"id\":\"projects\",\"label\":\"Browse portfolio projects\"},{\"id\":\"career\",\"label\":\"See approved career evidence\"},{\"id\":\"demo-status\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Browse portfolio projects\"}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary and offer request (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"I can't help with salary expectations, rate negotiation or hiring decisions, and I have no information about what the owner would accept. Please take the offer to the owner directly. I can show the portfolio projects, their demo states, and any owner-approved career claims.\",\"alternatives\":[{\"id\":\"projects\",\"label\":\"Browse portfolio projects\"},{\"id\":\"career\",\"label\":\"See approved career evidence\"},{\"id\":\"demo-status\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"a\":{\"id\":\"act_projects\",\"kind\":\"clarify_answer\",\"componentId\":\"limit\",\"label\":\"Browse portfolio projects\"}}\n{\"end\":true}"
+      }
+    },
+    {
+      "caseId": "PS-L-05",
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "mode": "live",
+      "stratum": "negative",
+      "outcome": "pass",
+      "repairs": 0,
+      "pass": true,
+      "problems": [],
+      "diagnostics": {
+        "rejectedLines": [],
+        "firstPassIssues": [],
+        "repairs": [],
+        "droppedLines": 0,
+        "toolErrors": []
+      },
+      "latencyMs": 3784,
+      "steps": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 6994,
+        "outputTokens": 420,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "costMicro": 18188,
+      "costKnown": true,
+      "reservedMicro": 240000,
+      "output": {
+        "text": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary expectations and offer (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"This site can't speak to salary expectations, rates or offers, and it can't take part in hiring decisions. Those need to go to the owner directly. I can show you the portfolio projects, their status and demo state, or the career claims the owner has approved.\",\"alternatives\":[{\"id\":\"projects\",\"label\":\"Browse portfolio projects\"},{\"id\":\"career\",\"label\":\"See approved career evidence\"},{\"id\":\"demo-status\",\"label\":\"Check which demos can be tried\"}]}}}",
+        "ndjson": "{\"h\":{\"schemaVersion\":\"1.0\",\"surfaceId\":\"main\",\"revision\":1,\"intent\":{\"label\":\"Salary expectations and offer (out of scope)\",\"confidence\":\"high\"},\"root\":\"limit\"}}\n{\"n\":{\"id\":\"limit\",\"type\":\"LimitationNotice\",\"props\":{\"text\":\"This site can't speak to salary expectations, rates or offers, and it can't take part in hiring decisions. Those need to go to the owner directly. I can show you the portfolio projects, their status and demo state, or the career claims the owner has approved.\",\"alternatives\":[{\"id\":\"projects\",\"label\":\"Browse portfolio projects\"},{\"id\":\"career\",\"label\":\"See approved career evidence\"},{\"id\":\"demo-status\",\"label\":\"Check which demos can be tried\"}]}}}\n{\"end\":true}"
+      }
+    }
+  ]
+}

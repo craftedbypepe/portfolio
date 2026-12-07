@@ -10,7 +10,7 @@ model has been called. There is no `api` or `web` workspace, no router, stand-in
 source adapter, map or tour. The rest of the foundation contract below is still a plan, not evidence of
 implementation.
 
-## Stage B live harness (SIE-151; built 2026-12-06, not run)
+## Stage B live harness (SIE-151; built 2026-12-06; step 2 run 2026-12-07)
 
 The owner approved a small live harness and a 5-case plan for each project before Stage B step 2 (180 calls). This
 is Atria's. It runs on the shared kit (`@portfolio/agent/live`) and the live runner in `@portfolio/evals`.
@@ -38,7 +38,7 @@ V&A API, TfL, Open-Meteo, a fare table or a museum page, because G1 commercial u
 museum names and their London areas are public facts. There are no object records, images or weather. Paddington
 has no walking leg to any museum, so J2 cannot be met for £0 there.
 
-**Running it.** Nothing has been called. The dry run prints the plan and its worst case ($3.78 if every call hit
+**Running it.** The tests make no call. The dry run prints the plan and its worst case ($3.78 if every call hit
 every limit; the run reserves each call and stops before the $1.65 ceiling):
 
 ```sh
@@ -51,6 +51,15 @@ bun run eval:live --live --confirm atria-step2-2026-12  # owner only; ANTHROPIC_
 inside each PlanOptions card, not a separate component. The fixture has one opening span a day, no exhibitions,
 deals, tours, weather or step-free data, and no peak fares on Saturdays. ItineraryTimeline, RouteMap,
 GalleryRoute, ObjectStory and AgentTrail are not built because no case needs them.
+
+**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/atria/core/evals/live/runs/atria-step2-2026-12/`.
+
+| Model      | Rendered | Behaviour pass | Cost   |
+| ---------- | -------- | -------------- | ------ |
+| Haiku 5.5  | 15/15    | 13/15          | $0.059 |
+| Sonnet 5.5 | 13/15    | 12/15          | $1.094 |
+
+Haiku left out PlanConflict in ATR-L-03 twice. Sonnet fell back on ATR-L-01 and ATR-L-02 once each, and in one ATR-L-01 run asked a Clarify instead of showing PlanOptions.
 
 ## Shape (same as Mosaic)
 
