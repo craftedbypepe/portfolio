@@ -1,0 +1,233 @@
+{
+  "note": "Phase 4 technical fixture for the Atria Stage B live harness (SIE-151). Synthetic and hand-written to exercise the runtime: opening hours, travel minutes and fares are invented round values, NOT copied from any museum page, the V&A collections API, TfL, Open-Meteo or a fare table, and must never be shown as real. Only the museum names and their London areas are generic public facts. No images, no object records, no weather.",
+  "sources": [
+    {
+      "id": "src_fx_museums",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, unverified: museum catalogue records",
+      "licence": "n/a (synthetic hand-written technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_hours",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, unverified: opening-hours records",
+      "licence": "n/a (synthetic hand-written technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_travel",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, unverified: travel-leg durations",
+      "licence": "n/a (synthetic hand-written technical fixture)",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "id": "src_fx_fares",
+      "provider": "Phase 4 fixture",
+      "title": "Phase 4 fixture, unverified: synthetic adult fares and child rule",
+      "licence": "n/a (synthetic hand-written technical fixture)",
+      "retrievedAt": "2026-12-06"
+    }
+  ],
+  "places": [
+    {
+      "id": "kings-cross",
+      "name": "King's Cross",
+      "area": "kings-cross",
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "south-kensington",
+      "name": "South Kensington station",
+      "area": "south-kensington",
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "paddington",
+      "name": "Paddington",
+      "area": "paddington",
+      "sourceId": "src_fx_travel"
+    }
+  ],
+  "museums": [
+    {
+      "id": "natural-history-museum",
+      "name": "Natural History Museum",
+      "area": "south-kensington",
+      "interests": ["nature", "dinosaurs", "family"],
+      "admission": { "status": "free", "amount": 0 },
+      "hours": {
+        "open": "10:00",
+        "close": "17:30",
+        "lastEntry": "17:00",
+        "closedDates": ["2026-12-24", "2026-12-25", "2026-12-26"],
+        "status": "VERIFIED",
+        "checkedOn": "2026-12-06",
+        "sourceId": "src_fx_hours"
+      },
+      "sourceId": "src_fx_museums"
+    },
+    {
+      "id": "science-museum",
+      "name": "Science Museum",
+      "area": "south-kensington",
+      "interests": ["science", "technology", "family"],
+      "admission": { "status": "free", "amount": 0 },
+      "hours": {
+        "open": "10:00",
+        "close": "18:00",
+        "lastEntry": "17:15",
+        "closedDates": ["2026-12-24", "2026-12-25", "2026-12-26"],
+        "status": "VERIFIED",
+        "checkedOn": "2026-12-06",
+        "sourceId": "src_fx_hours"
+      },
+      "sourceId": "src_fx_museums"
+    },
+    {
+      "id": "vam",
+      "name": "V&A South Kensington",
+      "area": "south-kensington",
+      "interests": ["design", "fashion", "family"],
+      "admission": { "status": "free", "amount": 0 },
+      "hours": {
+        "open": "10:00",
+        "close": "17:45",
+        "lastEntry": "17:15",
+        "closedDates": ["2026-12-24", "2026-12-25", "2026-12-26"],
+        "status": "VERIFIED",
+        "checkedOn": "2026-12-06",
+        "sourceId": "src_fx_hours"
+      },
+      "sourceId": "src_fx_museums"
+    },
+    {
+      "id": "british-museum",
+      "name": "British Museum",
+      "area": "bloomsbury",
+      "interests": ["history", "archaeology", "family"],
+      "admission": { "status": "free", "amount": 0 },
+      "hours": {
+        "open": "10:00",
+        "close": "17:00",
+        "lastEntry": "16:15",
+        "closedDates": ["2026-12-24", "2026-12-25", "2026-12-26"],
+        "status": "CONFLICT",
+        "checkedOn": "2026-12-06",
+        "sourceId": "src_fx_hours"
+      },
+      "sourceId": "src_fx_museums"
+    },
+    {
+      "id": "national-gallery",
+      "name": "National Gallery",
+      "area": "trafalgar-square",
+      "interests": ["painting", "art"],
+      "admission": { "status": "free", "amount": 0 },
+      "hours": {
+        "open": "10:00",
+        "close": "18:00",
+        "lastEntry": "17:30",
+        "closedDates": ["2026-12-24", "2026-12-25", "2026-12-26"],
+        "status": "VERIFIED",
+        "checkedOn": "2026-12-06",
+        "sourceId": "src_fx_hours"
+      },
+      "sourceId": "src_fx_museums"
+    }
+  ],
+  "legs": [
+    {
+      "id": "leg-kx-sk",
+      "a": "kings-cross",
+      "b": "south-kensington",
+      "mode": "tube",
+      "minutes": 25,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-kx-bl",
+      "a": "kings-cross",
+      "b": "bloomsbury",
+      "mode": "walk",
+      "minutes": 15,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-kx-tf",
+      "a": "kings-cross",
+      "b": "trafalgar-square",
+      "mode": "tube",
+      "minutes": 15,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-bl-sk",
+      "a": "bloomsbury",
+      "b": "south-kensington",
+      "mode": "tube",
+      "minutes": 25,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-bl-tf",
+      "a": "bloomsbury",
+      "b": "trafalgar-square",
+      "mode": "walk",
+      "minutes": 15,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-tf-sk",
+      "a": "trafalgar-square",
+      "b": "south-kensington",
+      "mode": "tube",
+      "minutes": 15,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-sk-sk",
+      "a": "south-kensington",
+      "b": "south-kensington",
+      "mode": "walk",
+      "minutes": 5,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-pd-sk",
+      "a": "paddington",
+      "b": "south-kensington",
+      "mode": "tube",
+      "minutes": 15,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-pd-bl",
+      "a": "paddington",
+      "b": "bloomsbury",
+      "mode": "tube",
+      "minutes": 20,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-pd-tf",
+      "a": "paddington",
+      "b": "trafalgar-square",
+      "mode": "tube",
+      "minutes": 20,
+      "sourceId": "src_fx_travel"
+    }
+  ],
+  "fares": {
+    "tube": { "offPeak": 3, "peak": 3.6 },
+    "walk": { "offPeak": 0, "peak": 0 },
+    "peakWindows": [
+      ["06:30", "09:30"],
+      ["16:00", "19:00"]
+    ],
+    "freeChildrenPerAdult": 4,
+    "freeChildMaxAge": 10,
+    "sourceId": "src_fx_fares"
+  }
+}
