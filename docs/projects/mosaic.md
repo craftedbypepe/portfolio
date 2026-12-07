@@ -90,7 +90,7 @@ into a node's `type`, or adds a `version` key, loses every node, which gives exa
 
 The completed v1 pilot plan no longer matches the prompt, so it refuses to run.
 
-**Re-pilot (approved 2026-12-06, SIE-151; not run yet).** Plan `mosaic-repilot-2026-12`
+**Re-pilot (approved 2026-12-06, SIE-151; run 2026-12-06).** Plan `mosaic-repilot-2026-12`
 (`apps/mosaic/core/evals/live/mosaic-repilot.plan.json`): the same 5 cases, 3 runs and two models on prompt v2,
 with its own $2 ceiling. Its purpose is to confirm the cause of the pilot failures from saved output. Step 2
 waits for its result and for live plans for the other five projects.
@@ -100,6 +100,26 @@ cd apps/mosaic/api
 bun run eval:live                                          # dry run, $0
 bun run eval:live --live --confirm mosaic-repilot-2026-12  # ANTHROPIC_API_KEY in your own shell
 ```
+
+**Re-pilot result (30 of 30 calls, $1.50 recorded against the $2 ceiling).** The run stopped after 13 calls on a
+runner bug (a tool failure was treated as a provider refusal, fixed in #36) and resumed for the other 17. The
+$1.50 includes $0.73 held for four calls whose usage the provider did not report (tool failures), so the actual
+spend is lower. The report is in `runs/mosaic-repilot-2026-12/`.
+
+| Model      | Rendered (first pass + repaired) | Behaviour pass | Mean cost per call (recorded) | p50 / p95 latency |
+| ---------- | -------------------------------- | -------------- | ----------------------------- | ----------------- |
+| Haiku 5.5  | 9 of 15 (8 + 1), pilot 0         | 8 of 15        | $0.0036                       | 6.5 s / 15.4 s    |
+| Sonnet 5.5 | 10 of 15 (9 + 1), pilot 10       | 9 of 15        | $0.0964                       | 8.6 s / 16.6 s    |
+
+- **The format fix is confirmed.** Haiku went from 0 to 9 rendered screens. No row failed on a versioned type.
+- **Remaining causes, from the saved output:**
+  - Sonnet called a tool named `output` on all three Albers runs. That tool doesn't exist, so the run failed with
+    `tool_failed` and the provider usage was lost.
+  - Haiku hit the 3,000-token output cap on all three comparison runs.
+  - Sonnet used all 4 steps on tool calls in two Breuer–Yanagi runs (`step_limit`).
+  - Two Haiku runs lost their header: once a 99-character intent label (the limit is 80), once prose written
+    before the header on the same line.
+  - Two runs referred to child nodes they never wrote.
 
 ### Not validated (later phases or owner decisions)
 
