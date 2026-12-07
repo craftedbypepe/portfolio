@@ -6,7 +6,7 @@ Canonical case studies and optional adaptive presentation with privacy controls.
 
 Planned; this document does not establish that an application has been scaffolded or validated.
 
-## Stage B live harness (SIE-151, 2026-12-06; no call made)
+## Stage B live harness (SIE-151, 2026-12-06; step 2 run 2026-12-07)
 
 The owner approved a small live harness and a 5-case plan per project before Stage B step 2 (SIE-151, 2026-12-06).
 This is that harness for the Portfolio Site. It exists only for Stage B evaluation: there is no site, API or UI,
@@ -56,6 +56,15 @@ CaseStudyComposer, ArchitectureDiagram, DesignGallery, EvaluationSummary or Cont
 of this harness. The demo states are taken from the repo docs, not from a scheduled health check (F-10 is not
 built). Claim IDs are checked inside `CareerTimeline` only; the core `SourceReference` still cites sources, not
 claims.
+
+**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/portfolio-site/core/evals/live/runs/portfolio-site-step2-2026-12/`.
+
+| Model      | Rendered | Behaviour pass | Cost   |
+| ---------- | -------- | -------------- | ------ |
+| Haiku 5.5  | 14/15    | 13/15          | $0.028 |
+| Sonnet 5.5 | 13/15    | 13/15          | $0.671 |
+
+Sonnet failed PS-L-01 twice (step limit once, incomplete once, both with almost no output). Haiku fell back once on PS-L-02 and left out ProjectLauncher once in PS-L-01.
 
 ## Architecture
 
