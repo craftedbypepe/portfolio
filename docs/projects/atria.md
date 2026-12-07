@@ -61,6 +61,14 @@ GalleryRoute, ObjectStory and AgentTrail are not built because no case needs the
 
 Haiku left out PlanConflict in ATR-L-03 twice. Sonnet fell back on ATR-L-01 and ATR-L-02 once each, and in one ATR-L-01 run asked a Clarify instead of showing PlanOptions.
 
+**Format check (live, run 2026-12-07, prompt with the leaf-node fix).** Plan `atria-format-2026-12`, Haiku 5.5 only, 15 of 15 calls. Report in `apps/atria/core/evals/live/runs/atria-format-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 13/15    | 12/15          | $0.062 |
+
+Step 2: 13/15. Two runs hit the output limit (ATR-L-01, ATR-L-03); one ATR-L-03 run still wrote two leaf lines one brace short.
+
 ## Shape (same as Mosaic)
 
 `apps/atria/core` (domain schemas, tools, registry extensions, router, eval suite) · `apps/atria/api` (Express

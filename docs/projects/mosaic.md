@@ -141,6 +141,14 @@ components stay in `apps/mosaic/*`.
 
 Haiku never used ExhibitionBoard for MOS-L-03 (3 of 3) and missed Comparison in MOS-L-02 twice (a third run ended incomplete). Sonnet missed only one MOS-L-05 run.
 
+**Format check (live, run 2026-12-07, prompt with the leaf-node fix).** Plan `mosaic-format-2026-12`, Sonnet 5.5 only, 15 of 15 calls. Report in `apps/mosaic/core/evals/live/runs/mosaic-format-2026-12/`.
+
+| Model      | Rendered | Behaviour pass | Cost   |
+| ---------- | -------- | -------------- | ------ |
+| Sonnet 5.5 | 15/15    | 15/15          | $0.812 |
+
+Step 2: 14/15. One malformed leaf line, repaired.
+
 ### Vercel deployment (live since 2026-12-02, recorded mode)
 
 `apps/mosaic/vercel.json` defines one Vercel project with two services (Vercel Services, beta): `web` (Vite, public

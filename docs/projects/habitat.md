@@ -89,3 +89,11 @@ and Wikidata QID matching are not built; places are matched by normalised name.
 | Sonnet 5.5 | 13/15    | 13/15          | $0.906 |
 
 HAB-L-02 caused most failures: one Haiku run ended incomplete and two Sonnet runs fell back. One Haiku HAB-L-03 run left out LifestyleSimulator.
+
+**Format check (live, run 2026-12-07, prompt with the leaf-node fix).** Plan `habitat-format-2026-12`, Haiku 5.5 only, 15 of 15 calls. Report in `apps/habitat/core/evals/live/runs/habitat-format-2026-12/`.
+
+| Model     | Rendered | Behaviour pass | Cost   |
+| --------- | -------- | -------------- | ------ |
+| Haiku 5.5 | 13/15    | 11/15          | $0.047 |
+
+Step 2: 13/15. Two HAB-L-02 runs hit the output limit and one put keys outside props; one HAB-L-03 run wrote a leaf line one brace short.
