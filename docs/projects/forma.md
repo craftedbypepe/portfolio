@@ -141,7 +141,14 @@ The Sonnet score is lower than its behaviour, for reasons that are partly in the
 - FOR-L-04, 2 runs: Sonnet called a tool named `n` (trying to deliver nodes as tool calls), which failed fast. The provider gave no usage, so each call is held at its full $0.24 reservation; actual cost is lower.
 - FOR-L-02 and FOR-L-03: one fallback each. FOR-L-03: one Haiku run wrote a done-claim, one Sonnet run left out GeometryProposal.
 
-**Recheck (approved 2026-12-07, not run yet).** Plan `forma-recheck-2026-12` on prompt `forma-compose-live-v2`, same five cases with three fixes: FOR-L-03 and FOR-L-05 no longer count a negated statement as a done-claim, FOR-L-01 accepts RoomInspector, and the prompt says the screen is reply text, never a tool call. The step-2 plan and its report above are unchanged. Run from `apps/forma/core`: `bun scripts/live-eval.ts --live --confirm forma-recheck-2026-12`.
+**Recheck (live, run 2026-12-07, prompt `forma-compose-live-v2`).** 30 of 30 calls, plan complete. Report and ledger in `apps/forma/core/evals/live/runs/forma-recheck-2026-12/`. The fixes were: FOR-L-03 and FOR-L-05 no longer count a negated statement as a done-claim, FOR-L-01 accepts RoomInspector, and the prompt says the screen is reply text, never a tool call.
+
+| Model      | Rendered | Behaviour pass | Cost   |
+| ---------- | -------- | -------------- | ------ |
+| Haiku 5.5  | 11/15    | 10/15          | $0.040 |
+| Sonnet 5.5 | 15/15    | 15/15          | $0.754 |
+
+Sonnet passed every case, and no tool was called by mistake. Four of the five Haiku failures, and three Sonnet runs that were repaired, come from the same format error: a leaf node line (one with no `children`) written without its final `}`. The line is not valid JSON, so the server drops it, and the parent's children are left missing. The same error appears in every project's step-2 run and in the Mosaic re-pilot. It accounts for 22 of the 38 failed step-2 rows. The fifth Haiku failure (FOR-L-04) put `sourceRef` outside `props`. The likely cause is the prompt's single node template, which shows `"children"`; leaving that key out of the template leaves one brace too few. A fix to the shared prompt frame needs a new run to confirm, and that run needs spend approval.
 
 ## Shape (same as Mosaic)
 
