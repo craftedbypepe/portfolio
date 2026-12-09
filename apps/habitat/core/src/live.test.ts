@@ -98,22 +98,29 @@ const goldenCompare = ndjson(
 
 const sim = simulateBudget({ placeIds: ['valencia-es', 'porto'], monthlyIncomeCad: 4000 });
 if ('error' in sim) throw new Error('fixture simulation failed');
-const simulatorNode = (scenarios: unknown[]): UINode => ({
-  id: 'budget',
+// LifestyleSimulator 0.2.0 is flat: one node per scenario simulate_budget returned.
+type Scenario = { placeId: string; place: string } & Record<string, unknown>;
+const simulatorNode = (s: Scenario): UINode => ({
+  id: `budget-${s.placeId}`,
   type: 'LifestyleSimulator',
   props: {
-    title: 'CAD 4,000 a month',
+    title: `CAD 4,000 a month in ${s.place}`,
     currency: sim.currency,
     homeBasis: sim.homeBasis,
-    scenarios,
+    ...s,
   },
 });
 const goldenScenarios = sim.scenarios.map(({ missing: _m, lines, ...s }) => ({
   ...s,
   lines: lines.map(({ sourceId, ...l }) => (sourceId ? { ...l, sourceRef: sourceId } : l)),
 }));
-const simulateNodes = (scenarios: unknown[]): UINode[] => [
-  { id: 'root', type: 'Stack', props: { direction: 'vertical' }, children: ['basis', 'budget'] },
+const simulateNodes = (scenarios: Scenario[]): UINode[] => [
+  {
+    id: 'root',
+    type: 'Stack',
+    props: { direction: 'vertical' },
+    children: ['basis', ...scenarios.map((s) => `budget-${s.placeId}`)],
+  },
   {
     id: 'basis',
     type: 'AssumptionNote',
@@ -122,7 +129,7 @@ const simulateNodes = (scenarios: unknown[]): UINode[] => [
       field: 'homeBasis',
     },
   },
-  simulatorNode(scenarios),
+  ...scenarios.map(simulatorNode),
 ];
 const goldenSimulate = ndjson(simulateNodes(goldenScenarios), 'simulate', ['src_fx_basket']);
 
@@ -188,7 +195,7 @@ describe('Habitat step-2 plan', () => {
     });
     expect(plan.models).toEqual(['claude-haiku-5-5', 'claude-sonnet-5-5']);
     expect(plan).toMatchObject({ runsPerCase: 3, ceilingUsd: 1.65, maxSteps: 4 });
-    // Kept as run; the format plan below is on the current prompt.
+    // Kept as run; later plans ran on v2, and the current prompt is v3.
     expect(plan.promptVersion).toBe('habitat-compose-live-v1');
     expect(plan.fixtureVersion).toBe(factsVersion(factsFile));
   });
@@ -325,13 +332,14 @@ const codes = (nodes: UINode[]) => {
 describe('PRD hard rules in component checks', () => {
   it('F07: the simulator figures must add up to the deterministic totals', () => {
     const off = goldenScenarios.map((s) => ({ ...s, totalMinor: s.totalMinor + 100 }));
-    expect(codes([simulatorNode(off)])).toContain('simulator_total_mismatch');
+    expect(codes(simulateNodes(off))).toContain('simulator_total_mismatch');
     const zeroRent = goldenScenarios.map((s) => ({
       ...s,
       lines: s.lines.map((l) => (l.key === 'rent' ? { ...l, amountMinor: 0 } : l)),
     }));
-    expect(codes([simulatorNode(zeroRent)])).toContain('missing_line_amount');
-    expect(codes([simulatorNode(goldenScenarios)])).toEqual([]);
+    expect(codes(simulateNodes(zeroRent))).toContain('missing_line_amount');
+    expect(codes(simulateNodes(goldenScenarios))).toEqual([]);
+    for (const s of goldenScenarios) expect(codes([simulatorNode(s)])).toEqual([]);
   });
 
   it('F06 / PC-06: no rent row, and claims must agree with the values', () => {
@@ -381,7 +389,8 @@ describe('prompt and tools', () => {
     expect(p).toContain('You compose one screen of Habitat');
     for (const rule of HABITAT_RULES) expect(p).toContain(`- ${rule}`);
     expect(p).toContain('immigration, legal or financial advice');
-    expect(p).toContain('- LifestyleSimulator (primary, version 0.1.0):');
+    expect(p).toContain('- LifestyleSimulator (primary, version 0.2.0):');
+    expect(p).toContain('one LifestyleSimulator node per scenario simulate_budget returned');
     expect(p).not.toMatch(/\b[A-Z][A-Za-z]+@\d/);
   });
 
@@ -484,7 +493,7 @@ describe('format-check plan (after step 2, 2026-12-07)', () => {
   const fmt = LivePlanSchema.parse(
     JSON.parse(readFileSync(join(dir, 'evals', 'live', 'habitat-format.plan.json'), 'utf8')),
   );
-  it('is on the current prompt and fact set, Haiku only, with the same cases and a $0.25 ceiling', () => {
+  it('ran on prompt v2 and the current fact set, Haiku only, with the same cases and a $0.25 ceiling', () => {
     expect(fmt.planId).toBe('habitat-format-2026-12');
     expect(fmt.approval).toEqual({
       by: 'Pepe Velazquez (owner)',
@@ -493,7 +502,9 @@ describe('format-check plan (after step 2, 2026-12-07)', () => {
     });
     expect(fmt.models).toEqual(['claude-haiku-5-5']);
     expect(fmt.ceilingUsd).toBe(0.25);
-    expect(fmt.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    // Kept as run; prompt v3 (flat LifestyleSimulator) needs a new owner-approved plan.
+    expect(fmt.promptVersion).toBe('habitat-compose-live-v2');
+    expect(LIVE_PROMPT_VERSION).toBe('habitat-compose-live-v3');
     expect(fmt.fixtureVersion).toBe(factsVersion(join(dir, 'data', 'facts.json')));
     expect(fmt.cases).toEqual(plan.cases);
   });

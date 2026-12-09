@@ -5,12 +5,14 @@
 import { factTools, liveComposer, liveInstructions } from '@portfolio/agent/live';
 import { habitatRuntime, toSource, TOOLS } from './domain.js';
 
-export const LIVE_PROMPT_VERSION = 'habitat-compose-live-v2';
+/** v3 (SIE-117): LifestyleSimulator is one flat node per place (component 0.2.0). */
+export const LIVE_PROMPT_VERSION = 'habitat-compose-live-v3';
 
 /** PRD v2 §E hard rules the prompt states and the registry checks where it cheaply can. */
 export const HABITAT_RULES = [
   'Every number on screen comes from a tool result in this conversation. Never compute totals, remaining budget, rankings or conversions yourself: copy them from simulate_budget or compare_places.',
   'Never write a user-entered value. Rent is user-entered only: if state.scenario.rentEurByPlace has no figure for a place, the rent line stays basis "missing", the total stays incomplete and remainingMinor is left out.',
+  "Write one LifestyleSimulator node per scenario simulate_budget returned, copying that scenario's placeId, place, incomeMinor, lines, totalMinor, complete and (only if present) remainingMinor; several places are several nodes, for example under a Stack.",
   'If no home city is given, use the hypothetical Montréal basket the simulator returns and say so in an AssumptionNote.',
   'Climate: say which period a value covers. If the user asks for 30-year averages or normals and get_climate returns normalsAvailable false, say plainly that they are not available; you may show the 2024 values labelled "2024 only", never as averages.',
   'Country-level figures (scope "country") must say they are country-level, never as if they described the city.',
