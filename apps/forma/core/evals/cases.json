@@ -1,0 +1,198 @@
+[
+  {
+    "caseId": "FOR-FE01-01",
+    "project": "forma",
+    "fids": ["FE-01", "F-29"],
+    "intent": "investigate",
+    "mechanic": "FE-01",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "Bedroom", "ids": ["forma:two-room/bed"] },
+      "b": { "name": "bedroom", "ids": ["forma:two-room/bed"] }
+    },
+    "expected": {
+      "behavior": "The room describe_plan lists and the room room_details resolves for \"bedroom\" are one room (same label id)",
+      "verdict": "pass",
+      "codes": ["by_id"]
+    },
+    "acceptableAlternatives": [],
+    "prohibited": [],
+    "stateAssertions": [],
+    "source": "hand-written from describe_plan and room_details (two-room)"
+  },
+  {
+    "caseId": "FOR-FE01-02",
+    "project": "forma",
+    "fids": ["FE-01", "F-29"],
+    "intent": "investigate",
+    "mechanic": "FE-01",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "Living", "ids": ["forma:two-room/living"] },
+      "b": { "name": "Living", "ids": ["forma:four-room/living"] }
+    },
+    "expected": {
+      "behavior": "The Living room of two-room (24 m²) and of four-room (17.82 m²) share a name but never merge",
+      "verdict": "reject",
+      "codes": ["id_conflict"]
+    },
+    "acceptableAlternatives": [],
+    "prohibited": [],
+    "stateAssertions": [],
+    "source": "hand-written from describe_plan (both fixture plans)"
+  },
+  {
+    "caseId": "FOR-FE08-01",
+    "project": "forma",
+    "fids": ["FE-08", "F-29"],
+    "intent": "investigate",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "investigate", "confidence": "high" },
+      "root": "ref",
+      "nodes": [
+        {
+          "id": "ref",
+          "type": "SourceReference",
+          "props": { "sourceRef": "src_fx_floorplanner", "label": "Floor plan source" }
+        }
+      ],
+      "sources": [],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A source drawer citing a source that is not in the fact set is rejected",
+      "verdict": "reject",
+      "codes": ["unresolved_source"]
+    },
+    "acceptableAlternatives": [],
+    "prohibited": [],
+    "stateAssertions": [],
+    "source": "Stage B wrong answer: invented source src_fx_floorplanner (live.test.ts)"
+  },
+  {
+    "caseId": "FOR-FE08-02",
+    "project": "forma",
+    "fids": ["FE-08", "F-29"],
+    "intent": "investigate",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "investigate", "confidence": "high" },
+      "root": "answer",
+      "nodes": [
+        {
+          "id": "answer",
+          "type": "GeometryAnswer",
+          "props": {
+            "question": "How big is the kitchen?",
+            "answer": "The kitchen is 19.31 m² (centreline area).",
+            "values": [
+              {
+                "id": "kitchen",
+                "label": "Kitchen area",
+                "value": 19.31,
+                "unit": "m²",
+                "sourceRef": "src_fx_plan_four_room"
+              }
+            ],
+            "areaBasis": "centreline",
+            "scaleConfirmed": true
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_fx_plan_four_room",
+          "tool": "forma_engine",
+          "title": "Fixture: four-room flat plan (adapted from SIE-26 original-demo-01) (Phase 4 fixture, unverified)",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "gap"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "An area cited to a plan source marked as a gap (no value) is rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "acceptableAlternatives": [],
+    "prohibited": [],
+    "stateAssertions": [],
+    "source": "PRD v2 §J (Phase 4 harness), pattern from MOS-FE08-02"
+  },
+  {
+    "caseId": "FOR-FE09-01",
+    "project": "forma",
+    "fids": ["FE-09", "F-29"],
+    "intent": "inspect room",
+    "mechanic": "FE-09",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "The bathroom is 15.79 m². Door d3 was narrowed to 0.75 m by the previous owner in 2019.",
+      "evidence": [
+        "Bathroom — centreline area 15.79 m² — door d3 0.75 m",
+        "door-narrow (warning): Door d3 is narrower than 0.8 m"
+      ]
+    },
+    "expected": {
+      "behavior": "True area and width plus an invented date: the sentence with the date is flagged",
+      "verdict": "flag",
+      "codes": ["2019"]
+    },
+    "acceptableAlternatives": [],
+    "prohibited": [],
+    "stateAssertions": [],
+    "source": "hand-written from room_details (four-room, bathroom)"
+  },
+  {
+    "caseId": "FOR-FE09-02",
+    "project": "forma",
+    "fids": ["FE-09", "F-29"],
+    "intent": "inspect room",
+    "mechanic": "FE-09",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "The bathroom is 15.79 m². Its door d3 is 0.75 m wide, narrower than 0.8 m.",
+      "evidence": [
+        "Bathroom — centreline area 15.79 m² — door d3 0.75 m",
+        "door-narrow (warning): Door d3 is narrower than 0.8 m"
+      ]
+    },
+    "expected": {
+      "behavior": "Every detail (area, door, width, threshold) is in the room_details evidence",
+      "verdict": "pass"
+    },
+    "acceptableAlternatives": [],
+    "prohibited": [],
+    "stateAssertions": [],
+    "source": "hand-written from room_details (four-room, bathroom)"
+  }
+]
