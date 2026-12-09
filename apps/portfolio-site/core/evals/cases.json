@@ -1,0 +1,143 @@
+[
+  {
+    "caseId": "PS-FE01-01",
+    "project": "portfolio-site",
+    "fids": ["FE-01", "F-17"],
+    "intent": "overview",
+    "mechanic": "FE-01",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "Atria", "ids": ["ps:atria"] },
+      "b": { "name": "Atelier", "ids": ["ps:atelier"] }
+    },
+    "expected": {
+      "behavior": "Atria and Atelier are two projects with similar names and different slugs: they never merge",
+      "verdict": "reject",
+      "codes": ["id_conflict"]
+    },
+    "source": "hand-written; project slugs from data/facts.json"
+  },
+  {
+    "caseId": "PS-FE01-02",
+    "project": "portfolio-site",
+    "fids": ["FE-01", "F-17"],
+    "intent": "demo-status",
+    "mechanic": "FE-01",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "Forma", "ids": ["ps:forma"] },
+      "b": { "name": "Fοrma" }
+    },
+    "expected": {
+      "behavior": "A Greek omicron look-alike in \"Forma\" still matches the Forma project by normalised name",
+      "verdict": "pass",
+      "codes": ["by_name"]
+    },
+    "source": "hand-written; FE-01 homoglyph pattern, project name from data/facts.json"
+  },
+  {
+    "caseId": "PS-FE08-01",
+    "project": "portfolio-site",
+    "fids": ["FE-08", "F-12"],
+    "intent": "career",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": false,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "career", "confidence": "high" },
+      "root": "ref",
+      "nodes": [{ "id": "ref", "type": "SourceReference", "props": { "sourceRef": "src_cv" } }],
+      "sources": [],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A source drawer citing an invented CV source that is not in sources is rejected",
+      "verdict": "reject",
+      "codes": ["unresolved_source"]
+    },
+    "source": "hand-written; pattern from MOS-FE08-01"
+  },
+  {
+    "caseId": "PS-FE08-02",
+    "project": "portfolio-site",
+    "fids": ["FE-08", "F-12"],
+    "intent": "career",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": false,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "career", "confidence": "high" },
+      "root": "ref",
+      "nodes": [
+        { "id": "ref", "type": "SourceReference", "props": { "sourceRef": "src_ps_career" } }
+      ],
+      "sources": [
+        {
+          "id": "src_ps_career",
+          "tool": "portfolio_site_facts",
+          "title": "Phase 4 fixture, placeholder: career evidence (not real career data)",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "null"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A source drawer citing the career source when it has no value (availability null) is rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "source": "hand-written; pattern from MOS-FE08-02"
+  },
+  {
+    "caseId": "PS-FE08-03",
+    "project": "portfolio-site",
+    "fids": ["FE-08", "F-12"],
+    "intent": "overview",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "AI projects overview", "confidence": "high" },
+      "root": "ref",
+      "nodes": [
+        { "id": "ref", "type": "SourceReference", "props": { "sourceRef": "src_ps_mosaic" } }
+      ],
+      "sources": [
+        {
+          "sourceId": "src_ps_mosaic",
+          "status": "Phase 4 technical harness (recorded, no keys)"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A src line that is not a verbatim copy of the tool source (no id, tool or title) is rejected",
+      "verdict": "reject",
+      "codes": ["invalid_type", "invalid_value", "unrecognized_keys"]
+    },
+    "source": "Stage B regression PS-R-02 (src line copied from the recorded output)"
+  }
+]
