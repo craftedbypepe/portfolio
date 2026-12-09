@@ -4,10 +4,11 @@ Automotive design history, lineage, comparisons and evidence-gated proportional 
 
 ## Implementation status
 
-A Stage B live-evaluation harness exists (`apps/atelier/core`, SIE-151, see below). There is no Atelier API or
-web app, no recorded journey and no deterministic eval suite yet, and no model has been called for Atelier. The
-foundation contract below is the Phase 4 plan: it says how the project plugs into the shared packages (see
-[architecture](../portfolio-architecture.md)). Apart from the harness, it is not evidence of implementation.
+A Stage B live-evaluation harness (`apps/atelier/core`, SIE-151) and a deterministic eval suite (SIE-115) exist,
+see below. There is no Atelier API or web app and no recorded journey. Models were called only in the Stage B
+live runs reported below. The foundation contract below is the Phase 4 plan: it says how the project plugs into
+the shared packages (see [architecture](../portfolio-architecture.md)). Apart from the harness and the eval suite,
+it is not evidence of implementation.
 
 ## Shape (same as Mosaic)
 
@@ -103,3 +104,31 @@ Step 2: 13/15. Both failures (ATL-L-02) hit the output limit.
 | Haiku 5.5 | 15/15    | 15/15          | $0.040 |
 
 No call hit the output limit. Every run passed.
+
+### Deterministic eval suite (SIE-115)
+
+No model call, no key, $0. Run it from `apps/atelier/core`:
+
+```sh
+bun run eval   # writes evals/results/ and compares with evals/baseline.json ("baseline: identical")
+```
+
+24 cases, 17 negative (71%). Static cases are in `evals/cases.json`. The pipeline cases are built in
+`scripts/eval-cases.ts` from the deterministic tools (`get_vehicle`, `line_timeline`, `compare_proportions`,
+`credits_for`), so every value comes from the fact set. `src/eval-suite.test.ts` checks the schema, unique IDs,
+the negative share, extension coverage and that every row passes.
+
+| Mechanic | Cases | Negatives | What it covers                                                                                                                           |
+| -------- | ----- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| pipeline | 15    | 11        | One valid spec per extension (VehicleProfile, GenerationTimeline, DesignComparison, LineageList); one violation per domain check rule    |
+| FE-01    | 2     | 1         | Two Countach variants with the same name never merge (ID conflict); a homoglyph spelling of the 25th Anniversary merges                  |
+| FE-08    | 2     | 2         | A source no tool returned (`unresolved_source`); a null source (`source_unavailable`)                                                    |
+| FE-09    | 2     | 1         | An invented detail next to a true Miura length is flagged; LP400 length and wheelbase pass                                               |
+| FE-11    | 3     | 2         | A comparison answered with one profile (missing DesignComparison); a Clarify for a sale request (forbidden); the Countach Clarify passes |
+
+Not covered:
+
+- FE-02: Atelier has no router yet, so there are no routing cases.
+- The negatives test structured fields. They do not catch a wrong claim written in free text (FE-09 only checks
+  numbers and names against the evidence strings).
+- Planned components (ProportionLab, InfluenceGraph and the others above) have no cases until they exist.

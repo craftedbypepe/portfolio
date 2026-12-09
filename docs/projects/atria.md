@@ -20,7 +20,7 @@ is Atria's. It runs on the shared kit (`@portfolio/agent/live`) and the live run
 | Facts      | `data/facts.json`                        | Synthetic fixture: 5 museums (name, area, free admission, one opening span, closures, fact status), 3 start points, 10 travel legs, a synthetic fare table. Every source is titled "Phase 4 fixture, unverified".                                                        |
 | Components | `src/domain.ts`                          | PlanOptions (cost lines per card, as the BudgetBreakdown), ReplanDiff, PlanConflict. Rules in `check`: day total = admission + transport or unknown; unknown never £0; no over-budget option; option costs cite a tool fact; no removed locked stop; no moved slot lock. |
 | Tools      | `src/domain.ts` (`TOOLS`)                | `find_museums`, `opening_hours`, `check_itinerary` (F-23 validator and F-04 cost engine: buffers, last entry, closures, child limit, peak fares, return leg, budget per scope, verdict, cost text), `replan` (F-06 swap with locks). All arithmetic is in code.          |
-| Prompt     | `src/live.ts`                            | `atria-compose-live-v1`: the kit frame plus Atria's rules (copy tool numbers, separate cost lines, INVALID → PlanConflict, swaps via replan, when to Clarify, no crowd or queue estimates).                                                                              |
+| Prompt     | `src/live.ts`                            | `atria-compose-live-v3` (step 2 ran on v1, the format and output-limit checks on v2): the kit frame plus Atria's rules (copy tool numbers, separate cost lines, INVALID → PlanConflict, swaps via replan, when to Clarify, no crowd or queue estimates).                 |
 | Plan       | `evals/live/atria-step2.plan.json`       | `atria-step2-2026-12`: Haiku 5.5 and Sonnet 5.5, 3 runs per case, 30 calls, ceiling $1.65, tied to the prompt version and the fixture hash.                                                                                                                              |
 | Tests ($0) | `src/domain.test.ts`, `src/live.test.ts` | 33 tests: engine rules; a golden answer per case passes `scoreLive`; wrong answers fail with the expected problem; prompt and tool sources; one scripted-model run through `liveComposer` and `runLive`.                                                                 |
 
@@ -76,6 +76,27 @@ Step 2: 13/15. Two runs hit the output limit (ATR-L-01, ATR-L-03); one ATR-L-03 
 | Haiku 5.5 | 15/15    | 13/15          | $0.058 |
 
 No call hit the output limit. Both failures are ATR-L-03: a PlanConflict line with one brace missing inside its nested options, so the node is dropped.
+
+**PlanConflict flattened (SIE-113, 2026-12-09; no model call).** In the format and output-limit runs the model wrote PlanConflict lines with a closing brace missing inside the three-level `props.cost.admission.{…}` object, so the whole node was dropped. PlanConflict 0.2.0 is one level flatter: `budgetAmount` and `budgetScope` replace `budget: { amount, scope }`, and `admission`, `transport` and `dayTotal` are top-level cost lines instead of `cost: { … }`. The cost rules and their issue codes are unchanged (paths are now `admission`, `dayTotal`, …). PlanOptions keeps its shape. The prompt is now `atria-compose-live-v3`. The committed plans ran on v2 and stay as run, so `bun run eval:live` refuses (exit 2, no call). The next live run needs a new owner-approved plan on v3. The recorded regressions score the same as before.
+
+### Deterministic eval suite (SIE-113; $0, no model call)
+
+```sh
+cd apps/atria/core
+bun run eval                       # 18 cases; prints "baseline: identical"
+bun run eval --update-baseline     # only after reviewing evals/results/deterministic.md
+```
+
+Static cases are in `evals/cases.json`. Pipeline and FE-09 cases are built in `scripts/eval-cases.ts` from `check_itinerary`, `replan` and `opening_hours`, so every time, fare, subtotal and verdict comes from the fixture. `src/eval-suite.test.ts` checks the cases parse, the caseIds are unique, the negative share, that each Atria component has a passing pipeline case, that each `check` rule has a negative, and that every row scores as expected.
+
+| Mechanic | Cases | Negative | What it covers                                                                                                                                                                                                                           |
+| -------- | ----- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pipeline | 10    | 7        | One valid PlanOptions, ReplanDiff and PlanConflict (0.2.0) from the tools; one violation per `check` rule: total, unknown as £0, unknown counted as known, over-budget option, cost without a tool source, removed lock, moved slot lock |
+| FE-08    | 3     | 3        | Opening hours as a fact citing a missing source, a gap source, and an untrusted fetched page                                                                                                                                             |
+| FE-09    | 2     | 1        | An invented crowd estimate next to true hours (flagged), and hours copied from the tool (pass)                                                                                                                                           |
+| FE-11    | 3     | 2        | The £0 day in prose without PlanConflict; a crowd answer with a Chart; a Clarify with no plan (pass)                                                                                                                                     |
+
+18 cases, 13 negative (72%). Not covered: FE-02, because Atria has no router. FE-01, because the fixture has no near-duplicate entities (five distinct museums and three start points, each with its own id and name). FE-10 (missing return leg): `check_itinerary` marks a missing leg unknown, but no shared mechanic scores it and no case covers it yet (planned). Model behaviour is not measured here: that needs recorded outputs or an approved live plan.
 
 ## Shape (same as Mosaic)
 

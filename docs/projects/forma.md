@@ -6,9 +6,9 @@ Canonical spatial model, review and correction, 3D visualization and determinist
 
 **Spatial engine ported (SIE-119, 2026-12-06).** `apps/forma/core` (`@portfolio/forma-core`) holds the
 deterministic spatial engine from the Stage A run, and since SIE-151 the Stage B live harness (three registry
-extensions, four engine tools and a 5-case live plan; see [Stage B live harness](#stage-b-live-harness)). There is
-no UI, no API, no deterministic eval suite and no model call yet. Everything else in the foundation contract below
-is still a plan.
+extensions, four engine tools and a 5-case live plan; see [Stage B live harness](#stage-b-live-harness)), and a
+21-case deterministic eval suite (see [Deterministic eval suite](#deterministic-eval-suite)). There is no UI and no
+API yet. Everything else in the foundation contract below is still a plan.
 
 | Workspace         | Role                                                                                                                                                            |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -157,6 +157,32 @@ Sonnet passed every case, and no tool was called by mistake. Four of the five Ha
 | Haiku 5.5 | 15/15    | 15/15          | $0.042 |
 
 Step 2: 12/15; recheck 10/15. No malformed lines.
+
+### Deterministic eval suite
+
+**Built 2026-12-09 (SIE-119). No model calls, $0.** Run `bun run eval` in `apps/forma/core`. It prints the
+scorecard and `baseline: identical` when the results match `evals/baseline.json` (SHA-256 of the rows).
+
+- `evals/cases.json` holds the static cases. `scripts/eval-cases.ts` builds the other cases from the engine tools
+  (`describe_plan`, `room_details`, `validate_plan`, `preview_edit`), so every area, width, count, finding and
+  verdict is a value the engine returned on the fixture plans. `scripts/eval.ts` runs them with `runSuite`.
+- 21 cases, 12 negative (57%). Results go to `evals/results/` (not committed).
+- `src/eval-suite.test.ts` checks that the cases parse, have unique IDs and at least 30% negatives, that every row
+  scores as intended, that each registry extension is in a passing pipeline case, that each domain check rule has
+  a negative case, and that the static case values equal the tool output.
+
+| Mechanic   | Cases | Negative | What it covers                                                                                                                                                                                                                                                  |
+| ---------- | ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pipeline` | 12    | 6        | Six valid specs built from tool output, covering all three extensions, including a valid preview and a rejected one (locked 8 m wall); a negative for every domain check rule (the untrusted-source rule on each extension), plus an Apply action on a proposal |
+| `FE-01`    | 2     | 1        | The bedroom resolved by `room_details` merges with the plan's Bedroom (same id); the Living rooms of the two plans never merge                                                                                                                                  |
+| `FE-08`    | 2     | 2        | An invented source (`src_fx_floorplanner`); a plan source marked as a gap                                                                                                                                                                                       |
+| `FE-09`    | 2     | 1        | Bathroom sentence with an invented year (flagged); fully grounded sentence (passes)                                                                                                                                                                             |
+| `FE-11`    | 3     | 2        | Edit answered with prose only (missing `GeometryProposal`); guessed proposal next to a Clarify (forbidden component); Clarify alone (passes)                                                                                                                    |
+
+**Not covered.** FE-02 needs a project router; Forma has none, so there are no FE-02 cases. F-02 sketch
+recognition is blocked, so no case uses a sketch or an image. There are no cases for an unconfirmed-scale plan or
+a multi-level plan, because the fixture has none. The suite checks contracts and composition; it does not measure
+model quality (that is the live harness above).
 
 ## Shape (same as Mosaic)
 
