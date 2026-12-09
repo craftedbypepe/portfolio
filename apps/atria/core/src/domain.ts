@@ -100,14 +100,18 @@ const costSchema = (label: z.ZodType<string>) =>
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** PC-01 and F-04 subtotal rules: unknown ⇔ no amount; the day total is the sum, or unknown. */
+/**
+ * PC-01 and F-04 subtotal rules: unknown ⇔ no amount; the day total is the sum, or unknown. `path` prefixes the
+ * three lines; it is empty when they are top-level props (PlanConflict 0.2.0).
+ */
 export function costIssues(cost: Cost, path: string): Issue[] {
+  const at = (name: string) => (path ? `${path}.${name}` : name);
   const issues: Issue[] = [];
   for (const [name, line] of Object.entries(cost))
     if ((line.status === 'unknown') !== (line.amount === null))
       issues.push({
         code: 'unknown_amount_mismatch',
-        path: `${path}.${name}`,
+        path: at(name),
         msg: 'an unknown line has no amount, and a known line needs one',
       });
   const { admission, transport, dayTotal } = cost;
@@ -115,7 +119,7 @@ export function costIssues(cost: Cost, path: string): Issue[] {
     if (dayTotal.status !== 'unknown')
       issues.push({
         code: 'unknown_counted_as_known',
-        path: `${path}.dayTotal`,
+        path: at('dayTotal'),
         msg: 'the day total is unknown when a part is unknown',
       });
   } else if (
@@ -126,7 +130,7 @@ export function costIssues(cost: Cost, path: string): Issue[] {
   )
     issues.push({
       code: 'total_mismatch',
-      path: `${path}.dayTotal`,
+      path: at('dayTotal'),
       msg: 'the day total must equal admission + transport',
     });
   return issues;
@@ -243,11 +247,13 @@ export const ReplanDiff = defineComponent({
   },
 });
 
+// 0.2.0 (SIE-113): budget and cost are flat top-level props. In Stage B (ATR-L-03, 2026-12-07) the model left a
+// brace out inside the three-level `cost.admission.{…}` object, so the whole node was dropped.
 export const PlanConflict = defineComponent({
   type: 'PlanConflict',
-  version: '0.1.0',
+  version: '0.2.0',
   description:
-    'Why no plan fits (e.g. the budget), naming each cost part, with two to four fixes the visitor can choose.',
+    'Why no plan fits (e.g. the budget), naming each cost part as its own top-level line (admission, transport, dayTotal) next to budgetAmount and budgetScope, with two to four fixes the visitor can choose.',
   useWhen: 'check_itinerary returned INVALID, or a replan would break a lock.',
   avoidWhen: 'A VALID or UNVERIFIED option exists for the stated constraints.',
   role: 'primary',
@@ -257,18 +263,19 @@ export const PlanConflict = defineComponent({
     z.strictObject({
       title: c.label,
       reason: c.text,
-      budget: z.strictObject({
-        amount: z.number().min(0).max(10_000),
-        scope: z.enum(['combined', 'admission_only']),
-      }),
-      cost: costSchema(c.label),
+      budgetAmount: z.number().min(0).max(10_000),
+      budgetScope: z.enum(['combined', 'admission_only']),
+      admission: costLine(c.label),
+      transport: costLine(c.label),
+      /** "For information": admission + transport, unknown if either part is. */
+      dayTotal: costLine(c.label),
       fixes: z
         .array(z.strictObject({ id: c.itemId, label: c.label }))
         .min(1)
         .max(4),
       sourceRef: c.sourceRef,
     }),
-  check: (p) => costIssues(p.cost, 'cost'),
+  check: ({ admission, transport, dayTotal }) => costIssues({ admission, transport, dayTotal }, ''),
 });
 
 export const ATRIA_EXTENSIONS = [PlanOptions, ReplanDiff, PlanConflict];

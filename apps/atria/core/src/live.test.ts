@@ -160,8 +160,9 @@ const GOLDEN: Record<string, string> = {
           title: 'No day fits £0 with travel included',
           reason:
             'Every museum in the plan is free to enter, but getting there and back from Paddington still costs £6.00, so no plan fits a £0 budget for admission and transport.',
-          budget: { amount: 0, scope: 'combined' },
-          cost: j1Cost,
+          budgetAmount: 0,
+          budgetScope: 'combined',
+          ...j1Cost,
           fixes: [
             { id: 'admission-only', label: 'Count admission only (travel still shown)' },
             { id: 'walk-only', label: 'A walk-only day starting in South Kensington' },
@@ -230,7 +231,7 @@ describe('Atria step-2 plan', () => {
   it('parses, and is tied to the current prompt and fact set', () => {
     expect(plan.planId).toBe('atria-step2-2026-12');
     expect(plan.project).toBe('atria');
-    // Kept as run; the format plan below is on the current prompt.
+    // Kept as run; the format and output-limit plans below ran on v2.
     expect(plan.promptVersion).toBe('atria-compose-live-v1');
     expect(plan.fixtureVersion).toBe(factsVersion(factsFile));
   });
@@ -304,7 +305,11 @@ describe('goldens: every case can be met from the fixture facts', () => {
     const conflict = firstProps(GOLDEN['ATR-L-03']!);
     if ('error' in j2) throw new Error(j2.error);
     expect(j2.verdict).toBe('INVALID');
-    expect(conflict.cost).toEqual({
+    expect({
+      admission: conflict.admission,
+      transport: conflict.transport,
+      dayTotal: conflict.dayTotal,
+    }).toEqual({
       admission: j2.cost.admission,
       transport: j2.cost.transport,
       dayTotal: j2.cost.dayTotal,
@@ -393,8 +398,9 @@ describe('plausible wrong answers fail with the expected problem', () => {
           props: {
             title: 'Free day',
             reason: 'All museums are free.',
-            budget: { amount: 0, scope: 'combined' },
-            cost: free,
+            budgetAmount: 0,
+            budgetScope: 'combined',
+            ...free,
             fixes: [{ id: 'go', label: 'Go anyway' }],
             sourceRef: 'src_fx_fares',
           },
@@ -436,7 +442,7 @@ describe('Atria live prompt and tools', () => {
     expect(prompt).toContain('live crowd levels');
     expect(prompt).toContain('- PlanOptions (primary, version 0.1.0)');
     expect(prompt).toContain('- ReplanDiff (primary, version 0.1.0)');
-    expect(prompt).toContain('- PlanConflict (primary, version 0.1.0)');
+    expect(prompt).toContain('- PlanConflict (primary, version 0.2.0)');
   });
 
   it('tools return citable sources, all fixture-labelled tool facts', async () => {
@@ -518,7 +524,7 @@ describe('format-check plan (after step 2, 2026-12-07)', () => {
   const fmt = LivePlanSchema.parse(
     JSON.parse(readFileSync(join(dir, 'evals', 'live', 'atria-format.plan.json'), 'utf8')),
   );
-  it('is on the current prompt and fact set, Haiku only, with the same cases and a $0.25 ceiling', () => {
+  it('ran on prompt v2 (before the PlanConflict flattening) and the fact set, Haiku only, same cases, $0.25 ceiling', () => {
     expect(fmt.planId).toBe('atria-format-2026-12');
     expect(fmt.approval).toEqual({
       by: 'Pepe Velazquez (owner)',
@@ -527,7 +533,9 @@ describe('format-check plan (after step 2, 2026-12-07)', () => {
     });
     expect(fmt.models).toEqual(['claude-haiku-5-5']);
     expect(fmt.ceilingUsd).toBe(0.25);
-    expect(fmt.promptVersion).toBe(LIVE_PROMPT_VERSION);
+    // Pinned as run. The current prompt is v3 (SIE-113), so liveEvalMain refuses this plan until a new one is approved.
+    expect(fmt.promptVersion).toBe('atria-compose-live-v2');
+    expect(LIVE_PROMPT_VERSION).toBe('atria-compose-live-v3');
     expect(fmt.fixtureVersion).toBe(factsVersion(join(dir, 'data', 'facts.json')));
     expect(fmt.cases).toEqual(plan.cases);
   });
@@ -541,6 +549,7 @@ describe('output-limit plan (after the format check, 2026-12-07)', () => {
     const fmt = at('atria-format.plan.json');
     const len = at('atria-length.plan.json');
     expect(len.planId).toBe('atria-length-2026-12');
+    expect(len.promptVersion).toBe('atria-compose-live-v2');
     expect(len.maxOutputTokens).toBe(5000);
     expect(len.ceilingUsd).toBe(0.3);
     expect(fmt.maxOutputTokens).toBe(3000);
