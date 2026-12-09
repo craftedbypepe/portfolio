@@ -24,6 +24,7 @@
     "lint": "eslint .",
     "test": "vitest run --testTimeout=30000",
     "bench": "bun scripts/bench.ts",
+    "eval": "bun scripts/eval.ts",
     "eval:live": "bun scripts/live-eval.ts"
   },
   "dependencies": {
