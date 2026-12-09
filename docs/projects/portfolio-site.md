@@ -82,6 +82,39 @@ Step 2: 13/15. The one failure (PS-L-01) hit the output limit.
 
 No call hit the output limit. Both failures came from src lines that did not copy the tool's source object verbatim (missing `id`, `tool` or `title`).
 
+### Deterministic eval suite (SIE-121)
+
+A $0 suite on the shared runner (`@portfolio/evals`). It never calls a model. The facts are Phase 4 fixtures
+(repo-derived and unverified, or placeholders), so the suite tests the code, not the owner's career.
+
+```sh
+cd apps/portfolio-site/core
+bun run eval                       # prints "baseline: identical"
+bun run eval -- --update-baseline  # only after reviewing evals/results/deterministic.md
+```
+
+Static cases are in `evals/cases.json`. `scripts/eval-cases.ts` adds cases built from the fact set and the tools
+(`find_projects`, `list_projects`, `career_evidence`, `toSource`), so every project, claim and source value comes
+from `data/facts.json`, and every cited source is in `ALLOWED_SOURCES`. `src/eval-suite.test.ts` checks the cases
+parse, IDs are unique, negatives are at least 30%, every registry extension appears in a passing pipeline case, and
+every row scores as expected.
+
+22 cases, 16 negative (73%):
+
+| Mechanic | Cases | Negative | What it covers                                                                                                                                                                                                                            |
+| -------- | ----- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pipeline | 12    | 9        | One valid spec per extension (`ProjectLauncher`, `ProjectComparison`, `CareerTimeline`); one violation per domain rule; the Stage B src lines that were not verbatim tool sources (regression PS-R-02), which make the launcher fall back |
+| FE-08    | 3     | 3        | A reference to a source not in `sources`, a source with no value (`null`), and a malformed src line copied from PS-R-02                                                                                                                   |
+| FE-11    | 3     | 2        | The overview without `ProjectLauncher`; a career answer as a `CareerTimeline` of placeholders; a correct Forma launcher                                                                                                                   |
+| FE-09    | 2     | 1        | An invented year next to a true Mosaic sentence; a fully grounded Forma sentence                                                                                                                                                          |
+| FE-01    | 2     | 1        | Atria and Atelier (similar names, different slugs) never merge; "Forma" with a Greek omicron still matches                                                                                                                                |
+
+**Not covered.** FE-02: this project has no router, so there are no routing cases. `claim_withdrawn`: the fact set
+has no withdrawn claim, so the rule cannot be triggered from fixture data. A well-formed but invented source (for
+example `src_cv` with every field) passes the registry; only the live scorer checks `ALLOWED_SOURCES`, and that is
+tested in `src/live.test.ts`. Answer behaviour (forbidden patterns such as invented employers or salary figures) is
+scored by the live harness, not here.
+
 ## Architecture
 
 Use the shared foundation described in [architecture](../portfolio-architecture.md). Keep domain tools, data, prompts and components isolated. Verify sources, licensing and project-specific acceptance gates before release.
