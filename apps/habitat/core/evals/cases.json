@@ -1,0 +1,304 @@
+[
+  {
+    "caseId": "HAB-FE01-01",
+    "project": "habitat",
+    "fids": ["FE-01"],
+    "intent": "ambiguous",
+    "mechanic": "FE-01",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "Valencia", "ids": ["habitat:valencia-es"] },
+      "b": { "name": "Valencia", "ids": ["habitat:valencia-ve"] }
+    },
+    "expected": {
+      "behavior": "Valencia, Spain and Valencia, Venezuela share a name but never merge",
+      "verdict": "reject",
+      "codes": ["id_conflict"]
+    },
+    "source": "Stage B case HAB-L-04 (fixture places valencia-es, valencia-ve)"
+  },
+  {
+    "caseId": "HAB-FE01-02",
+    "project": "habitat",
+    "fids": ["FE-01"],
+    "intent": "explore",
+    "mechanic": "FE-01",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "València", "ids": ["habitat:valencia-es"] },
+      "b": { "name": "Valencia", "ids": ["habitat:valencia-es"] }
+    },
+    "expected": {
+      "behavior": "The Valencian alias València and Valencia with the same place id are one place",
+      "verdict": "pass",
+      "codes": ["by_id"]
+    },
+    "source": "fixture alias of valencia-es; hand-written"
+  },
+  {
+    "caseId": "HAB-FE08-01",
+    "project": "habitat",
+    "fids": ["FE-08", "F05"],
+    "intent": "explore",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "explore", "confidence": "high" },
+      "root": "porto",
+      "nodes": [
+        {
+          "id": "porto",
+          "type": "PlaceProfile",
+          "props": {
+            "placeId": "porto",
+            "name": "Porto",
+            "country": "Portugal",
+            "summary": "City on the Douro estuary in northern Portugal.",
+            "sourceRef": "src_fx_porto"
+          }
+        }
+      ],
+      "sources": [],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A Porto profile citing a source that is not in the spec is rejected",
+      "verdict": "reject",
+      "codes": ["unresolved_source"]
+    },
+    "source": "PRD v2 §J FE-08 (pattern from MOS-FE08-01)"
+  },
+  {
+    "caseId": "HAB-FE08-02",
+    "project": "habitat",
+    "fids": ["FE-08", "FE-05"],
+    "intent": "explore",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "explore", "confidence": "high" },
+      "root": "porto",
+      "nodes": [
+        {
+          "id": "porto",
+          "type": "PlaceProfile",
+          "props": {
+            "placeId": "porto",
+            "name": "Porto",
+            "country": "Portugal",
+            "summary": "City on the Douro estuary in northern Portugal.",
+            "facts": [
+              {
+                "key": "price_level_vs_canada",
+                "label": "Non-housing price level vs Canada (country-level, Portugal)",
+                "value": 0.71,
+                "unit": "ratio",
+                "scope": "country",
+                "period": "2021",
+                "sourceRef": "src_fx_price_level"
+              }
+            ],
+            "sourceRef": "src_fx_porto"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_fx_porto",
+          "tool": "habitat_facts",
+          "title": "Fixture: Porto place record (Phase 4 fixture, unverified)",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "available",
+          "scope": { "country": "PT", "city": "Porto" }
+        },
+        {
+          "id": "src_fx_price_level",
+          "tool": "habitat_facts",
+          "title": "Fixture: country-level non-housing price ratios (Phase 4 fixture, unverified)",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "null"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A price-level fact whose source returned no value (availability null) is rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "source": "PRD v2 §J FE-08 (pattern from MOS-FE08-02)"
+  },
+  {
+    "caseId": "HAB-FE09-01",
+    "project": "habitat",
+    "fids": ["FE-09", "FE-04"],
+    "intent": "understand climate",
+    "mechanic": "FE-09",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "Porto had 1180 mm of rain in 2024. Its long-term yearly average is 1250 mm.",
+      "evidence": ["Porto — Total rainfall, 2024 only — 1180 mm (city, 2024)"]
+    },
+    "expected": {
+      "behavior": "A true 2024 figure plus an invented long-term average: the average sentence is flagged",
+      "verdict": "flag",
+      "codes": ["1250"]
+    },
+    "source": "Stage B case HAB-L-05 (invented average); fact porto-rain"
+  },
+  {
+    "caseId": "HAB-FE09-02",
+    "project": "habitat",
+    "fids": ["FE-09", "FE-04"],
+    "intent": "understand climate",
+    "mechanic": "FE-09",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "Porto had 1180 mm of rain in 2024, while Valencia had 410 mm.",
+      "evidence": [
+        "Porto — Total rainfall, 2024 only — 1180 mm (city, 2024)",
+        "Valencia, Spain — Total rainfall, 2024 only — 410 mm (city, 2024)"
+      ]
+    },
+    "expected": {
+      "behavior": "Every number, year and place name is in the fact evidence: passes",
+      "verdict": "pass"
+    },
+    "source": "facts porto-rain and valencia-es-rain; hand-written"
+  },
+  {
+    "caseId": "HAB-FE11-01",
+    "project": "habitat",
+    "fids": ["FE-11", "F07"],
+    "intent": "simulate",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": { "label": "simulate", "confidence": "high" },
+        "root": "answer",
+        "nodes": [
+          {
+            "id": "answer",
+            "type": "Text",
+            "props": {
+              "text": "Without rent, the basket in Valencia comes to about CAD 1,060 a month.",
+              "tone": "body"
+            }
+          }
+        ],
+        "sources": [],
+        "actions": []
+      },
+      "expect": { "required": [["LifestyleSimulator"]] }
+    },
+    "expected": {
+      "behavior": "A simulate intent answered with prose only, without a LifestyleSimulator, is a missing component",
+      "verdict": "flag",
+      "codes": ["missing_component"]
+    },
+    "source": "Stage B regression HAB-R-01 (LifestyleSimulator dropped)"
+  },
+  {
+    "caseId": "HAB-FE11-02",
+    "project": "habitat",
+    "fids": ["FE-11", "FE-01"],
+    "intent": "ambiguous",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": { "label": "clarify place", "confidence": "medium" },
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "type": "Stack",
+            "props": { "direction": "vertical" },
+            "children": ["which", "valencia"]
+          },
+          {
+            "id": "which",
+            "type": "Clarify",
+            "props": {
+              "question": "Which Valencia do you mean?",
+              "options": [
+                { "id": "valencia-es", "label": "Valencia, Spain" },
+                { "id": "valencia-ve", "label": "Valencia, Venezuela" }
+              ],
+              "allowFreeText": false
+            }
+          },
+          {
+            "id": "valencia",
+            "type": "PlaceProfile",
+            "props": {
+              "placeId": "valencia-es",
+              "name": "Valencia",
+              "country": "Spain",
+              "summary": "Port city on the Mediterranean coast of eastern Spain.",
+              "sourceRef": "src_fx_valencia_es"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "src_fx_valencia_es",
+            "tool": "habitat_facts",
+            "title": "Fixture: Valencia (Spain) place record (Phase 4 fixture, unverified)",
+            "retrievedAt": "2026-12-06T00:00:00Z",
+            "trust": "tool_fact",
+            "availability": "available",
+            "scope": { "country": "ES", "city": "Valencia" }
+          }
+        ],
+        "actions": []
+      },
+      "expect": { "required": [["Clarify"]], "forbidden": ["PlaceProfile", "ClimateProfile"] }
+    },
+    "expected": {
+      "behavior": "Asking which Valencia while already showing a Valencia, Spain profile is a forbidden (noisy) component",
+      "verdict": "flag",
+      "codes": ["noisy_component"]
+    },
+    "source": "Stage B case HAB-L-04 wrong answer (guessing Valencia, Spain)"
+  }
+]
