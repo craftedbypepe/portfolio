@@ -23,6 +23,7 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "eval": "bun scripts/eval.ts",
     "eval:live": "bun scripts/live-eval.ts"
   },
   "dependencies": {

@@ -14,6 +14,7 @@ const evalsDir = join(root, 'evals', 'live');
 process.exit(
   await liveEvalMain({
     evalsDir,
+    // This plan ran on prompt v2, so it now refuses (exit 2, no call): a new owner-approved plan on prompt v3 is needed before the next live run.
     planFile: join(evalsDir, 'habitat-length.plan.json'),
     factsFile: join(root, 'data', 'facts.json'),
     promptVersion: LIVE_PROMPT_VERSION,
