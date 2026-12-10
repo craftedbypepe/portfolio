@@ -22,7 +22,7 @@ export const RecordedFixtureSchema = z.strictObject({
   request: DemoKeyInputSchema,
   mode: z.literal('recorded'),
   recordedAt: z.iso.date(),
-  /** Fixtures expire: source data changes, and some licences limit caching (e.g. V&A, 4 weeks). */
+  /** Fixtures expire: source data changes, and some licences limit caching (e.g. 4 weeks). */
   expiresAt: z.iso.date(),
   generator: z.strictObject({
     kind: z.enum(['hand-authored', 'scripted', 'model']),

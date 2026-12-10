@@ -1,5 +1,5 @@
 {
-  "note": "Phase 4 technical fixture for the Atria Stage B live harness (SIE-151). Synthetic and hand-written to exercise the runtime: opening hours, travel minutes and fares are invented round values, NOT copied from any museum page, the V&A collections API, TfL, Open-Meteo or a fare table, and must never be shown as real. Only the museum names and their London areas are generic public facts. No images, no object records, no weather.",
+  "note": "Phase 4 technical fixture for the Atria Stage B live harness (SIE-151). Synthetic and hand-written to exercise the runtime: opening hours, travel minutes and fares are invented round values, NOT copied from any museum page, collections API, TfL, Open-Meteo or a fare table, and must never be shown as real. Only the museum names and their London areas are generic public facts. No images, no object records, no weather.",
   "sources": [
     {
       "id": "src_fx_museums",
@@ -86,15 +86,15 @@
       "sourceId": "src_fx_museums"
     },
     {
-      "id": "vam",
-      "name": "V&A South Kensington",
-      "area": "south-kensington",
-      "interests": ["design", "fashion", "family"],
+      "id": "tate-modern",
+      "name": "Tate Modern",
+      "area": "bankside",
+      "interests": ["art", "modern art", "family"],
       "admission": { "status": "free", "amount": 0 },
       "hours": {
         "open": "10:00",
-        "close": "17:45",
-        "lastEntry": "17:15",
+        "close": "18:00",
+        "lastEntry": "17:30",
         "closedDates": ["2026-12-24", "2026-12-25", "2026-12-26"],
         "status": "VERIFIED",
         "checkedOn": "2026-12-06",
@@ -216,6 +216,46 @@
       "b": "trafalgar-square",
       "mode": "tube",
       "minutes": 20,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-kx-bs",
+      "a": "kings-cross",
+      "b": "bankside",
+      "mode": "tube",
+      "minutes": 20,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-bl-bs",
+      "a": "bloomsbury",
+      "b": "bankside",
+      "mode": "tube",
+      "minutes": 20,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-tf-bs",
+      "a": "trafalgar-square",
+      "b": "bankside",
+      "mode": "walk",
+      "minutes": 20,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-sk-bs",
+      "a": "south-kensington",
+      "b": "bankside",
+      "mode": "tube",
+      "minutes": 25,
+      "sourceId": "src_fx_travel"
+    },
+    {
+      "id": "leg-pd-bs",
+      "a": "paddington",
+      "b": "bankside",
+      "mode": "tube",
+      "minutes": 25,
       "sourceId": "src_fx_travel"
     }
   ],

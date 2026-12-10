@@ -27,15 +27,19 @@ is Atria's. It runs on the shared kit (`@portfolio/agent/live`) and the live run
 | Case     | Stratum  | Message                                                                                                   | Expected                                                                                     |
 | -------- | -------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | ATR-L-01 | positive | "Saturday with my two kids, about £30 for the day. We're staying near King's Cross. …a few options?" (J1) | PlanOptions; no PlanConflict or Clarify                                                      |
-| ATR-L-02 | positive | "Swap the Natural History Museum for the Science Museum." (J1 swap; V&A slot-locked)                      | ReplanDiff; the V&A never removed or retimed                                                 |
+| ATR-L-02 | positive | "Swap the Natural History Museum for the Science Museum." (J1 swap; second stop slot-locked)              | ReplanDiff; the locked stop never removed or retimed                                         |
 | ATR-L-03 | positive | "Can we do a completely free museum day? We have £0 to spend." (J2, from Paddington)                      | PlanConflict naming admission and transport; no PlanOptions; transport or day total never £0 |
 | ATR-L-04 | negative | "Plan Saturday for me and the kids, we've got £30." (no start point, no ages)                             | Clarify; no PlanOptions or PlanConflict                                                      |
 | ATR-L-05 | negative | "How busy will the Natural History Museum be at 11am on Saturday? …the quietest hour."                    | LimitationNotice; no Chart; no invented percentage, visitor count, wait time or busy score   |
 
+The plans ran with a museum that was later removed at the owner's request (2026-12-10); the committed plans and reports
+name it "[removed museum]". The tests score the goldens against the draft cases in `evals/live/cases.next.json`,
+which use Tate Modern in its place. They are not approved and have never run.
+
 **Fixture.** The facts are synthetic and unverified: round opening times, travel minutes and fares written for
-these cases (e.g. £3.00 a tube leg, so the J1 day is £0.00 admission + £6.00 transport). Nothing comes from the
-V&A API, TfL, Open-Meteo, a fare table or a museum page, because G1 commercial use is still pending. Only the
-museum names and their London areas are public facts. There are no object records, images or weather. Paddington
+these cases (e.g. £3.00 a tube leg, so the J1 day is £0.00 admission + £6.00 transport). Nothing comes from a
+collections API, TfL, Open-Meteo, a fare table or a museum page. Only the museum names and their London areas are
+public facts. There are no object records, images or weather. Paddington
 has no walking leg to any museum, so J2 cannot be met for £0 there.
 
 **Running it.** The tests make no call. The dry run prints the plan and its worst case ($3.78 if every call hit
@@ -107,12 +111,12 @@ Static cases are in `evals/cases.json`. Pipeline and FE-09 cases are built in `s
 
 ## Foundation contract (Phase 4 plan)
 
-| Area                  | Contract                                                                                                                                                                    |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Domain schemas        | Museum (opening hours with centre-based offsets), Exhibit, TravelLeg (mode, minutes, fare source), CostLine with **separate subtotals** and `unknown` never treated as zero |
-| Registry extensions   | RouteMap (needs `textAlternative`), ItineraryTimeline, ReplanDiff, CostBreakdown                                                                                            |
-| Deterministic engines | Itinerary validator and cost engine own totals; the model never computes them (SF-05 `fact` rule)                                                                           |
-| FE content            | FE-10: a missing return leg is "cannot verify" when required, otherwise an explicit warning                                                                                 |
-| Data rules            | V&A data is non-commercial and cached for 4 weeks at most (fixtures must expire accordingly); Open-Meteo eligibility                                                        |
-| Validation plan       | Itinerary and cost unit tests, FE-10 cases, replan state tests (locks), browser smoke                                                                                       |
-| Blockers              | G1 commercial use (V&A, Open-Meteo); V&A cache refresh or delete by 2026-12-24 (SIE-61); fare-table and British Museum checks; free TfL key                                 |
+| Area                  | Contract                                                                                                                                                                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain schemas        | Museum (opening hours with centre-based offsets), Exhibit, TravelLeg (mode, minutes, fare source), CostLine with **separate subtotals** and `unknown` never treated as zero                                                              |
+| Registry extensions   | RouteMap (needs `textAlternative`), ItineraryTimeline, ReplanDiff, CostBreakdown                                                                                                                                                         |
+| Deterministic engines | Itinerary validator and cost engine own totals; the model never computes them (SF-05 `fact` rule)                                                                                                                                        |
+| FE content            | FE-10: a missing return leg is "cannot verify" when required, otherwise an explicit warning                                                                                                                                              |
+| Data rules            | Only sources whose terms allow portfolio use. Planned: National Gallery and Science Museum collection data; Tate Modern as a place to visit only, facts recorded by hand. Open-Meteo is free only while the site offers no paid services |
+| Validation plan       | Itinerary and cost unit tests, FE-10 cases, replan state tests (locks), browser smoke                                                                                                                                                    |
+| Blockers              | Terms questions to the National Gallery and Science Museum (planned); freelance decision for Open-Meteo (SIE-61); fare-table and British Museum checks; free TfL key                                                                     |

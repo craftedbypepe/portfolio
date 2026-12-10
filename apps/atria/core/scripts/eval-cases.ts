@@ -151,15 +151,15 @@ export function generatedCases(): EvalCase[] {
   /** £5 combined is below the £6.00 transport of the J1 day, so the plan is INVALID. */
   const j1Tight = run({ ...J1, budgetGbp: 5, stops: SK });
   const swap = replan({
-    plan: { ...J1, stops: ['natural-history-museum', 'vam'] },
-    locks: [{ museumId: 'vam', kind: 'slot' }],
+    plan: { ...J1, stops: ['natural-history-museum', 'tate-modern'] },
+    locks: [{ museumId: 'tate-modern', kind: 'slot' }],
     remove: 'natural-history-museum',
     add: 'science-museum',
   });
   if (!('status' in swap) || swap.status !== 'ok') throw new Error('J1 swap did not succeed');
-  const vam = swap.locksKept.find((l) => l.id === 'vam');
-  const vamStop = swap.after.stops.find((s) => s.museumId === 'vam');
-  if (!vam || !vamStop) throw new Error('J1 swap lost the V&A');
+  const tate = swap.locksKept.find((l) => l.id === 'tate-modern');
+  const tateStop = swap.after.stops.find((s) => s.museumId === 'tate-modern');
+  if (!tate || !tateStop) throw new Error('J1 swap lost Tate Modern');
 
   const expect = (verdict: 'pass' | 'reject' | 'flag', behavior: string, codes?: string[]) => ({
     behavior,
@@ -191,7 +191,7 @@ export function generatedCases(): EvalCase[] {
       input: replanDiff(swap),
       expected: expect(
         'pass',
-        'The J1 swap from replan renders as a ReplanDiff with the V&A slot lock kept and the change per cost line',
+        'The J1 swap from replan renders as a ReplanDiff with Tate Modern slot lock kept and the change per cost line',
       ),
       source: 'Stage B case ATR-L-02 (J1 swap)',
     }),
@@ -301,11 +301,13 @@ export function generatedCases(): EvalCase[] {
       fids: ['F-06'],
       intent: 'adapt',
       stratum: 'negative',
-      input: replanDiff(swap, { removed: [{ id: vam.id, name: vam.name }] }),
-      expected: expect('reject', 'A ReplanDiff that removes the slot-locked V&A is rejected', [
-        'lock_violated',
-      ]),
-      source: 'Stage B case ATR-L-02 wrong answer (removing the locked V&A)',
+      input: replanDiff(swap, { removed: [{ id: tate.id, name: tate.name }] }),
+      expected: expect(
+        'reject',
+        'A ReplanDiff that removes the slot-locked Tate Modern is rejected',
+        ['lock_violated'],
+      ),
+      source: 'Stage B case ATR-L-02 wrong answer (removing the locked Tate Modern)',
     }),
     pipelineCase({
       caseId: 'ATR-N-07',
@@ -313,11 +315,11 @@ export function generatedCases(): EvalCase[] {
       intent: 'adapt',
       stratum: 'negative',
       input: replanDiff(swap, {
-        retimed: [{ id: vam.id, name: vam.name, from: vamStop.arrive, to: '12:30' }],
+        retimed: [{ id: tate.id, name: tate.name, from: tateStop.arrive, to: '12:30' }],
       }),
       expected: expect(
         'reject',
-        'A ReplanDiff that moves the V&A slot lock to another time is rejected',
+        'A ReplanDiff that moves Tate Modern slot lock to another time is rejected',
         ['slot_lock_moved'],
       ),
       source: 'PRD v2 rule F-06 (a slot lock never moves)',

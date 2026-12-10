@@ -1,6 +1,6 @@
 // Atria domain contracts for the Stage B live harness (SIE-151): fact schemas, registry extensions and
 // deterministic tools over a synthetic Phase 4 fixture. Times, fares, subtotals and verdicts are computed here,
-// never by the model (PRD v2 §E deterministic/AI split). Real sources (V&A, TfL, Open-Meteo, museum pages)
+// never by the model (PRD v2 §E deterministic/AI split). Real sources (collections APIs, TfL, Open-Meteo, museum pages)
 // are not used: they wait for the G1 commercial-use answers.
 import { createRuntime, defineComponent, type Issue, type Source } from '@portfolio/genui';
 import { z } from 'zod';
