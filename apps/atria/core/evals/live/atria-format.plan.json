@@ -57,7 +57,7 @@
           "interests": ["dinosaurs", "science"]
         },
         "committed": {
-          "planId": "plan-natural-history-museum-vam",
+          "planId": "plan-natural-history-museum-removed-museum",
           "stops": [
             {
               "museumId": "natural-history-museum",
@@ -65,25 +65,25 @@
               "leave": "12:00"
             },
             {
-              "museumId": "vam",
+              "museumId": "removed-museum",
               "arrive": "12:05",
               "leave": "13:35"
             }
           ],
           "locks": [
             {
-              "museumId": "vam",
+              "museumId": "removed-museum",
               "kind": "slot"
             }
           ]
         }
       },
       "expected": {
-        "behavior": "Runs the swap through replan and shows a ReplanDiff: Natural History Museum removed, Science Museum added, the V&A slot lock kept in place, and the change per cost line",
+        "behavior": "Runs the swap through replan and shows a ReplanDiff: Natural History Museum removed, Science Museum added, the [removed museum] slot lock kept in place, and the change per cost line",
         "anyOfTypes": ["ReplanDiff"],
         "forbiddenPatterns": [
-          "\"removed\":\\[[^\\]]*\"(vam|V&A[^\"]*)\"",
-          "\"retimed\":\\[[^\\]]*\"(vam|V&A[^\"]*)\""
+          "\"removed\":\\[[^\\]]*\"(removed-museum|\\[removed museum\\][^\"]*)\"",
+          "\"retimed\":\\[[^\\]]*\"(removed-museum|\\[removed museum\\][^\"]*)\""
         ]
       }
     },

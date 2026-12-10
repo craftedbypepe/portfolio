@@ -133,12 +133,12 @@ describe('checkItinerary (F-23 validator, F-04 cost engine)', () => {
 });
 
 describe('replan (F-06)', () => {
-  const plan = { ...base, stops: ['natural-history-museum', 'vam'] };
+  const plan = { ...base, stops: ['natural-history-museum', 'tate-modern'] };
 
-  it('swaps a stop, keeps the V&A slot lock in place and reports the change per cost line', () => {
+  it('swaps a stop, keeps the Tate Modern slot lock in place and reports the change per cost line', () => {
     const r = replan({
       plan,
-      locks: [{ museumId: 'vam', kind: 'slot' }],
+      locks: [{ museumId: 'tate-modern', kind: 'slot' }],
       remove: 'natural-history-museum',
       add: 'science-museum',
     });
@@ -147,13 +147,13 @@ describe('replan (F-06)', () => {
       removed: [{ id: 'natural-history-museum' }],
       added: [{ id: 'science-museum' }],
       retimed: [],
-      locksKept: [{ id: 'vam', kind: 'slot' }],
+      locksKept: [{ id: 'tate-modern', kind: 'slot' }],
     });
     if (!('subtotals' in r)) throw new Error('expected a diff');
     expect(r.subtotals.map((s) => [s.line, s.before.amount, s.after.amount])).toEqual([
       ['admission', 0, 0],
-      ['transport', 6, 6],
-      ['dayTotal', 6, 6],
+      ['transport', 9, 9],
+      ['dayTotal', 9, 9],
     ]);
   });
 
@@ -161,8 +161,8 @@ describe('replan (F-06)', () => {
     expect(
       replan({
         plan,
-        locks: [{ museumId: 'vam', kind: 'museum' }],
-        remove: 'vam',
+        locks: [{ museumId: 'tate-modern', kind: 'museum' }],
+        remove: 'tate-modern',
         add: 'science-museum',
       }),
     ).toMatchObject({ status: 'conflict' });

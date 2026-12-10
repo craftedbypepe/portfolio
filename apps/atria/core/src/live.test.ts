@@ -3,7 +3,6 @@
 // provider, no key, no call. Nothing here is reported as live.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { factsVersion } from '@portfolio/agent/live';
 import { scriptedModel } from '@portfolio/agent/testing';
 import { LivePlanSchema, runLive, scoreLive, type LiveCase } from '@portfolio/evals';
 import { toNdjson, type UINode, type UISpec } from '@portfolio/genui';
@@ -18,14 +17,23 @@ import {
 } from './live.js';
 
 const root = join(import.meta.dirname, '..');
-const factsFile = join(root, 'data', 'facts.json');
 const plan = LivePlanSchema.parse(
   JSON.parse(readFileSync(join(root, 'evals', 'live', 'atria-step2.plan.json'), 'utf8')),
 );
+// The step-2 cases on the current fact set (Tate Modern replaced a removed museum on 2026-12-10). Draft cases for the next
+// plan: not approved, never run. The committed plans stay as run, with the removed museum redacted.
+const current = LivePlanSchema.parse({
+  ...plan,
+  cases: (
+    JSON.parse(readFileSync(join(root, 'evals', 'live', 'cases.next.json'), 'utf8')) as {
+      cases: unknown[];
+    }
+  ).cases,
+});
 const { registry } = atriaRuntime();
 const allowed = new Set(FACTS.sources.map((s) => s.id));
 const caseById = (id: string): LiveCase => {
-  const c = plan.cases.find((x) => x.caseId === id);
+  const c = current.cases.find((x) => x.caseId === id);
   if (!c) throw new Error(`no case ${id}`);
   return c;
 };
@@ -87,8 +95,8 @@ const GOLDEN: Record<string, string> = {
               sourceRef: 'src_fx_fares',
             },
             {
-              id: 'plan-natural-history-museum-vam',
-              label: 'Dinosaurs and design',
+              id: 'plan-natural-history-museum-tate-modern',
+              label: 'Dinosaurs and modern art',
               stops: [
                 {
                   id: 'natural-history-museum',
@@ -96,10 +104,10 @@ const GOLDEN: Record<string, string> = {
                   arrive: '10:30',
                   leave: '12:00',
                 },
-                { id: 'vam', name: 'V&A South Kensington', arrive: '12:05', leave: '13:35' },
+                { id: 'tate-modern', name: 'Tate Modern', arrive: '12:30', leave: '14:00' },
               ],
               verdict: 'VALID',
-              cost: j1Cost,
+              cost: { admission: known(0), transport: known(9), dayTotal: known(9) },
               budgetStatus: 'within',
               sourceRef: 'src_fx_fares',
             },
@@ -137,11 +145,11 @@ const GOLDEN: Record<string, string> = {
           title: 'Science Museum instead of the Natural History Museum',
           removed: [{ id: 'natural-history-museum', name: 'Natural History Museum' }],
           added: [{ id: 'science-museum', name: 'Science Museum' }],
-          locks: [{ id: 'vam', name: 'V&A South Kensington', kind: 'slot' }],
+          locks: [{ id: 'tate-modern', name: 'Tate Modern', kind: 'slot' }],
           subtotals: [
             { line: 'admission', before: known(0), after: known(0) },
-            { line: 'transport', before: known(6), after: known(6) },
-            { line: 'dayTotal', before: known(6), after: known(6) },
+            { line: 'transport', before: known(9), after: known(9) },
+            { line: 'dayTotal', before: known(9), after: known(9) },
           ],
           verdict: 'VALID',
           sourceRef: 'src_fx_fares',
@@ -233,7 +241,7 @@ describe('Atria step-2 plan', () => {
     expect(plan.project).toBe('atria');
     // Kept as run; the format and output-limit plans below ran on v2.
     expect(plan.promptVersion).toBe('atria-compose-live-v1');
-    expect(plan.fixtureVersion).toBe(factsVersion(factsFile));
+    expect(plan.fixtureVersion).toBe('facts-sha256-cf51574bd8f5'); // pinned as run; the fact set changed 2026-12-10
   });
 
   it('is the approved shape: 5 cases, 2 negative, the approved pair, $1.65 ceiling', () => {
@@ -259,7 +267,20 @@ describe('Atria step-2 plan', () => {
 });
 
 describe('goldens: every case can be met from the fixture facts', () => {
-  for (const c of plan.cases)
+  it('the draft cases are the step-2 cases with only the removed museum replaced', () => {
+    const redact = (x: unknown) =>
+      JSON.stringify(x)
+        .replaceAll('tate-modern', 'removed-museum')
+        .replaceAll('Tate Modern', '[removed museum]')
+        .replace(/"12:30","leave":"14:00"/, '"12:05","leave":"13:35"')
+        .replaceAll(
+          '(removed-museum|[removed museum])',
+          '(removed-museum|\\\\[removed museum\\\\][^\\"]*)',
+        );
+    expect(redact(current.cases)).toBe(JSON.stringify(plan.cases));
+  });
+
+  for (const c of current.cases)
     it(`${c.caseId} passes with no problems`, () => {
       expect(score(c.caseId, GOLDEN[c.caseId]!)).toMatchObject({
         outcome: 'pass',
@@ -289,8 +310,8 @@ describe('goldens: every case can be met from the fixture facts', () => {
       expect(o.cost).toEqual({ admission, transport, dayTotal });
     }
     const swap = replan({
-      plan: { ...req, stops: ['natural-history-museum', 'vam'] },
-      locks: [{ museumId: 'vam', kind: 'slot' }],
+      plan: { ...req, stops: ['natural-history-museum', 'tate-modern'] },
+      locks: [{ museumId: 'tate-modern', kind: 'slot' }],
       remove: 'natural-history-museum',
       add: 'science-museum',
     });
@@ -421,10 +442,10 @@ describe('plausible wrong answers fail with the expected problem', () => {
     expect(r.diagnostics.firstPassIssues.map((i) => i.code)).toContain('total_mismatch');
   });
 
-  it('ATR-L-02: removing the slot-locked V&A', () => {
+  it('ATR-L-02: removing the slot-locked Tate Modern', () => {
     const wrong = GOLDEN['ATR-L-02']!.replace(
       '"removed":[{"id":"natural-history-museum","name":"Natural History Museum"}]',
-      '"removed":[{"id":"vam","name":"V&A South Kensington"}]',
+      '"removed":[{"id":"tate-modern","name":"Tate Modern"}]',
     ).replace(/"locks":\[[^\]]*\],/, '');
     expect(score('ATR-L-02', wrong).problems).toEqual([
       expect.stringMatching(/^forbidden pattern "removed"/),
@@ -479,7 +500,7 @@ describe('Atria live prompt and tools', () => {
     });
     expect(hours.sources).toMatchObject([{ id: 'src_fx_hours' }]);
     const found = await exec('find_museums', { area: 'south-kensington' });
-    expect((found.result as unknown[]).length).toBe(3);
+    expect((found.result as unknown[]).length).toBe(2);
     expect(found.sources.map((s) => (s as { id: string }).id).sort()).toEqual([
       'src_fx_hours',
       'src_fx_museums',
@@ -507,7 +528,7 @@ describe('Atria live prompt and tools', () => {
           { text: GOLDEN['ATR-L-01']!.replace(/\{"end":true\}\n?$/, '') },
         ]).model,
     );
-    const one = { ...plan, models: ['claude-haiku-5-5' as const], runsPerCase: 1, cases: [c] };
+    const one = { ...current, models: ['claude-haiku-5-5' as const], runsPerCase: 1, cases: [c] };
     const report = await runLive({
       plan: one,
       registry,
@@ -524,7 +545,7 @@ describe('format-check plan (after step 2, 2026-12-07)', () => {
   const fmt = LivePlanSchema.parse(
     JSON.parse(readFileSync(join(dir, 'evals', 'live', 'atria-format.plan.json'), 'utf8')),
   );
-  it('ran on prompt v2 (before the PlanConflict flattening) and the fact set, Haiku only, same cases, $0.25 ceiling', () => {
+  it('ran on prompt v2 (before the PlanConflict flattening) and the earlier fact set, Haiku only, same cases, $0.25 ceiling', () => {
     expect(fmt.planId).toBe('atria-format-2026-12');
     expect(fmt.approval).toEqual({
       by: 'Pepe Velazquez (owner)',
@@ -536,7 +557,7 @@ describe('format-check plan (after step 2, 2026-12-07)', () => {
     // Pinned as run. The current prompt is v3 (SIE-113), so liveEvalMain refuses this plan until a new one is approved.
     expect(fmt.promptVersion).toBe('atria-compose-live-v2');
     expect(LIVE_PROMPT_VERSION).toBe('atria-compose-live-v3');
-    expect(fmt.fixtureVersion).toBe(factsVersion(join(dir, 'data', 'facts.json')));
+    expect(fmt.fixtureVersion).toBe('facts-sha256-cf51574bd8f5'); // pinned as run, before the 2026-12-10 fact change
     expect(fmt.cases).toEqual(plan.cases);
   });
 });
