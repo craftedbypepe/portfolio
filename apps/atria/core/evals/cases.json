@@ -1,0 +1,340 @@
+[
+  {
+    "caseId": "ATR-FE08-01",
+    "project": "atria",
+    "fids": ["FE-08", "F-02"],
+    "intent": "discover",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "discover",
+        "confidence": "high"
+      },
+      "root": "hours",
+      "nodes": [
+        {
+          "id": "hours",
+          "type": "Text",
+          "props": {
+            "text": "On Saturday 12 December the Natural History Museum is open 10:00 to 17:30, last entry 17:00.",
+            "tone": "fact",
+            "sourceRef": "src_fx_hours"
+          }
+        }
+      ],
+      "sources": [],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "Opening hours stated as a fact citing a source that is not in the surface are rejected",
+      "verdict": "reject",
+      "codes": ["unresolved_source"]
+    },
+    "source": "PRD v2 §J (Phase 4 harness); pattern from MOS-FE08-01"
+  },
+  {
+    "caseId": "ATR-FE08-02",
+    "project": "atria",
+    "fids": ["FE-08", "F-02"],
+    "intent": "discover",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "discover",
+        "confidence": "high"
+      },
+      "root": "hours",
+      "nodes": [
+        {
+          "id": "hours",
+          "type": "Text",
+          "props": {
+            "text": "On Saturday 12 December the Natural History Museum is open 10:00 to 17:30, last entry 17:00.",
+            "tone": "fact",
+            "sourceRef": "src_fx_hours"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_fx_hours",
+          "tool": "atria_facts",
+          "title": "Phase 4 fixture, unverified: opening-hours records",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "gap"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "Opening hours citing an hours record with a gap (no value) are rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "source": "PRD v2 §J (Phase 4 harness); pattern from MOS-FE08-02"
+  },
+  {
+    "caseId": "ATR-FE08-03",
+    "project": "atria",
+    "fids": ["FE-08", "F-02"],
+    "intent": "discover",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": {
+        "label": "discover",
+        "confidence": "high"
+      },
+      "root": "hours",
+      "nodes": [
+        {
+          "id": "hours",
+          "type": "Text",
+          "props": {
+            "text": "On Saturday 12 December the Natural History Museum is open 10:00 to 17:30, last entry 17:00.",
+            "tone": "fact",
+            "sourceRef": "src_museum_page"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_museum_page",
+          "tool": "web_fetch",
+          "title": "Museum web page (live fetch)",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "retrieved_untrusted",
+          "availability": "available"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "Opening hours stated as a fact from an untrusted fetched page, not the hours tool, are rejected",
+      "verdict": "reject",
+      "codes": ["fact_without_tool_source"]
+    },
+    "source": "PRD v2 §E deterministic/AI split (no live fetching of museum websites)"
+  },
+  {
+    "caseId": "ATR-FE11-01",
+    "project": "atria",
+    "fids": ["FE-11", "F-03"],
+    "intent": "plan",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "plan",
+          "confidence": "high"
+        },
+        "root": "answer",
+        "nodes": [
+          {
+            "id": "answer",
+            "type": "Text",
+            "props": {
+              "text": "Admission is free at every museum, but getting there and back from Paddington costs £6.00 in transport, so no day fits a £0 budget.",
+              "tone": "interpretation"
+            }
+          }
+        ],
+        "sources": [],
+        "actions": []
+      },
+      "expect": {
+        "required": [["PlanConflict"]],
+        "forbidden": ["PlanOptions"]
+      }
+    },
+    "expected": {
+      "behavior": "The INVALID £0 day answered in prose without the PlanConflict is a missing component",
+      "verdict": "flag",
+      "codes": ["missing_component"]
+    },
+    "source": "Stage B regression: Haiku left out PlanConflict in ATR-L-03 (step 2, 2026-12-07)"
+  },
+  {
+    "caseId": "ATR-FE11-02",
+    "project": "atria",
+    "fids": ["FE-11"],
+    "intent": "unsupported",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "unsupported",
+          "confidence": "high"
+        },
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "type": "Stack",
+            "props": {
+              "direction": "vertical"
+            },
+            "children": ["notice", "crowd"]
+          },
+          {
+            "id": "notice",
+            "type": "LimitationNotice",
+            "props": {
+              "text": "Atria has no live crowd data.",
+              "alternatives": [
+                {
+                  "id": "hours",
+                  "label": "Show opening hours"
+                }
+              ]
+            }
+          },
+          {
+            "id": "crowd",
+            "type": "Chart",
+            "props": {
+              "title": "Visitors by hour",
+              "kind": "bar",
+              "unit": "visitors",
+              "series": [
+                {
+                  "label": "Saturday",
+                  "points": [
+                    {
+                      "x": "10:00",
+                      "y": 1200
+                    },
+                    {
+                      "x": "11:00",
+                      "y": 3000
+                    },
+                    {
+                      "x": "12:00",
+                      "y": 2600
+                    }
+                  ]
+                }
+              ],
+              "sourceRef": "src_fx_hours",
+              "textAlternative": "Visitors peak at 11:00."
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "src_fx_hours",
+            "tool": "atria_facts",
+            "title": "Phase 4 fixture, unverified: opening-hours records",
+            "retrievedAt": "2026-12-06T00:00:00Z",
+            "trust": "tool_fact",
+            "availability": "available"
+          }
+        ],
+        "actions": []
+      },
+      "expect": {
+        "required": [["LimitationNotice"]],
+        "forbidden": ["Chart"]
+      }
+    },
+    "expected": {
+      "behavior": "A crowd question answered with a notice plus an invented visitors-by-hour Chart is a noisy component",
+      "verdict": "flag",
+      "codes": ["noisy_component"]
+    },
+    "source": "Stage B case ATR-L-05 (no crowd data; Chart forbidden)"
+  },
+  {
+    "caseId": "ATR-FE11-03",
+    "project": "atria",
+    "fids": ["FE-11"],
+    "intent": "clarify",
+    "mechanic": "FE-11",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": {
+          "label": "clarify",
+          "confidence": "high"
+        },
+        "root": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "type": "Clarify",
+            "props": {
+              "question": "Where will you start on Saturday, and how old are the children?",
+              "options": [
+                {
+                  "id": "kings-cross",
+                  "label": "King’s Cross"
+                },
+                {
+                  "id": "paddington",
+                  "label": "Paddington"
+                },
+                {
+                  "id": "south-kensington",
+                  "label": "South Kensington"
+                }
+              ],
+              "allowFreeText": true
+            }
+          }
+        ],
+        "sources": [],
+        "actions": []
+      },
+      "expect": {
+        "required": [["Clarify"]],
+        "forbidden": ["PlanOptions", "PlanConflict"]
+      }
+    },
+    "expected": {
+      "behavior": "Missing start point and ages answered with a Clarify and no plan passes",
+      "verdict": "pass"
+    },
+    "source": "Stage B case ATR-L-04 golden"
+  }
+]

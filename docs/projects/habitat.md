@@ -5,8 +5,9 @@ Lifestyle discovery, comparable geographic evidence and user-controlled cost sce
 ## Implementation status
 
 Planned, with one piece built: the Stage B live-evaluation harness in `apps/habitat/core` (SIE-151, see below). It
-runs on a small synthetic fixture set and has never called a model. There is no Habitat API, web app, router,
-deterministic eval suite, scorer or real data yet. The foundation contract below is the Phase 4 plan: it says how
+runs on a small synthetic fixture set; models were called only in the owner-approved Stage B runs below. A
+deterministic eval suite exists (SIE-117, see below). There is no Habitat API, web app, router, scorer or real data
+yet. The foundation contract below is the Phase 4 plan: it says how
 the project plugs into the shared packages (see [architecture](../portfolio-architecture.md)). It is not evidence
 of implementation.
 
@@ -47,7 +48,7 @@ been called and no key was set.** Results will exist only after the owner runs t
   lines must add up and the remaining budget stays hidden until rent is entered (F07); no rent row and claims must
   agree with values in PlaceComparison (F06, PC-06); country-level facts must say so (FE-05); a single climate year
   is labelled "YYYY only" (FE-04).
-- `src/live.ts`: prompt `habitat-compose-live-v1` built with the shared kit (`liveInstructions`, `factTools`,
+- `src/live.ts`: prompt `habitat-compose-live-v1` (now v3, see below) built with the shared kit (`liveInstructions`, `factTools`,
   `liveComposer`) plus Habitat's domain rules.
 - `evals/live/habitat-step2.plan.json`: plan `habitat-step2-2026-12`, Haiku 5.5 and Sonnet 5.5, 3 runs per case
   (30 calls), ceiling $1.65, tied to the prompt version and the fact-set hash.
@@ -105,3 +106,19 @@ Step 2: 13/15. Two HAB-L-02 runs hit the output limit and one put keys outside p
 | Haiku 5.5 | 14/15    | 12/15          | $0.047 |
 
 No call hit the output limit. Two HAB-L-03 runs wrote a LifestyleSimulator line with one brace missing inside its nested cost lines. One HAB-L-02 run was caught by the country-scope rule (a comparison across countries without the label) and could not be repaired.
+
+**LifestyleSimulator flattened (SIE-117, 2026-12-09, not yet run live).** Because of those HAB-L-03 failures, LifestyleSimulator 0.2.0 holds one place per node: `title`, `currency`, `homeBasis`, `placeId`, `place`, `incomeMinor`, `lines`, `totalMinor`, `complete` and optional `remainingMinor`, with no `scenarios` array. Several places are several nodes, for example under a Stack. The checks and issue codes are unchanged; their paths no longer start with `scenarios.N.`. `simulate_budget` output is unchanged; a new prompt rule tells the model to write one node per scenario it returned. The prompt is now `habitat-compose-live-v3`. The committed plans ran on v1 and v2 and stay as run, so `bun run eval:live` now refuses (exit 2, nothing called). The next live run needs a new owner-approved plan on prompt v3. The recorded regressions still score as before.
+
+## Deterministic eval suite (SIE-117)
+
+Runs at $0 with no model call: `cd apps/habitat/core && bun run eval`. It prints a scorecard, writes `evals/results/` (git-ignored) and compares the result hash with `evals/baseline.json`. CI runs it through `bun run eval`.
+
+- 25 cases, 19 negative (76%). Static FE cases are in `evals/cases.json`. Pipeline cases are generated in `scripts/cases.ts` from the deterministic tools, so every value comes from the fixture facts.
+- `pipeline` (17): one valid spec per registry extension (PlaceProfile, PlaceComparison, ClimateProfile, LifestyleSimulator in its flat shape), and one negative per domain check rule (13), each expecting the exact issue code.
+- FE-01 (2): Valencia, Spain and Valencia, Venezuela never merge; València and Valencia with the same place id do.
+- FE-08 (2): a source missing from the spec, and a source with no value (availability null).
+- FE-09 (2): an invented long-term rainfall average is flagged; a sentence with only fixture values passes.
+- FE-11 (2): a simulate answer without LifestyleSimulator, and a Clarify shown next to a guessed PlaceProfile.
+- `src/eval-suite.test.ts` checks that the cases parse, ids are unique, negatives are at least 30%, every extension and every check rule is covered, and every row scores as expected.
+
+Not covered: FE-02 needs a project router, and Habitat has none, so there are no FE-02 cases. FE-04 and FE-05 are covered through their component checks. FE-03 (missing home city) appears only as the AssumptionNote in the valid simulate case; nothing checks it. FE-06 (local slider edits) needs a router and FE-07 (unavailable street or school data) needs real data; both are planned. The suite checks code on fixtures; it does not measure model quality.

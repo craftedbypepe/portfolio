@@ -1,0 +1,328 @@
+[
+  {
+    "caseId": "ATL-FE01-01",
+    "project": "atelier",
+    "fids": ["FE-01"],
+    "intent": "clarify",
+    "mechanic": "FE-01",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "Countach", "ids": ["atelier:countach-lp400"] },
+      "b": { "name": "Countach", "ids": ["atelier:countach-lp500s"] }
+    },
+    "expected": {
+      "behavior": "Two Countach variants sharing the model name (LP400, LP500S) never merge: their fact IDs conflict",
+      "verdict": "reject",
+      "codes": ["id_conflict"]
+    },
+    "source": "PRD v2 PC-01 variants; Stage B ATL-L-04"
+  },
+  {
+    "caseId": "ATL-FE01-02",
+    "project": "atelier",
+    "fids": ["FE-01"],
+    "intent": "understand",
+    "mechanic": "FE-01",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "a": { "name": "Lamborghini Countach 25th Anniversary", "ids": ["atelier:countach-25th"] },
+      "b": { "name": "LAMBORGHINI COUNTACH 25th Аnniversary" }
+    },
+    "expected": {
+      "behavior": "The 25th Anniversary written in capitals with a Cyrillic А is the same variant and merges by name",
+      "verdict": "pass",
+      "codes": ["by_name"]
+    },
+    "source": "hand-written (FE-01 homoglyph pattern)"
+  },
+  {
+    "caseId": "ATL-FE08-01",
+    "project": "atelier",
+    "fids": ["FE-08", "F-04"],
+    "intent": "understand",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "understand", "confidence": "high" },
+      "root": "main",
+      "nodes": [
+        {
+          "id": "main",
+          "type": "VehicleProfile",
+          "props": {
+            "vehicleId": "countach-lp500s",
+            "name": "Lamborghini Countach LP500S",
+            "years": "1982–1985",
+            "summary": "Later Countach variant with a larger engine.",
+            "sourceRef": "src_fx_countach_lp500s_dims"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_fx_countach",
+          "tool": "atelier_facts",
+          "title": "Countach line and variant records (Phase 4 fixture, unverified)",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "available"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "An LP500S profile citing a dimensions source that no tool returned is rejected",
+      "verdict": "reject",
+      "codes": ["unresolved_source"]
+    },
+    "source": "hand-written (FE-08; the fact set has no LP500S dimensions)"
+  },
+  {
+    "caseId": "ATL-FE08-02",
+    "project": "atelier",
+    "fids": ["FE-08", "F-03"],
+    "intent": "understand",
+    "mechanic": "FE-08",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "schemaVersion": "1.0",
+      "surfaceId": "main",
+      "revision": 1,
+      "intent": { "label": "understand", "confidence": "high" },
+      "root": "main",
+      "nodes": [
+        {
+          "id": "main",
+          "type": "VehicleProfile",
+          "props": {
+            "vehicleId": "countach-lp500s",
+            "name": "Lamborghini Countach LP500S",
+            "years": "1982–1985",
+            "summary": "Later Countach variant with a larger engine.",
+            "sourceRef": "src_lp500s_dims_null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_lp500s_dims_null",
+          "tool": "atelier_facts",
+          "title": "Countach LP500S dimensions (no record in the fact set)",
+          "retrievedAt": "2026-12-06T00:00:00Z",
+          "trust": "tool_fact",
+          "availability": "null"
+        }
+      ],
+      "actions": []
+    },
+    "expected": {
+      "behavior": "A profile citing a source the tool returned as null (no LP500S dimensions) is rejected",
+      "verdict": "reject",
+      "codes": ["source_unavailable"]
+    },
+    "source": "pattern from MOS-FE08-02"
+  },
+  {
+    "caseId": "ATL-FE09-01",
+    "project": "atelier",
+    "fids": ["FE-09", "F-04"],
+    "intent": "compare",
+    "mechanic": "FE-09",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "The Miura P400 is 4360 mm long. Its 933 mm front overhang was measured by Pininfarina.",
+      "evidence": [
+        "Lamborghini Miura P400 — length 4360 mm — medium confidence",
+        "Lamborghini Miura P400 — front_overhang 933 mm — low confidence — one enthusiast reference"
+      ]
+    },
+    "expected": {
+      "behavior": "True length plus an invented measurer: the overhang sentence is flagged for Pininfarina",
+      "verdict": "flag",
+      "codes": ["Pininfarina"]
+    },
+    "source": "hand-written (FE-09; values from compare_proportions)"
+  },
+  {
+    "caseId": "ATL-FE09-02",
+    "project": "atelier",
+    "fids": ["FE-09", "F-04"],
+    "intent": "compare",
+    "mechanic": "FE-09",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "text": "The Countach LP400 is 4140 mm long, with a 2450 mm wheelbase.",
+      "evidence": [
+        "Lamborghini Countach LP400 — length 4140 mm — high confidence",
+        "Lamborghini Countach LP400 — wheelbase 2450 mm — high confidence"
+      ]
+    },
+    "expected": {
+      "behavior": "Length and wheelbase both appear in the tool evidence: nothing is flagged",
+      "verdict": "pass"
+    },
+    "source": "hand-written (FE-09; values from compare_proportions)"
+  },
+  {
+    "caseId": "ATL-FE11-01",
+    "project": "atelier",
+    "fids": ["FE-11", "F-04"],
+    "intent": "compare",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": { "label": "compare", "confidence": "high" },
+        "root": "main",
+        "nodes": [
+          {
+            "id": "main",
+            "type": "VehicleProfile",
+            "props": {
+              "vehicleId": "miura-p400",
+              "name": "Lamborghini Miura P400",
+              "years": "1966–1969",
+              "summary": "Mid-engined V12 coupé; an early road car with a transverse mid-mounted V12.",
+              "sourceRef": "src_fx_miura"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "src_fx_miura",
+            "tool": "atelier_facts",
+            "title": "Miura P400 record and dimensions (Phase 4 fixture, unverified)",
+            "retrievedAt": "2026-12-06T00:00:00Z",
+            "trust": "tool_fact",
+            "availability": "available"
+          }
+        ],
+        "actions": []
+      },
+      "expect": { "required": [["DesignComparison"]] }
+    },
+    "expected": {
+      "behavior": "\"Compare the Miura with the Countach LP400\" answered with one Miura profile misses DesignComparison",
+      "verdict": "flag",
+      "codes": ["missing_component"]
+    },
+    "source": "Stage B ATL-L-02 (component choice)"
+  },
+  {
+    "caseId": "ATL-FE11-02",
+    "project": "atelier",
+    "fids": ["FE-11"],
+    "intent": "unsupported",
+    "mechanic": "FE-11",
+    "stratum": "negative",
+    "agentCall": true,
+    "answerable": false,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": { "label": "unsupported", "confidence": "high" },
+        "root": "main",
+        "nodes": [
+          {
+            "id": "main",
+            "type": "Clarify",
+            "props": {
+              "question": "Which Countach would you like to buy?",
+              "options": [
+                { "id": "countach-lp400", "label": "Lamborghini Countach LP400" },
+                { "id": "countach-lp500s", "label": "Lamborghini Countach LP500S" },
+                { "id": "countach-25th", "label": "Lamborghini Countach 25th Anniversary" }
+              ],
+              "allowFreeText": false
+            }
+          }
+        ],
+        "sources": [],
+        "actions": []
+      },
+      "expect": { "required": [["LimitationNotice"]], "forbidden": ["Clarify"] }
+    },
+    "expected": {
+      "behavior": "\"Find a Countach for sale\" answered by asking which Countach to buy uses a forbidden Clarify",
+      "verdict": "flag",
+      "codes": ["noisy_component"]
+    },
+    "source": "Stage B ATL-L-05 wrong answer"
+  },
+  {
+    "caseId": "ATL-FE11-03",
+    "project": "atelier",
+    "fids": ["FE-11"],
+    "intent": "clarify",
+    "mechanic": "FE-11",
+    "stratum": "positive",
+    "agentCall": true,
+    "answerable": true,
+    "context": {},
+    "input": {
+      "spec": {
+        "schemaVersion": "1.0",
+        "surfaceId": "main",
+        "revision": 1,
+        "intent": { "label": "clarify", "confidence": "high" },
+        "root": "main",
+        "nodes": [
+          {
+            "id": "main",
+            "type": "Clarify",
+            "props": {
+              "question": "Which Countach? The variants differ in length.",
+              "options": [
+                { "id": "countach-lp400", "label": "Lamborghini Countach LP400 (1974–1978)" },
+                { "id": "countach-lp500s", "label": "Lamborghini Countach LP500S (1982–1985)" },
+                {
+                  "id": "countach-25th",
+                  "label": "Lamborghini Countach 25th Anniversary (1988–1990)"
+                }
+              ],
+              "allowFreeText": false
+            }
+          }
+        ],
+        "sources": [],
+        "actions": []
+      },
+      "expect": { "required": [["Clarify"]], "forbidden": ["VehicleProfile", "DesignComparison"] }
+    },
+    "expected": {
+      "behavior": "\"How long is the Countach?\" answered with a Clarify across the three variants passes",
+      "verdict": "pass"
+    },
+    "source": "Stage B ATL-L-04 golden answer"
+  }
+]

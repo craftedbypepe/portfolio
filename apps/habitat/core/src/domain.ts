@@ -260,71 +260,64 @@ export const ClimateProfile = defineComponent({
 
 export const LifestyleSimulator = defineComponent({
   type: 'LifestyleSimulator',
-  version: '0.1.0',
+  version: '0.2.0',
   description:
-    'Monthly budget per place from simulate_budget: income, lines with their basis, total and, only when complete, remaining budget. Amounts in integer minor units (cents).',
-  useWhen: 'Simulate intent: what an income covers in one or more places.',
-  avoidWhen: 'No simulate_budget result in this conversation.',
+    'Monthly budget for one place from simulate_budget: income, lines with their basis, total and, only when complete, remaining budget. Amounts in integer minor units (cents). One node per place.',
+  useWhen:
+    'Simulate intent: what an income covers in a place. Write one LifestyleSimulator node per scenario simulate_budget returned; several places are several nodes (e.g. under a Stack).',
+  avoidWhen:
+    'No simulate_budget result in this conversation, or several places in one node (use one node per place).',
   role: 'primary',
   children: 'none',
   actions: ['refine'],
+  // Flat since 0.2.0 (SIE-117): one place per node. In Stage B live runs (HAB-L-03) a brace went missing inside the
+  // nested scenarios[].lines[] and the node was dropped; one level less nesting removes that failure shape.
   props: (c) =>
     z.strictObject({
       title: c.label,
       currency: z.literal('CAD'),
       homeBasis: c.label,
-      scenarios: z
+      placeId: c.itemId,
+      place: c.label,
+      incomeMinor: z.number().int().min(0),
+      lines: z
         .array(
           z.strictObject({
-            placeId: c.itemId,
-            place: c.label,
-            incomeMinor: z.number().int().min(0),
-            lines: z
-              .array(
-                z.strictObject({
-                  key: c.itemId,
-                  label: c.label,
-                  /** Absent when the basis is "missing": never zero, never guessed (F07). */
-                  amountMinor: z.number().int().min(0).optional(),
-                  basis: z.enum(['user', 'scaled', 'missing']),
-                  sourceRef: c.sourceRef.optional(),
-                }),
-              )
-              .min(1)
-              .max(12),
-            totalMinor: z.number().int().min(0),
-            complete: z.boolean(),
-            remainingMinor: z.number().int().optional(),
+            key: c.itemId,
+            label: c.label,
+            /** Absent when the basis is "missing": never zero, never guessed (F07). */
+            amountMinor: z.number().int().min(0).optional(),
+            basis: z.enum(['user', 'scaled', 'missing']),
+            sourceRef: c.sourceRef.optional(),
           }),
         )
         .min(1)
-        .max(4),
+        .max(12),
+      totalMinor: z.number().int().min(0),
+      complete: z.boolean(),
+      remainingMinor: z.number().int().optional(),
     }),
   // F07 / G3: the figures on screen must be the deterministic simulator's, so they must add up.
-  check: (p, sources) =>
-    p.scenarios.flatMap((s, i) => {
-      const at = `scenarios.${i}`;
-      const out: Issue[] = [];
-      s.lines.forEach((l, j) => {
-        if ((l.basis === 'missing') !== (l.amountMinor === undefined))
-          out.push(issue('missing_line_amount', `${at}.lines.${j}`, 'missing ⇔ no amount'));
-        if (l.basis === 'scaled' && sources.get(l.sourceRef ?? '')?.trust !== 'tool_fact')
-          out.push(issue('scaled_without_tool_source', `${at}.lines.${j}`, 'needs a tool source'));
-      });
-      const total = s.lines.reduce((t, l) => t + (l.amountMinor ?? 0), 0);
-      if (total !== s.totalMinor)
-        out.push(issue('simulator_total_mismatch', `${at}.totalMinor`, `lines sum to ${total}`));
-      const complete = s.lines.every((l) => l.basis !== 'missing');
-      if (complete !== s.complete)
-        out.push(issue('simulator_complete_mismatch', `${at}.complete`, 'complete ⇔ no missing'));
-      if (!s.complete && s.remainingMinor !== undefined)
-        out.push(
-          issue('remaining_while_incomplete', `${at}.remainingMinor`, 'hide until complete'),
-        );
-      if (s.complete && s.remainingMinor !== s.incomeMinor - s.totalMinor)
-        out.push(issue('simulator_remaining_mismatch', `${at}.remainingMinor`, 'income − total'));
-      return out;
-    }),
+  check: (p, sources) => {
+    const out: Issue[] = [];
+    p.lines.forEach((l, j) => {
+      if ((l.basis === 'missing') !== (l.amountMinor === undefined))
+        out.push(issue('missing_line_amount', `lines.${j}`, 'missing ⇔ no amount'));
+      if (l.basis === 'scaled' && sources.get(l.sourceRef ?? '')?.trust !== 'tool_fact')
+        out.push(issue('scaled_without_tool_source', `lines.${j}`, 'needs a tool source'));
+    });
+    const total = p.lines.reduce((t, l) => t + (l.amountMinor ?? 0), 0);
+    if (total !== p.totalMinor)
+      out.push(issue('simulator_total_mismatch', 'totalMinor', `lines sum to ${total}`));
+    const complete = p.lines.every((l) => l.basis !== 'missing');
+    if (complete !== p.complete)
+      out.push(issue('simulator_complete_mismatch', 'complete', 'complete ⇔ no missing'));
+    if (!p.complete && p.remainingMinor !== undefined)
+      out.push(issue('remaining_while_incomplete', 'remainingMinor', 'hide until complete'));
+    if (p.complete && p.remainingMinor !== p.incomeMinor - p.totalMinor)
+      out.push(issue('simulator_remaining_mismatch', 'remainingMinor', 'income − total'));
+    return out;
+  },
 });
 
 export const HABITAT_EXTENSIONS = [
