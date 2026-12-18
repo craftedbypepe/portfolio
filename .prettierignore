@@ -8,3 +8,5 @@ packages/*/src/test/parity.json
 dist-vercel
 # Stage A fixtures kept byte-identical to their recorded SHA-256 (SIE-119)
 apps/forma/core/test-data
+# Local eval output (git-ignored)
+**/evals/results

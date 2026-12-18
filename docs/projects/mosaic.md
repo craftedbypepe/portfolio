@@ -132,7 +132,7 @@ decision 2026-12-06); Phase 4 Mosaic keeps its unverified fixture facts and show
 Uses the shared foundation in [architecture](../portfolio-architecture.md). Domain tools, data, prompts and
 components stay in `apps/mosaic/*`.
 
-**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/mosaic/core/evals/live/runs/mosaic-step2-2026-12/`.
+**Step 2 result (live, run 2026-12-07, commit `c2be3ef`).** 30 of 30 calls, plan complete. Report and ledger in `apps/mosaic/core/evals/live/runs/mosaic-step2-2026-12/`.
 
 | Model      | Rendered | Behaviour pass | Cost   |
 | ---------- | -------- | -------------- | ------ |
@@ -159,7 +159,7 @@ Root Directory `apps/mosaic`, Hobby. The only environment variable is `SESSION_S
 Upstash or Turnstile, so live AI stays off. The API is public so the SF-06 cold-start check can run; in recorded
 mode it has no keys and no cost.
 
-Production (https://portfolio-mosaic.vercel.app, deployment `dpl_ENCw3AAP4nCFxPdqyAbGXwBFHJNN`, commit `d13427a`),
+Production (https://portfolio-mosaic.vercel.app, deployment `dpl_ENCw3AAP4nCFxPdqyAbGXwBFHJNN`, commit `076f197`),
 checked on 2026-12-02: `GET /api/health` returns 200 with `mode: recorded` and `live: false (disabled)`;
 `POST /api/session` returns 204; `/` returns 200. The first request after the deploy took 0.45 s to first byte,
 measured with curl from one client; the next four took 0.28–0.54 s. Vercel's request logs have no duration field, so

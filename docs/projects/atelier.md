@@ -80,7 +80,7 @@ mistakes (a field value), not a wrong claim worded in free text.
 Not in the harness (planned): ProportionLab, SilhouetteOverlay, InfluenceGraph, BrandDNA, ConceptExhibition and
 the other PRD components; J2 curation; Experiment and Inspect intents; the 992 credit.
 
-**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/atelier/core/evals/live/runs/atelier-step2-2026-12/`.
+**Step 2 result (live, run 2026-12-07, commit `c2be3ef`).** 30 of 30 calls, plan complete. Report and ledger in `apps/atelier/core/evals/live/runs/atelier-step2-2026-12/`.
 
 | Model      | Rendered | Behaviour pass | Cost   |
 | ---------- | -------- | -------------- | ------ |
