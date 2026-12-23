@@ -343,15 +343,33 @@ export const ClimateProfile = defineComponent({
       note: c.text.optional(),
     }),
   check: (p) => {
-    if (p.periodKind !== 'single_year') return [];
+    // F05/F16: availability comes from the recorded data (getClimate), never from the model's own labels.
+    const recorded = getClimate(p.placeId);
+    const recordedMonths = new Set(recorded?.months.map((m) => m.month));
+    const out: Issue[] = [];
+    if (!recorded || recorded.months.length === 0)
+      out.push(issue('climate_place_unavailable', 'placeId', 'no recorded climate for this place'));
+    if (p.periodKind === 'normals') {
+      if (!recorded?.normalsAvailable)
+        out.push(issue('normals_unavailable', 'periodKind', 'no normals are recorded'));
+      return out;
+    }
     const year = /^(\d{4}) only$/.exec(p.periodLabel)?.[1];
     if (!year)
-      return [issue('period_unlabelled', 'periodLabel', 'a single year is labelled "YYYY only"')];
-    return p.months.flatMap((m, i) =>
-      m.month.startsWith(`${year}-`)
-        ? []
-        : [issue('month_outside_period', `months.${i}`, `month not in ${year}`)],
-    );
+      return [
+        ...out,
+        issue('period_unlabelled', 'periodLabel', 'a single year is labelled "YYYY only"'),
+      ];
+    const recordedYear = recorded ? /^(\d{4}) only$/.exec(recorded.periodLabel)?.[1] : undefined;
+    if (recorded && recorded.months.length > 0 && year !== recordedYear)
+      out.push(issue('period_unrecorded', 'periodLabel', `only ${recordedYear} is recorded`));
+    p.months.forEach((m, i) => {
+      if (!m.month.startsWith(`${year}-`))
+        out.push(issue('month_outside_period', `months.${i}`, `month not in ${year}`));
+      else if (recorded && !recordedMonths.has(m.month))
+        out.push(issue('month_not_recorded', `months.${i}`, 'month not recorded for this place'));
+    });
+    return out;
   },
 });
 
