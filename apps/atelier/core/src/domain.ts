@@ -452,12 +452,35 @@ export function lineTimeline(query: string) {
 const LENGTHS = ['length', 'wheelbase', 'height', 'front_overhang', 'rear_overhang'] as const;
 const RANK = { high: 3, medium: 2, low: 1 } as const;
 
+const MIN_COMPARE = 2;
+const MAX_COMPARE = 4;
+
+/**
+ * F-04 input check, shared by the compare_proportions tool and direct callers: 2-4 distinct, known variant ids.
+ * Throws a descriptive error before any result is built; returns the vehicles in the requested order.
+ */
+function validateComparisonIds(ids: readonly string[]): Vehicle[] {
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string'))
+    throw new Error('compare_proportions: ids must be an array of variant id strings');
+  if (ids.length < MIN_COMPARE || ids.length > MAX_COMPARE)
+    throw new Error(
+      `compare_proportions: requires ${MIN_COMPARE}-${MAX_COMPARE} variant ids, received ${ids.length}`,
+    );
+  const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  if (duplicates.length)
+    throw new Error(`compare_proportions: duplicate variant ids: ${duplicates.join(', ')}`);
+  const unknown = ids.filter((id) => getVehicle(id) === null);
+  if (unknown.length)
+    throw new Error(`compare_proportions: unknown variant ids: ${unknown.join(', ')}`);
+  return ids.map((id) => getVehicle(id) as Vehicle);
+}
+
 /**
  * F-04: measured dimensions per variant plus the wheelbase/length ratio, computed here (never by the model).
  * A metric with no value comes back as a gap.
  */
 export function compareProportions(ids: readonly string[]) {
-  const vehicles = ids.map(getVehicle).filter((v): v is Vehicle => v !== null);
+  const vehicles = validateComparisonIds(ids);
   return {
     subjects: vehicles.map((v) => ({ id: v.id, name: v.name, sourceId: v.sourceId })),
     measures: vehicles.flatMap((v) => {
