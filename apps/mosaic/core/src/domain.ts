@@ -206,6 +206,46 @@ export const WorkGallery = defineComponent({
         .min(1)
         .max(24),
     }),
+  // F-03/PC-01: every row must equal the recorded work it names (tier, rights label, source) and cite a genuine
+  // tool_fact source, so a restricted work cannot be relabelled to a more open tier (PC-07/PC-11).
+  check: (p, sources) =>
+    p.works.flatMap((w, i) => {
+      const problems: { code: string; path: string; msg: string }[] = [];
+      const recorded = FACTS.works.find((x) => x.id === w.id);
+      if (!recorded) {
+        problems.push({
+          code: 'work_unknown_id',
+          path: `works.${i}.id`,
+          msg: 'work id is not in the recorded fact set',
+        });
+        return problems;
+      }
+      if (w.tier !== recorded.tier)
+        problems.push({
+          code: 'work_tier_mismatch',
+          path: `works.${i}.tier`,
+          msg: `tier must equal the recorded tier (${recorded.tier})`,
+        });
+      if (w.rightsLabel !== recorded.rightsLabel)
+        problems.push({
+          code: 'work_rights_label_mismatch',
+          path: `works.${i}.rightsLabel`,
+          msg: 'rightsLabel must equal the recorded rights label',
+        });
+      if (w.sourceRef !== recorded.sourceId)
+        problems.push({
+          code: 'work_source_mismatch',
+          path: `works.${i}.sourceRef`,
+          msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+        });
+      else if (sources.get(w.sourceRef)?.trust !== 'tool_fact')
+        problems.push({
+          code: 'work_without_tool_source',
+          path: `works.${i}.sourceRef`,
+          msg: 'work rights provenance needs a tool_fact source',
+        });
+      return problems;
+    }),
 });
 
 export const RelationList = defineComponent({
