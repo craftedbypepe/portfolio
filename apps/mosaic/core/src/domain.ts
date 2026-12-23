@@ -90,19 +90,19 @@ export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
   }
   // Stable identity (SIE-173): alias tokens are exact, case-sensitive and trimmed. They must be non-blank, unique
   // within and across entities, and must not collide with a different entity's primary ID.
-  const primaryOwner = new Map<string, number>();
+  const primaryOwner = new Map<string, { index: number; rawId: string }>();
   facts.entities.forEach((e, i) => {
     const token = e.id.trim();
     if (token === '') return;
     const holder = primaryOwner.get(token);
     if (holder === undefined) {
-      primaryOwner.set(token, i);
-    } else if (facts.entities[holder]!.id !== e.id) {
+      primaryOwner.set(token, { index: i, rawId: e.id });
+    } else if (holder.rawId !== e.id) {
       // Exact duplicates are already reported above; this catches ids differing only by surrounding whitespace.
       ctx.addIssue({
         code: 'custom',
         path: ['entities', i, 'id'],
-        message: `Duplicate entities id "${token}" after trimming (collides with entities.${holder})`,
+        message: `Duplicate entities id "${token}" after trimming (collides with entities.${holder.index})`,
       });
     }
   });
@@ -125,7 +125,7 @@ export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
       const primaryHolder = primaryOwner.get(token);
       if (
         (aliasHolder !== undefined && aliasHolder !== i) ||
-        (primaryHolder !== undefined && primaryHolder !== i)
+        (primaryHolder !== undefined && primaryHolder.index !== i)
       ) {
         ctx.addIssue({
           code: 'custom',
