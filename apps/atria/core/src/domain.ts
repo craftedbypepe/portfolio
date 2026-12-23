@@ -577,12 +577,13 @@ export function checkItinerary(req: ItineraryRequest) {
 }
 export type ItineraryResult = Exclude<ReturnType<typeof checkItinerary>, { error: string }>;
 
-/** F-06: a lock must name a stop in the plan, once. Returns the first problem, or null. */
+/** F-06: a lock must name a stop in the plan that resolves to a known museum, once. Returns the first problem, or null. */
 function lockIssue(stops: string[], locks: { museumId: string; kind: string }[]): string | null {
   const seen = new Set<string>();
   for (const l of locks) {
     if (!stops.includes(l.museumId))
       return `lock on ${l.museumId} rejected: it is not a stop in the plan`;
+    if (!getMuseum(l.museumId)) return `lock on ${l.museumId} rejected: it is not a known museum`;
     if (seen.has(l.museumId))
       return `lock on ${l.museumId} rejected: more than one lock for the same museum`;
     seen.add(l.museumId);

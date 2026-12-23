@@ -37,7 +37,48 @@ const bad: [string, Lock[], string][] = [
   ],
 ];
 
+const invalidPlans: [string, string][] = [
+  ['unknown stop', 'no-such-museum'],
+  ['known non-museum stop', 'kings-cross'],
+];
+
 describe('replan lock integrity (F-06)', () => {
+  for (const [label, stop] of invalidPlans) {
+    const req = {
+      plan: { ...base, stops: [stop, 'tate-modern'] },
+      locks: [{ museumId: stop, kind: 'museum' as const }],
+      ...swap,
+      remove: 'tate-modern',
+    };
+    it(`rejects a lock on an ${label} in an invalid plan at the direct boundary`, () => {
+      const r = replan(req);
+      expect(r).toMatchObject({ error: expect.stringContaining('not a known museum') });
+      expect(r).not.toHaveProperty('status');
+      expect(r).not.toHaveProperty('locksKept');
+    });
+    it(`rejects a lock on an ${label} in an invalid plan at the tool schema`, () => {
+      const r = ReplanInput.safeParse(req);
+      expect(r.success).toBe(false);
+      expect(r.error?.issues.map((i) => i.message).join()).toContain('not a known museum');
+    });
+  }
+
+  it('swaps an unlocked stop in a 3-stop plan and keeps both distinct locks', () => {
+    const req = {
+      plan: { ...base, stops: ['natural-history-museum', 'tate-modern', 'british-museum'] },
+      locks: [
+        { museumId: 'tate-modern', kind: 'museum' as const },
+        { museumId: 'british-museum', kind: 'museum' as const },
+      ],
+      ...swap,
+    };
+    expect(ReplanInput.safeParse(req).success).toBe(true);
+    const r = replan(req);
+    expect(r).toMatchObject({ status: 'ok' });
+    if (!('locksKept' in r)) throw new Error('expected a diff');
+    expect(r.locksKept.map((l) => l.id)).toEqual(['tate-modern', 'british-museum']);
+  });
+
   for (const [label, locks, text] of bad) {
     it(`rejects ${label} at the direct boundary, with no diff or locksKept`, () => {
       const r = replan(input(locks));
