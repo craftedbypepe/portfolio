@@ -384,6 +384,13 @@ export function checkItinerary(req: ItineraryRequest) {
       knownStarts: FACTS.places.map((p) => p.id),
       knownMuseums: FACTS.museums.map((m) => m.id),
     };
+  // Start and end may be a place or a museum; every stop must be a museum, or the plan would silently shrink.
+  const notMuseums = req.stops.filter((id) => !getMuseum(id));
+  if (notMuseums.length)
+    return {
+      error: `stops must be museum ids, not places: ${notMuseums.join(', ')}`,
+      knownMuseums: FACTS.museums.map((m) => m.id),
+    };
   const checks: Check[] = [];
   const add = (check: string, result: CheckResult, detail: string) =>
     checks.push({ check, result, detail });
