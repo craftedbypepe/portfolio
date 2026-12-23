@@ -104,7 +104,7 @@ export const ALLOWED_SOURCES: ReadonlySet<string> = new Set(FACTS.sources.map((s
 const isToolFact = (sources: SourceLookup, ref: string) => sources.get(ref)?.trust === 'tool_fact';
 const projectBySlug = (slug: string) => FACTS.projects.find((p) => p.slug === slug);
 
-/** F-10 and F-12 on project items: known project, code-derived demo state, tool-fact source. */
+/** F-10 and F-12 on project items: known project, code-derived demo state, tool-fact source that is the record's own. */
 const checkProjects = (
   items: readonly { slug: string; demoState: string; sourceRef: string }[],
   sources: SourceLookup,
@@ -138,6 +138,15 @@ const checkProjects = (
               msg: 'project facts need a tool_fact source',
             },
           ]),
+      ...(fact && fact.sourceId !== it.sourceRef
+        ? [
+            {
+              code: 'project_source_mismatch',
+              path: `projects.${i}.sourceRef`,
+              msg: `project source is "${fact.sourceId}" in the fact set`,
+            },
+          ]
+        : []),
     ];
   });
 
@@ -230,7 +239,7 @@ export const CareerTimeline = defineComponent({
         .max(12),
     }),
   // F-03/F-12 provenance gate: an entry is a known claim with its recorded status; placeholders say so; withdrawn
-  // claims are never shown; every entry rests on a tool fact.
+  // claims are never shown; every entry rests on a tool fact, and it is the claim's own recorded source.
   check: (p, sources) =>
     p.entries.flatMap((e, i) => {
       const claim = FACTS.claims.find((x) => x.id === e.claimId);
@@ -249,6 +258,15 @@ export const CareerTimeline = defineComponent({
         ...(isToolFact(sources, e.sourceRef)
           ? []
           : [{ code: 'claim_without_tool_source', path, msg: 'claims need a tool_fact source' }]),
+        ...(claim.sourceId !== e.sourceRef
+          ? [
+              {
+                code: 'claim_source_mismatch',
+                path,
+                msg: `claim source is "${claim.sourceId}" in the fact set`,
+              },
+            ]
+          : []),
       ];
     }),
 });
