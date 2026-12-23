@@ -197,7 +197,61 @@ export const PlaceProfile = defineComponent({
         .optional(),
       sourceRef: c.sourceRef,
     }),
-  check: (p) => countryLabelIssues(p.facts ?? [], 'facts'),
+  check: (p, sources) => {
+    // F03/F05/F11: provenance comes from the recorded place (getPlace), never from the model's own props.
+    // Unresolved or unavailable sources are already rejected by the generic provenance gate (unresolved_source,
+    // source_unavailable); repeating them here would only change those cases' observed output.
+    const usable = (ref: string) => {
+      const s = sources.get(ref);
+      return !s || s.availability !== 'available' || s.trust === 'tool_fact';
+    };
+    const out = countryLabelIssues(p.facts ?? [], 'facts');
+    const place = getPlace(p.placeId);
+    if (!place) {
+      out.push(issue('place_unknown', 'placeId', 'no recorded place with this id'));
+      return out;
+    }
+    if (p.sourceRef !== place.sourceId || !usable(p.sourceRef))
+      out.push(
+        issue(
+          'place_source_mismatch',
+          'sourceRef',
+          'must be the recorded, available tool_fact source',
+        ),
+      );
+    const seen = new Set<string>();
+    (p.facts ?? []).forEach((f, i) => {
+      const path = `facts.${i}`;
+      if (seen.has(f.key))
+        out.push(issue('fact_key_duplicate', `${path}.key`, `fact "${f.key}" is shown twice`));
+      seen.add(f.key);
+      const recorded = place.facts.find((r) => r.key === f.key);
+      if (!recorded) {
+        out.push(
+          issue('fact_unknown', `${path}.key`, 'no recorded fact with this key for this place'),
+        );
+        return;
+      }
+      if (
+        f.value !== recorded.value ||
+        f.unit !== recorded.unit ||
+        f.scope !== recorded.scope ||
+        f.period !== recorded.period
+      )
+        out.push(
+          issue('fact_mismatch', path, 'value, unit, scope and period must match the record'),
+        );
+      if (f.sourceRef !== recorded.sourceId || !usable(f.sourceRef))
+        out.push(
+          issue(
+            'fact_source_mismatch',
+            `${path}.sourceRef`,
+            'must be the recorded, available tool_fact source',
+          ),
+        );
+    });
+    return out;
+  },
 });
 
 export const PlaceComparison = defineComponent({
