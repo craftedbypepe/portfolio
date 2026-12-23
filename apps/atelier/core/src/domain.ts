@@ -91,7 +91,7 @@ export const MeasurementSchema = z.strictObject({
   confidence: z.enum(['high', 'medium', 'low']),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -108,6 +108,70 @@ export const FactSetSchema = z.strictObject({
   people: z.array(PersonSchema),
   credits: z.array(CreditSchema),
   measurements: z.array(MeasurementSchema),
+});
+
+/**
+ * Ingestion integrity (F-04, F-12/PC-08): IDs are non-blank and unique per collection, every sourceId resolves to a
+ * source, vehicle/line/event/credit/measurement references resolve (credit ends may be people or vehicles), an event's
+ * vehicle belongs to its line, and (vehicleId, metric) is unique so a measurement lookup is never ambiguous.
+ */
+export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
+  const collections = [
+    'sources',
+    'lines',
+    'vehicles',
+    'events',
+    'people',
+    'credits',
+    'measurements',
+  ] as const;
+  const issue = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: 'custom', path, message });
+  const known = Object.fromEntries(
+    collections.map((k) => [k, new Set<string>()] as const),
+  ) as Record<(typeof collections)[number], Set<string>>;
+  for (const key of collections) {
+    facts[key].forEach((item, i) => {
+      if (item.id.trim() === '') issue([key, i, 'id'], `Blank ${key} id`);
+      else if (known[key].has(item.id)) issue([key, i, 'id'], `Duplicate ${key} id "${item.id}"`);
+      known[key].add(item.id);
+    });
+  }
+  for (const key of collections) {
+    if (key === 'sources') continue;
+    facts[key].forEach((item, i) => {
+      if (!known.sources.has(item.sourceId))
+        issue([key, i, 'sourceId'], `Unknown source "${item.sourceId}"`);
+    });
+  }
+  const lineOf = new Map(facts.vehicles.map((v) => [v.id, v.lineId] as const));
+  facts.vehicles.forEach((v, i) => {
+    if (!known.lines.has(v.lineId)) issue(['vehicles', i, 'lineId'], `Unknown line "${v.lineId}"`);
+  });
+  facts.events.forEach((e, i) => {
+    if (!known.lines.has(e.lineId)) issue(['events', i, 'lineId'], `Unknown line "${e.lineId}"`);
+    if (!known.vehicles.has(e.vehicleId))
+      issue(['events', i, 'vehicleId'], `Unknown vehicle "${e.vehicleId}"`);
+    else if (known.lines.has(e.lineId) && lineOf.get(e.vehicleId) !== e.lineId)
+      issue(
+        ['events', i, 'vehicleId'],
+        `Event vehicle "${e.vehicleId}" is not in line "${e.lineId}"`,
+      );
+  });
+  facts.credits.forEach((c, i) => {
+    for (const end of ['from', 'to'] as const)
+      if (!known.people.has(c[end]) && !known.vehicles.has(c[end]))
+        issue(['credits', i, end], `Unresolved credit endpoint "${c[end]}"`);
+  });
+  const metricKeys = new Set<string>();
+  facts.measurements.forEach((m, i) => {
+    if (!known.vehicles.has(m.vehicleId))
+      issue(['measurements', i, 'vehicleId'], `Unknown vehicle "${m.vehicleId}"`);
+    const key = JSON.stringify([m.vehicleId, m.metric]);
+    if (metricKeys.has(key))
+      issue(['measurements', i, 'metric'], `Duplicate measurement ${m.vehicleId}/${m.metric}`);
+    metricKeys.add(key);
+  });
 });
 export type Vehicle = z.infer<typeof VehicleSchema>;
 export type Credit = z.infer<typeof CreditSchema>;
