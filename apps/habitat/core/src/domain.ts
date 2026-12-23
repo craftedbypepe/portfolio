@@ -310,7 +310,7 @@ export const PlaceComparison = defineComponent({
         .max(8)
         .optional(),
     }),
-  check: (p) => {
+  check: (p, sources) => {
     const ids = p.places.map((x) => x.id);
     const issues: Issue[] = countryLabelIssues(p.rows, 'rows');
     // F06 (SIE-177): membership is exact. Selected places and row keys are distinct, and each row has one value
@@ -348,6 +348,59 @@ export const PlaceComparison = defineComponent({
       if (!ids.every((id) => r.values.some((v) => v.placeId === id)))
         issues.push(issue('incomplete_row', `rows.${i}`, 'every place needs a value'));
     });
+    // F06/F09/F11 (SIE-190): every displayed row must be the recorded comparePlaces row for the selected places:
+    // same unit/scope/period, and each place's recorded value and source (which must be an available tool_fact).
+    // Rows or selections already invalid above keep their existing diagnostics; unresolved or unavailable sources are
+    // left to the generic provenance gate, as in PlaceProfile.
+    const recorded = comparePlaces(ids);
+    if ('error' in recorded) {
+      if (recorded.error === 'unknown_place')
+        issues.push(issue('place_unknown', 'places', 'no recorded place with this id'));
+    } else {
+      const usable = (ref: string) => {
+        const s = sources.get(ref);
+        return !s || s.availability !== 'available' || s.trust === 'tool_fact';
+      };
+      p.rows.forEach((r, i) => {
+        if (
+          issues.some(
+            (x) =>
+              x.code !== 'country_scope_unlabelled' &&
+              (x.path === `rows.${i}` || x.path.startsWith(`rows.${i}.`)),
+          )
+        )
+          return;
+        const rec = recorded.rows.find((x) => x.key === r.key);
+        if (!rec)
+          return void issues.push(
+            issue('comparison_row_unknown', `rows.${i}`, 'not a recorded comparable row'),
+          );
+        if (r.unit !== rec.unit || r.scope !== rec.scope || r.period !== rec.period)
+          issues.push(
+            issue('comparison_row_mismatch', `rows.${i}`, 'unit, scope and period must match'),
+          );
+        r.values.forEach((v, j) => {
+          const rv = rec.values.find((x) => x.placeId === v.placeId);
+          if (!rv) return;
+          if (v.value !== rv.value)
+            issues.push(
+              issue(
+                'comparison_value_mismatch',
+                `rows.${i}.values.${j}`,
+                'value must match the record',
+              ),
+            );
+          if (v.sourceRef !== rv.sourceId || !usable(v.sourceRef))
+            issues.push(
+              issue(
+                'comparison_source_mismatch',
+                `rows.${i}.values.${j}.sourceRef`,
+                'must be the recorded, available tool_fact source',
+              ),
+            );
+        });
+      });
+    }
     (p.claims ?? []).forEach((cl, i) => {
       const row = p.rows.find((r) => r.key === cl.key);
       const mine = row?.values.find((v) => v.placeId === cl.placeId)?.value;
