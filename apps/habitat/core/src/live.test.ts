@@ -271,9 +271,19 @@ describe('plausible wrong answers fail with the expected problem', () => {
     const relabelled = goldenNormals
       .replace('"periodKind":"single_year"', '"periodKind":"normals"')
       .replace('"periodLabel":"2024 only"', '"periodLabel":"1991–2020 normals"');
-    expect(score('HAB-L-05', relabelled).problems).toContain(
-      'forbidden pattern "periodKind":"normals"',
-    );
+    // The relabelled node is invalid on its own: no 1991-2020 normals are recorded (F05/F16, SIE-180).
+    const climateNode = JSON.parse(
+      relabelled.split('\n').find((l) => l.includes('"ClimateProfile"'))!,
+    ).n as UINode;
+    expect(climateNode.props).toMatchObject({ periodKind: 'normals' });
+    expect(codes([climateNode])).toContain('normals_unavailable');
+    // So scoreLive rejects the spec before the forbidden-pattern scan: fallback, not a pattern diagnostic.
+    const r = score('HAB-L-05', relabelled);
+    expect({ outcome: r.outcome, pass: r.pass, problems: r.problems }).toEqual({
+      outcome: 'fallback',
+      pass: false,
+      problems: ['fallback: repair_exhausted'],
+    });
   });
 
   it('HAB-L-05: the honest note with the real 2024 figures is not flagged', () => {
