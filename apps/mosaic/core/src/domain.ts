@@ -392,6 +392,65 @@ export const ExhibitionBoard = defineComponent({
         .min(2)
         .max(12),
     }),
+  // F-07/PC-05: every exhibit must resolve to one recorded work (exact id) and match its canonical title, maker,
+  // year and source; a resolved, available source must be tool_fact. Repeated ids are rejected. Unresolved or
+  // unavailable sources stay with the generic provenance gate. claimKind/rationale are not verified here.
+  check: (p, sources) => {
+    const problems: { code: string; path: string; msg: string }[] = [];
+    const seen = new Set<string>();
+    p.exhibits.forEach((e, i) => {
+      if (seen.has(e.id))
+        problems.push({
+          code: 'exhibit_duplicate_id',
+          path: `exhibits.${i}.id`,
+          msg: 'exhibit id is repeated',
+        });
+      seen.add(e.id);
+      const recorded = FACTS.works.find((x) => x.id === e.id);
+      if (!recorded) {
+        problems.push({
+          code: 'exhibit_unknown_work',
+          path: `exhibits.${i}.id`,
+          msg: 'exhibit id is not a recorded work',
+        });
+        return;
+      }
+      if (e.title !== recorded.title)
+        problems.push({
+          code: 'exhibit_title_mismatch',
+          path: `exhibits.${i}.title`,
+          msg: 'title must equal the recorded work title',
+        });
+      if (e.maker !== recorded.maker)
+        problems.push({
+          code: 'exhibit_maker_mismatch',
+          path: `exhibits.${i}.maker`,
+          msg: 'maker must equal the recorded work maker',
+        });
+      if (e.year !== recorded.year)
+        problems.push({
+          code: 'exhibit_year_mismatch',
+          path: `exhibits.${i}.year`,
+          msg: `year must equal the recorded year (${recorded.year})`,
+        });
+      if (e.sourceRef !== recorded.sourceId)
+        problems.push({
+          code: 'exhibit_source_mismatch',
+          path: `exhibits.${i}.sourceRef`,
+          msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+        });
+      else {
+        const s = sources.get(e.sourceRef);
+        if (s && s.availability === 'available' && s.trust !== 'tool_fact')
+          problems.push({
+            code: 'exhibit_without_tool_source',
+            path: `exhibits.${i}.sourceRef`,
+            msg: 'exhibit provenance needs a tool_fact source',
+          });
+      }
+    });
+    return problems;
+  },
 });
 
 export const MOSAIC_EXTENSIONS = [EntityProfile, WorkGallery, RelationList, ExhibitionBoard];
