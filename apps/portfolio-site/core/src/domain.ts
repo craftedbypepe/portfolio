@@ -112,9 +112,16 @@ export const ALLOWED_SOURCES: ReadonlySet<string> = new Set(FACTS.sources.map((s
 const isToolFact = (sources: SourceLookup, ref: string) => sources.get(ref)?.trust === 'tool_fact';
 const projectBySlug = (slug: string) => FACTS.projects.find((p) => p.slug === slug);
 
-/** F-05/F-17 on project items: each project at most once. F-02/F-12: a known slug carries its exact recorded name. F-10 and F-12: known project, code-derived demo state, tool-fact source that is the record's own. */
+/** F-05/F-17 on project items: each project at most once. F-02/F-12: a known slug carries its exact recorded name, status and (in comparison) focus. F-10 and F-12: known project, code-derived demo state, tool-fact source that is the record's own. */
 const checkProjects = (
-  items: readonly { slug: string; name: string; demoState: string; sourceRef: string }[],
+  items: readonly {
+    slug: string;
+    name: string;
+    status: string;
+    focus?: string;
+    demoState: string;
+    sourceRef: string;
+  }[],
   sources: SourceLookup,
 ) =>
   items.flatMap((it, i) => {
@@ -152,6 +159,24 @@ const checkProjects = (
               code: 'project_name_mismatch',
               path: `projects.${i}.name`,
               msg: `project name is "${fact.name}" in the fact set`,
+            },
+          ]
+        : []),
+      ...(fact && fact.status !== it.status
+        ? [
+            {
+              code: 'project_status_mismatch',
+              path: `projects.${i}.status`,
+              msg: `project status is "${fact.status}" in the fact set`,
+            },
+          ]
+        : []),
+      ...(fact && it.focus !== undefined && fact.focus !== it.focus
+        ? [
+            {
+              code: 'project_focus_mismatch',
+              path: `projects.${i}.focus`,
+              msg: `project focus is "${fact.focus}" in the fact set`,
             },
           ]
         : []),
