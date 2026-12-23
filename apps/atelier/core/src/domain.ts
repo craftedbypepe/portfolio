@@ -256,19 +256,53 @@ export const GenerationTimeline = defineComponent({
         .min(1)
         .max(24),
     }),
-  // F-05: every milestone has a date, an event type and a source.
-  check: (p, sources) =>
-    p.events.flatMap((e, i) =>
-      isToolFact(sources, e.sourceRef)
+  // F-05/F-12: every milestone has a date, an event type and a source, and each event ID resolves to a recorded
+  // FACTS.events entry whose date, eventType, label and sourceRef it repeats exactly. The title stays free-form.
+  check: (p, sources) => {
+    const seen = new Set<string>();
+    return p.events.flatMap((e, i) => {
+      const at = `events.${i}`;
+      const issues: { code: string; path: string; msg: string }[] = isToolFact(sources, e.sourceRef)
         ? []
         : [
             {
               code: 'event_without_tool_source',
-              path: `events.${i}`,
+              path: at,
               msg: 'timeline events need a tool_fact source',
             },
-          ],
-    ),
+          ];
+      if (seen.has(e.id))
+        issues.push({
+          code: 'duplicate_timeline_event',
+          path: `${at}.id`,
+          msg: 'a timeline event may appear only once',
+        });
+      seen.add(e.id);
+      const recorded = FACTS.events.find((r) => r.id === e.id);
+      if (!recorded) {
+        issues.push({
+          code: 'unknown_timeline_event',
+          path: `${at}.id`,
+          msg: 'timeline event id is not a recorded event',
+        });
+        return issues;
+      }
+      const fields = [
+        ['date', e.date, recorded.date],
+        ['eventType', e.eventType, recorded.eventType],
+        ['label', e.label, recorded.label],
+        ['sourceRef', e.sourceRef, recorded.sourceId],
+      ] as const;
+      for (const [field, got, want] of fields)
+        if (got !== want)
+          issues.push({
+            code: 'timeline_event_mismatch',
+            path: `${at}.${field}`,
+            msg: `timeline event ${field} must match the recorded event`,
+          });
+      return issues;
+    });
+  },
 });
 
 export const DesignComparison = defineComponent({
