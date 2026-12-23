@@ -546,12 +546,67 @@ export const LifestyleSimulator = defineComponent({
   // F07 / G3: the figures on screen must be the deterministic simulator's, so they must add up.
   check: (p, sources) => {
     const out: Issue[] = [];
+    // SIE-197: identity and scaled lines come from the recorded place and basket, never from the model's props.
+    // Rent stays user-entered or missing and is not compared with the basket.
+    const place = FACTS.places.find((x) => x.id === p.placeId);
+    const basket = FACTS.baskets.find((b) => b.placeId === p.placeId);
+    if (!place || !basket)
+      out.push(issue('simulator_place_unknown', 'placeId', 'no recorded place with a basket'));
+    else if (p.place !== place.name)
+      out.push(issue('simulator_place_mismatch', 'place', 'not the recorded place name'));
+    const seenKeys = new Set<string>();
     p.lines.forEach((l, j) => {
       if ((l.basis === 'missing') !== (l.amountMinor === undefined))
         out.push(issue('missing_line_amount', `lines.${j}`, 'missing ⇔ no amount'));
-      if (l.basis === 'scaled' && sources.get(l.sourceRef ?? '')?.trust !== 'tool_fact')
+      const toolSourced = sources.get(l.sourceRef ?? '')?.trust === 'tool_fact';
+      if (l.basis === 'scaled' && !toolSourced)
         out.push(issue('scaled_without_tool_source', `lines.${j}`, 'needs a tool source'));
+      if (!basket) return;
+      if (seenKeys.has(l.key))
+        out.push(issue('simulator_line_duplicate', `lines.${j}.key`, 'each line key appears once'));
+      seenKeys.add(l.key);
+      const rec = basket.lines.find((b) => b.key === l.key);
+      if (l.key === 'rent') {
+        if (l.basis === 'scaled')
+          out.push(issue('simulator_rent_scaled', `lines.${j}.basis`, 'rent is never scaled'));
+        return;
+      }
+      if (!rec)
+        return void out.push(
+          issue('simulator_line_unknown', `lines.${j}.key`, 'not a recorded basket line'),
+        );
+      if (l.label !== rec.label)
+        out.push(
+          issue('simulator_line_label_mismatch', `lines.${j}.label`, 'not the recorded label'),
+        );
+      if (l.basis !== 'scaled')
+        out.push(issue('simulator_line_basis_mismatch', `lines.${j}.basis`, 'must be scaled'));
+      if (l.amountMinor !== rec.amountMinor)
+        out.push(
+          issue(
+            'simulator_line_amount_mismatch',
+            `lines.${j}.amountMinor`,
+            'not the recorded amount',
+          ),
+        );
+      // An untrusted or unresolved source is already reported by scaled_without_tool_source (and the generic gate).
+      if (l.sourceRef !== basket.sourceId && toolSourced)
+        out.push(
+          issue(
+            'simulator_line_source_mismatch',
+            `lines.${j}.sourceRef`,
+            'not the recorded basket source',
+          ),
+        );
     });
+    if (basket) {
+      if (!seenKeys.has('rent'))
+        out.push(issue('simulator_rent_missing', 'lines', 'a rent line is required'));
+      basket.lines.forEach((b) => {
+        if (!seenKeys.has(b.key))
+          out.push(issue('simulator_line_missing', 'lines', `recorded line ${b.key} is absent`));
+      });
+    }
     const total = p.lines.reduce((t, l) => t + (l.amountMinor ?? 0), 0);
     if (total !== p.totalMinor)
       out.push(issue('simulator_total_mismatch', 'totalMinor', `lines sum to ${total}`));
