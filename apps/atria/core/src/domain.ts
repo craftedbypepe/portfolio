@@ -56,7 +56,7 @@ export const FareTableSchema = z.strictObject({
   freeChildMaxAge: z.number().int().min(0),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -71,6 +71,54 @@ export const FactSetSchema = z.strictObject({
   museums: z.array(MuseumSchema),
   legs: z.array(LegSchema),
   fares: FareTableSchema,
+});
+/**
+ * Shape plus referential integrity (SIE-172; F-02/F-07/F-23). `areaOf` prefers places over museums and `legBetween`
+ * takes the first undirected match, so ambiguity here would silently change plans. Every problem is reported with
+ * its path. Same-area walk legs stay legal; no fare or hours policy is added.
+ */
+export const FactSetSchema = FactSetShape.superRefine((set, ctx) => {
+  type Path = (string | number)[];
+  const bad = (path: Path, message: string) => ctx.addIssue({ code: 'custom', path, message });
+  const ids = (name: 'sources' | 'places' | 'museums' | 'legs') => {
+    const seen = new Set<string>();
+    set[name].forEach((row, i) => {
+      if (row.id.trim() === '') bad([name, i, 'id'], `${name} id must not be blank`);
+      else if (seen.has(row.id)) bad([name, i, 'id'], `duplicate ${name} id "${row.id}"`);
+      seen.add(row.id);
+    });
+    return seen;
+  };
+  const sourceIds = ids('sources');
+  const placeIds = ids('places');
+  ids('museums');
+  ids('legs');
+  set.museums.forEach((m, i) => {
+    if (placeIds.has(m.id))
+      bad(['museums', i, 'id'], `museum id "${m.id}" collides with a place id`);
+  });
+  const source = (path: Path, id: string) => {
+    if (!sourceIds.has(id)) bad(path, `unknown sourceId "${id}"`);
+  };
+  set.places.forEach((p, i) => source(['places', i, 'sourceId'], p.sourceId));
+  set.museums.forEach((m, i) => {
+    source(['museums', i, 'sourceId'], m.sourceId);
+    source(['museums', i, 'hours', 'sourceId'], m.hours.sourceId);
+  });
+  set.legs.forEach((l, i) => source(['legs', i, 'sourceId'], l.sourceId));
+  source(['fares', 'sourceId'], set.fares.sourceId);
+
+  const areas = new Set([...set.places.map((p) => p.area), ...set.museums.map((m) => m.area)]);
+  const pairs = new Set<string>();
+  set.legs.forEach((l, i) => {
+    for (const end of ['a', 'b'] as const) {
+      if (!areas.has(l[end]))
+        bad(['legs', i, end], `leg endpoint "${l[end]}" is not a fixture area`);
+    }
+    const key = JSON.stringify([l.a, l.b].sort());
+    if (pairs.has(key)) bad(['legs', i], `duplicate travel leg for areas "${l.a}" and "${l.b}"`);
+    pairs.add(key);
+  });
 });
 export type Place = z.infer<typeof PlaceSchema>;
 export type Museum = z.infer<typeof MuseumSchema>;
