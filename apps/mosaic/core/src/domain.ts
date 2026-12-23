@@ -360,6 +360,23 @@ export const RelationList = defineComponent({
           path: `relations.${i}.sourceRef`,
           msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
         });
+      // SIE-200: displayed endpoints must be the recorded directional from/to, as the exact recorded entity ID or
+      // its exact canonical name (the composer emits names). No identity is inferred from a label or normalised.
+      for (const end of ['from', 'to'] as const) {
+        const entity = FACTS.entities.find((x) => x.id === recorded[end]);
+        if (!entity || (r[end] !== entity.id && r[end] !== entity.name))
+          problems.push({
+            code: `relation_${end}_mismatch`,
+            path: `relations.${i}.${end}`,
+            msg: `${end} must equal the recorded ${end} endpoint (exact id or canonical name)`,
+          });
+      }
+      if (r.label !== recorded.label)
+        problems.push({
+          code: 'relation_label_mismatch',
+          path: `relations.${i}.label`,
+          msg: 'label must equal the recorded relation label',
+        });
       return problems;
     }),
 });
