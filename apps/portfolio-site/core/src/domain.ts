@@ -104,7 +104,7 @@ export const ALLOWED_SOURCES: ReadonlySet<string> = new Set(FACTS.sources.map((s
 const isToolFact = (sources: SourceLookup, ref: string) => sources.get(ref)?.trust === 'tool_fact';
 const projectBySlug = (slug: string) => FACTS.projects.find((p) => p.slug === slug);
 
-/** F-10 and F-12 on project items: known project, code-derived demo state, tool-fact source that is the record's own. */
+/** F-05/F-17 on project items: each project at most once. F-10 and F-12: known project, code-derived demo state, tool-fact source that is the record's own. */
 const checkProjects = (
   items: readonly { slug: string; demoState: string; sourceRef: string }[],
   sources: SourceLookup,
@@ -112,6 +112,15 @@ const checkProjects = (
   items.flatMap((it, i) => {
     const fact = projectBySlug(it.slug);
     return [
+      ...(items.findIndex((o) => o.slug === it.slug) < i
+        ? [
+            {
+              code: 'duplicate_project',
+              path: `projects.${i}.slug`,
+              msg: `project "${it.slug}" is already selected at projects.${items.findIndex((o) => o.slug === it.slug)}`,
+            },
+          ]
+        : []),
       ...(!fact
         ? [
             {
