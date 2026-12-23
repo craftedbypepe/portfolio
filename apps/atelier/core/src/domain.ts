@@ -537,9 +537,33 @@ export function compareProportions(ids: readonly string[]) {
   };
 }
 
+const MIN_CREDIT_IDS = 1;
+const MAX_CREDIT_IDS = 4;
+
+/**
+ * F-07 input check, shared by the credits_for tool and direct callers: 1-4 distinct, exact, known vehicle ids.
+ * Person and studio ids are known facts but not vehicles, so they are rejected too. Throws a descriptive error
+ * before any filtering, so an unknown id is never confused with a known vehicle that has no credits.
+ */
+function validateCreditIds(ids: readonly string[]): readonly string[] {
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string'))
+    throw new Error('credits_for: ids must be an array of vehicle id strings');
+  if (ids.length < MIN_CREDIT_IDS || ids.length > MAX_CREDIT_IDS)
+    throw new Error(
+      `credits_for: requires ${MIN_CREDIT_IDS}-${MAX_CREDIT_IDS} vehicle ids, received ${ids.length}`,
+    );
+  const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  if (duplicates.length)
+    throw new Error(`credits_for: duplicate vehicle ids: ${duplicates.join(', ')}`);
+  const unknown = ids.filter((id) => getVehicle(id) === null);
+  if (unknown.length) throw new Error(`credits_for: unknown vehicle ids: ${unknown.join(', ')}`);
+  return ids;
+}
+
 /** F-07: credit edges for the given vehicles, plus studio affiliations of the people credited. */
 export function creditsFor(ids: readonly string[]) {
-  const credits = FACTS.credits.filter((c) => ids.includes(c.to));
+  const valid = validateCreditIds(ids);
+  const credits = FACTS.credits.filter((c) => valid.includes(c.to));
   const people = new Set(credits.map((c) => c.from));
   const affiliations = FACTS.credits.filter(
     (c) => c.relation === 'studio_affiliation' && people.has(c.from),
@@ -567,6 +591,18 @@ const ComparisonIds = Ids.min(MIN_COMPARE).superRefine((ids, ctx) => {
   });
 });
 
+/** F-07 at the schema boundary: 1-4 ids, distinct and known vehicles. `creditsFor` keeps its own guard. */
+const CreditIds = Ids.min(MIN_CREDIT_IDS).superRefine((ids, ctx) => {
+  const seen = new Set<string>();
+  ids.forEach((id, i) => {
+    if (seen.has(id))
+      ctx.addIssue({ code: 'custom', path: [i], message: `Duplicate vehicle id "${id}"` });
+    seen.add(id);
+    if (getVehicle(id) === null)
+      ctx.addIssue({ code: 'custom', path: [i], message: `Unknown vehicle id "${id}"` });
+  });
+});
+
 export const TOOLS = {
   find_vehicles: {
     input: z.strictObject({ query: z.string().min(1).max(80) }),
@@ -585,7 +621,7 @@ export const TOOLS = {
     run: ({ ids }: { ids: string[] }) => compareProportions(ids),
   },
   credits_for: {
-    input: z.strictObject({ ids: Ids }),
+    input: z.strictObject({ ids: CreditIds }),
     run: ({ ids }: { ids: string[] }) => creditsFor(ids),
   },
 } as const;
