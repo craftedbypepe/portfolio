@@ -306,9 +306,50 @@ export const DesignComparison = defineComponent({
     }),
   check: (p, sources) => {
     const subjects = new Set(p.subjects.map((s) => s.id));
-    return p.measures.flatMap((m, i) => {
-      const path = `measures.${i}`;
+    const seenSubjects = new Set<string>();
+    // F-02/F-04: every subject is an exact, known vehicle variant (not a person, studio or invented id), once.
+    const subjectIssues = p.subjects.flatMap((s, i) => {
+      const path = `subjects.${i}.id`;
+      const duplicate = seenSubjects.has(s.id);
+      seenSubjects.add(s.id);
       return [
+        ...(getVehicle(s.id) === null
+          ? [
+              {
+                code: 'unknown_comparison_subject',
+                path,
+                msg: 'subject id must be an exact known vehicle id',
+              },
+            ]
+          : []),
+        ...(duplicate
+          ? [
+              {
+                code: 'duplicate_comparison_subject',
+                path,
+                msg: 'each compared variant may appear only once',
+              },
+            ]
+          : []),
+      ];
+    });
+    // One row per (subjectId, metric), gaps included, so a variant never shows two answers for one metric.
+    const seenPairs = new Set<string>();
+    const measureIssues = p.measures.flatMap((m, i) => {
+      const path = `measures.${i}`;
+      const pair = JSON.stringify([m.subjectId, m.metric]);
+      const duplicatePair = seenPairs.has(pair);
+      seenPairs.add(pair);
+      return [
+        ...(duplicatePair
+          ? [
+              {
+                code: 'duplicate_measure',
+                path,
+                msg: 'each subject and metric pair may appear only once, gaps included',
+              },
+            ]
+          : []),
         ...(subjects.has(m.subjectId)
           ? []
           : [{ code: 'unknown_subject', path, msg: 'subjectId must be one of the subjects' }]),
@@ -324,6 +365,7 @@ export const DesignComparison = defineComponent({
           : []),
       ];
     });
+    return [...subjectIssues, ...measureIssues];
   },
 });
 
