@@ -46,7 +46,7 @@ export const BasketSchema = z.strictObject({
   ),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -72,6 +72,76 @@ export const FactSetSchema = z.strictObject({
     quotePerBaseMilli: z.number().int().positive(),
     sourceId: z.string(),
   }),
+});
+/**
+ * SIE-167: integrity of the fact set beyond shape. comparePlaces looks facts up with .find and the simulator takes the
+ * first basket, so a duplicate would silently win and an orphaned reference would pass ingestion (F06 identical
+ * definitions, F11/PC-02 provenance). Every problem is reported with its path.
+ */
+export const FactSetSchema = FactSetShape.superRefine((set, ctx) => {
+  const bad = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: 'custom', path, message });
+  const ids = (name: 'sources' | 'places' | 'facts') => {
+    const seen = new Set<string>();
+    set[name].forEach((row, i) => {
+      if (row.id.trim() === '') bad([name, i, 'id'], `${name} id must not be blank`);
+      else if (seen.has(row.id)) bad([name, i, 'id'], `duplicate ${name} id "${row.id}"`);
+      seen.add(row.id);
+    });
+    return seen;
+  };
+  const sourceIds = ids('sources');
+  const placeIds = ids('places');
+  ids('facts');
+  const source = (path: (string | number)[], id: string) => {
+    if (!sourceIds.has(id)) bad([...path, 'sourceId'], `unknown sourceId "${id}"`);
+  };
+  const place = (path: (string | number)[], id: string) => {
+    if (!placeIds.has(id)) bad([...path, 'placeId'], `unknown placeId "${id}"`);
+  };
+  const unique = (seen: Set<string>, key: string, path: (string | number)[], what: string) => {
+    if (seen.has(key)) bad(path, `duplicate ${what}`);
+    seen.add(key);
+  };
+  set.places.forEach((p, i) => source(['places', i], p.sourceId));
+  const factKeys = new Set<string>();
+  set.facts.forEach((f, i) => {
+    source(['facts', i], f.sourceId);
+    place(['facts', i], f.placeId);
+    unique(
+      factKeys,
+      JSON.stringify([f.placeId, f.key]),
+      ['facts', i],
+      `fact (${f.placeId}, ${f.key})`,
+    );
+  });
+  const months = new Set<string>();
+  set.climate.forEach((c, i) => {
+    source(['climate', i], c.sourceId);
+    place(['climate', i], c.placeId);
+    unique(
+      months,
+      JSON.stringify([c.placeId, c.month]),
+      ['climate', i],
+      `climate (${c.placeId}, ${c.month})`,
+    );
+  });
+  const basketPlaces = new Set<string>();
+  set.baskets.forEach((b, i) => {
+    source(['baskets', i], b.sourceId);
+    place(['baskets', i], b.placeId);
+    unique(basketPlaces, b.placeId, ['baskets', i], `basket for place ${b.placeId}`);
+    const lines = new Set<string>();
+    b.lines.forEach((l, j) =>
+      unique(
+        lines,
+        l.key,
+        ['baskets', i, 'lines', j],
+        `basket line key "${l.key}" for place ${b.placeId}`,
+      ),
+    );
+  });
+  source(['fx'], set.fx.sourceId);
 });
 export type Place = z.infer<typeof PlaceSchema>;
 export type Fact = z.infer<typeof FactSchema>;
