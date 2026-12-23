@@ -548,6 +548,18 @@ export function creditsFor(ids: readonly string[]) {
 
 const Ids = z.array(z.string().max(64)).min(1).max(4);
 
+/** F-04 at the schema boundary: 2-4 ids, distinct and known. `compareProportions` keeps its own guard. */
+const ComparisonIds = Ids.min(MIN_COMPARE).superRefine((ids, ctx) => {
+  const seen = new Set<string>();
+  ids.forEach((id, i) => {
+    if (seen.has(id))
+      ctx.addIssue({ code: 'custom', path: [i], message: `Duplicate variant id "${id}"` });
+    seen.add(id);
+    if (getVehicle(id) === null)
+      ctx.addIssue({ code: 'custom', path: [i], message: `Unknown variant id "${id}"` });
+  });
+});
+
 export const TOOLS = {
   find_vehicles: {
     input: z.strictObject({ query: z.string().min(1).max(80) }),
@@ -562,7 +574,7 @@ export const TOOLS = {
     run: ({ query }: { query: string }) => lineTimeline(query),
   },
   compare_proportions: {
-    input: z.strictObject({ ids: Ids.min(2) }),
+    input: z.strictObject({ ids: ComparisonIds }),
     run: ({ ids }: { ids: string[] }) => compareProportions(ids),
   },
   credits_for: {
