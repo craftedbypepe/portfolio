@@ -88,6 +88,42 @@ export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
       }
     });
   }
+  // Stable identity (SIE-173): alias tokens are exact, case-sensitive and trimmed. They must be non-blank, unique
+  // within and across entities, and must not collide with a different entity's primary ID.
+  const primaryOwner = new Map<string, number>();
+  facts.entities.forEach((e, i) => {
+    if (e.id.trim() !== '' && !primaryOwner.has(e.id.trim())) primaryOwner.set(e.id.trim(), i);
+  });
+  const aliasOwner = new Map<string, number>();
+  facts.entities.forEach((e, i) => {
+    const own = new Set<string>();
+    e.ids.forEach((alias, j) => {
+      const token = alias.trim();
+      const path = ['entities', i, 'ids', j];
+      if (token === '') {
+        ctx.addIssue({ code: 'custom', path, message: 'Blank entity alias' });
+        return;
+      }
+      if (own.has(token)) {
+        ctx.addIssue({ code: 'custom', path, message: `Duplicate alias "${token}" within entity` });
+        return;
+      }
+      own.add(token);
+      const aliasHolder = aliasOwner.get(token);
+      const primaryHolder = primaryOwner.get(token);
+      if (
+        (aliasHolder !== undefined && aliasHolder !== i) ||
+        (primaryHolder !== undefined && primaryHolder !== i)
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path,
+          message: `Alias "${token}" collides with another entity's identity`,
+        });
+      }
+      if (aliasHolder === undefined) aliasOwner.set(token, i);
+    });
+  });
   facts.relations.forEach((r, i) => {
     for (const end of ['from', 'to'] as const) {
       if (!known.entities.has(r[end])) {
@@ -255,8 +291,15 @@ export const toSource = (sourceId: string): Source => {
   };
 };
 
-/** FE-01: matches names robustly; several hits mean the request is ambiguous. */
+/** FE-01: an exact (trimmed, case-sensitive) primary ID or recorded alias wins; otherwise names, where several hits mean the request is ambiguous. */
 export function findEntities(query: string): Entity[] {
+  const token = query.trim();
+  if (token) {
+    const byIdentity = FACTS.entities.find(
+      (e) => e.id.trim() === token || e.ids.some((a) => a.trim() === token),
+    );
+    if (byIdentity) return [byIdentity];
+  }
   const q = normaliseName(query);
   if (!q) return [];
   const exact = FACTS.entities.filter((e) => matchEntity({ name: query }, { name: e.name }).match);
