@@ -290,12 +290,38 @@ export const CareerTimeline = defineComponent({
         .max(12),
     }),
   // F-03/F-12 provenance gate: an entry is a known claim with its recorded status; placeholders say so; withdrawn
-  // claims are never shown; every entry rests on a tool fact, and it is the claim's own recorded source.
-  check: (p, sources) =>
-    p.entries.flatMap((e, i) => {
+  // claims are never shown; every entry rests on a tool fact, and it is the claim's own recorded source. Entry IDs
+  // and claim IDs are each unique within the timeline: the first occurrence passes, each repeat is flagged at its index.
+  check: (p, sources) => {
+    const seenEntryIds = new Set<string>();
+    const seenClaimIds = new Set<string>();
+    return p.entries.flatMap((e, i) => {
       const claim = FACTS.claims.find((x) => x.id === e.claimId);
       const path = `entries.${i}`;
-      if (!claim) return [{ code: 'unknown_claim', path, msg: 'not a claim in the fact set' }];
+      const identity = [
+        ...(seenEntryIds.has(e.id)
+          ? [
+              {
+                code: 'duplicate_entry_id',
+                path: `${path}.id`,
+                msg: 'entry ID already used in this timeline',
+              },
+            ]
+          : []),
+        ...(seenClaimIds.has(e.claimId)
+          ? [
+              {
+                code: 'duplicate_claim_id',
+                path: `${path}.claimId`,
+                msg: 'claim already shown in this timeline',
+              },
+            ]
+          : []),
+      ];
+      seenEntryIds.add(e.id);
+      seenClaimIds.add(e.claimId);
+      if (!claim)
+        return [{ code: 'unknown_claim', path, msg: 'not a claim in the fact set' }, ...identity];
       return [
         ...(claim.status !== e.status
           ? [{ code: 'claim_status_mismatch', path, msg: `claim status is "${claim.status}"` }]
@@ -318,8 +344,10 @@ export const CareerTimeline = defineComponent({
               },
             ]
           : []),
+        ...identity,
       ];
-    }),
+    });
+  },
 });
 
 export const PORTFOLIO_SITE_EXTENSIONS = [ProjectLauncher, ProjectComparison, CareerTimeline];
