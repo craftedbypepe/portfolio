@@ -31,32 +31,67 @@ export const ClaimSchema = z.strictObject({
   approvalRef: z.string().optional(),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
-  note: z.string(),
-  sources: z.array(
-    z.strictObject({
-      id: z.string(),
-      provider: z.string(),
-      // Every fixture source says what it is (SIE-151 brief): repo-derived and unverified, or a placeholder.
-      title: z
-        .string()
-        .regex(/^Phase 4 fixture, (from repo docs, unverified|placeholder): /, 'unlabelled source'),
-      licence: z.string(),
-      retrievedAt: z.iso.date(),
-    }),
-  ),
-  collection: z.strictObject({ summary: z.string(), sourceId: z.string() }),
-  projects: z.array(ProjectSchema),
-  claims: z.array(
-    ClaimSchema.refine(
-      (c) => c.origin === 'PLACEHOLDER' || !!c.approvalRef,
-      'owner-approved claims need an approvalRef',
-    ).refine(
-      (c) => c.origin !== 'PLACEHOLDER' || /placeholder/i.test(c.text),
-      'placeholder claims must say so in their text',
+export const FactSetSchema = z
+  .strictObject({
+    note: z.string(),
+    sources: z.array(
+      z.strictObject({
+        id: z.string(),
+        provider: z.string(),
+        // Every fixture source says what it is (SIE-151 brief): repo-derived and unverified, or a placeholder.
+        title: z
+          .string()
+          .regex(
+            /^Phase 4 fixture, (from repo docs, unverified|placeholder): /,
+            'unlabelled source',
+          ),
+        licence: z.string(),
+        retrievedAt: z.iso.date(),
+      }),
     ),
-  ),
-});
+    collection: z.strictObject({ summary: z.string(), sourceId: z.string() }),
+    projects: z.array(ProjectSchema),
+    claims: z.array(
+      ClaimSchema.refine(
+        (c) => c.origin === 'PLACEHOLDER' || !!c.approvalRef,
+        'owner-approved claims need an approvalRef',
+      ).refine(
+        (c) => c.origin !== 'PLACEHOLDER' || /placeholder/i.test(c.text),
+        'placeholder claims must say so in their text',
+      ),
+    ),
+  })
+  .superRefine((facts, ctx) => {
+    // F-03/F-12 provenance integrity: unique, traceable ids and no dangling source references. Shape and
+    // placeholder rules stay in the schemas above.
+    const issue = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: 'custom', path, message });
+    const sourceIds = new Set<string>();
+    facts.sources.forEach((s, i) => {
+      if (!s.id.trim()) issue(['sources', i, 'id'], 'source id must not be blank');
+      else if (sourceIds.has(s.id)) issue(['sources', i, 'id'], `duplicate source id "${s.id}"`);
+      sourceIds.add(s.id);
+    });
+    const checkRef = (path: (string | number)[], sourceId: string) => {
+      if (!sourceIds.has(sourceId)) issue(path, `unknown sourceId "${sourceId}"`);
+    };
+    checkRef(['collection', 'sourceId'], facts.collection.sourceId);
+    const slugs = new Set<string>();
+    facts.projects.forEach((p, i) => {
+      if (slugs.has(p.slug)) issue(['projects', i, 'slug'], `duplicate project slug "${p.slug}"`);
+      slugs.add(p.slug);
+      checkRef(['projects', i, 'sourceId'], p.sourceId);
+    });
+    const claimIds = new Set<string>();
+    facts.claims.forEach((c, i) => {
+      if (!c.id.trim()) issue(['claims', i, 'id'], 'claim id must not be blank');
+      else if (claimIds.has(c.id)) issue(['claims', i, 'id'], `duplicate claim id "${c.id}"`);
+      claimIds.add(c.id);
+      checkRef(['claims', i, 'sourceId'], c.sourceId);
+      if (c.origin === 'owner-approved' && !c.approvalRef?.trim())
+        issue(['claims', i, 'approvalRef'], 'owner-approved claims need a non-blank approvalRef');
+    });
+  });
 export type Project = z.infer<typeof ProjectSchema>;
 export type Claim = z.infer<typeof ClaimSchema>;
 export type FactSet = z.infer<typeof FactSetSchema>;
