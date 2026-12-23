@@ -431,11 +431,20 @@ export const getPlace = (id: string) => {
   return place ? { ...place, facts: FACTS.facts.filter((f) => f.placeId === id) } : null;
 };
 
+/** SIE-169: ids selected more than once, each listed once in first-repeat order. */
+const repeatedIds = (ids: readonly string[]) => [
+  ...new Set(ids.filter((id, i) => ids.indexOf(id) !== i)),
+];
+const distinctIds = (ids: string[]) => repeatedIds(ids).length === 0;
+const DUPLICATE_SELECTION = 'each place may be selected only once';
+
 /**
  * F06: only attributes every place has, with the same unit, scope and period; everything else is omitted with
  * the reason. Unknown places are an error, not a partial table.
  */
 export function comparePlaces(ids: readonly string[]) {
+  const duplicates = repeatedIds(ids);
+  if (duplicates.length) return { error: 'duplicate_place', duplicates };
   const places = FACTS.places.filter((p) => ids.includes(p.id));
   const unknown = ids.filter((id) => !places.some((p) => p.id === id));
   if (unknown.length) return { error: 'unknown_place', unknown };
@@ -505,6 +514,8 @@ export function simulateBudget(input: {
   monthlyIncomeCad: number;
   rentEurByPlace?: Readonly<Record<string, number>> | undefined;
 }) {
+  const duplicates = repeatedIds(input.placeIds);
+  if (duplicates.length) return { error: 'duplicate_place', duplicates };
   const known = input.placeIds.flatMap((id) => {
     const place = FACTS.places.find((p) => p.id === id);
     const basket = FACTS.baskets.find((b) => b.placeId === id);
@@ -556,7 +567,13 @@ export const TOOLS = {
     run: ({ id }: { id: string }) => getPlace(id),
   },
   compare_places: {
-    input: z.strictObject({ ids: z.array(z.string().max(64)).min(2).max(4) }),
+    input: z.strictObject({
+      ids: z
+        .array(z.string().max(64))
+        .min(2)
+        .max(4)
+        .refine(distinctIds, { message: DUPLICATE_SELECTION }),
+    }),
     run: ({ ids }: { ids: string[] }) => comparePlaces(ids),
   },
   get_climate: {
@@ -565,7 +582,11 @@ export const TOOLS = {
   },
   simulate_budget: {
     input: z.strictObject({
-      placeIds: z.array(z.string().max(64)).min(1).max(4),
+      placeIds: z
+        .array(z.string().max(64))
+        .min(1)
+        .max(4)
+        .refine(distinctIds, { message: DUPLICATE_SELECTION }),
       monthlyIncomeCad: z.number().int().min(0).max(1_000_000),
       rentEurByPlace: z.record(z.string().max(64), z.number().int().min(0).max(100_000)).optional(),
     }),
