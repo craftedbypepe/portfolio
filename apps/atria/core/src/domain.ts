@@ -170,17 +170,28 @@ export function costIssues(cost: Cost, path: string): Issue[] {
         path: at('dayTotal'),
         msg: 'the day total is unknown when a part is unknown',
       });
-  } else if (
-    dayTotal.amount !== null &&
-    admission.amount !== null &&
-    transport.amount !== null &&
-    round2(admission.amount + transport.amount) !== round2(dayTotal.amount)
-  )
-    issues.push({
-      code: 'total_mismatch',
-      path: at('dayTotal'),
-      msg: 'the day total must equal admission + transport',
-    });
+  } else {
+    // F-04/F-23: no unknown part, so the total's certainty is derived: up_to if either part is, else known.
+    const expected =
+      admission.status === 'up_to' || transport.status === 'up_to' ? 'up_to' : 'known';
+    if (dayTotal.status !== expected)
+      issues.push({
+        code: 'total_status_mismatch',
+        path: at('dayTotal'),
+        msg: `the day total status must be ${expected} when no part is unknown`,
+      });
+    if (
+      dayTotal.amount !== null &&
+      admission.amount !== null &&
+      transport.amount !== null &&
+      round2(admission.amount + transport.amount) !== round2(dayTotal.amount)
+    )
+      issues.push({
+        code: 'total_mismatch',
+        path: at('dayTotal'),
+        msg: 'the day total must equal admission + transport',
+      });
+  }
   return issues;
 }
 
