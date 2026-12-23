@@ -327,12 +327,29 @@ export const worksFor = (id: string) =>
 export const relationsFor = (id: string) =>
   FACTS.relations.filter((r) => r.from === id || r.to === id);
 
-/** Documented links only, in either direction. An empty list is an answer ("no documented link"), not an error. */
-export const documentedLinks = (a: string, b: string) =>
-  FACTS.relations.filter(
+/** True only for an exact canonical entity ID: no trimming, no case folding, no label or alias fallback (findEntities resolves those). */
+const isKnownEntityId = (id: string) => FACTS.entities.some((e) => e.id === id);
+
+/**
+ * Documented links only, in either direction. For two known entities an empty list is a sourced answer ("no documented
+ * link"). An unknown canonical ID is not that answer, so it throws before any relation is filtered.
+ */
+export const documentedLinks = (a: string, b: string) => {
+  const unknown = [a, b].filter((id) => !isKnownEntityId(id));
+  if (unknown.length)
+    throw new Error(
+      `documentedLinks: unknown canonical entity ID ${unknown.map((id) => JSON.stringify(id)).join(', ')}; resolve names or aliases with findEntities first`,
+    );
+  return FACTS.relations.filter(
     (r) =>
       r.kind === 'documented' && ((r.from === a && r.to === b) || (r.from === b && r.to === a)),
   );
+};
+
+const KnownEntityId = z
+  .string()
+  .max(64)
+  .refine(isKnownEntityId, { message: 'unknown canonical entity ID' });
 
 export const TOOLS = {
   find_entities: {
@@ -352,7 +369,7 @@ export const TOOLS = {
     run: ({ id }: { id: string }) => relationsFor(id),
   },
   documented_links: {
-    input: z.strictObject({ a: z.string().max(64), b: z.string().max(64) }),
+    input: z.strictObject({ a: KnownEntityId, b: KnownEntityId }),
     run: ({ a, b }: { a: string; b: string }) => documentedLinks(a, b),
   },
 } as const;
