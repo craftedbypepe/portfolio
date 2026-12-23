@@ -90,6 +90,14 @@ export const FactSetSchema = z
       checkRef(['claims', i, 'sourceId'], c.sourceId);
       if (c.origin === 'owner-approved' && !c.approvalRef?.trim())
         issue(['claims', i, 'approvalRef'], 'owner-approved claims need a non-blank approvalRef');
+      // F-03/F-12 origin integrity: a placeholder is never verified or self-reported and has no approvalRef,
+      // not even an empty or whitespace one. Only the claim's own fields are used, never source title strings.
+      if (c.origin === 'PLACEHOLDER') {
+        if (c.status !== 'pending' && c.status !== 'withdrawn')
+          issue(['claims', i, 'status'], 'PLACEHOLDER claims must be pending or withdrawn');
+        if (c.approvalRef !== undefined)
+          issue(['claims', i, 'approvalRef'], 'PLACEHOLDER claims must not have an approvalRef');
+      }
     });
   });
 export type Project = z.infer<typeof ProjectSchema>;
