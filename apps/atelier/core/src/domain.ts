@@ -162,6 +162,13 @@ export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
     for (const end of ['from', 'to'] as const)
       if (!known.people.has(c[end]) && !known.vehicles.has(c[end]))
         issue(['credits', i, end], `Unresolved credit endpoint "${c[end]}"`);
+    // F-07: honest status and dispute note, matching the LineageList render checks.
+    if (c.relation === 'disputed_credit' && c.status !== 'disputed')
+      issue(['credits', i, 'status'], `A disputed_credit must have status "disputed"`);
+    if (c.relation === 'documented_credit' && c.status === 'disputed')
+      issue(['credits', i, 'status'], `A documented_credit must not have status "disputed"`);
+    if (c.status === 'disputed' && (c.note ?? '').trim() === '')
+      issue(['credits', i, 'note'], `A disputed credit needs a non-blank note`);
   });
   const metricKeys = new Set<string>();
   facts.measurements.forEach((m, i) => {
