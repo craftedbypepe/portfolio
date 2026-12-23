@@ -259,6 +259,33 @@ export const PlaceComparison = defineComponent({
   check: (p) => {
     const ids = p.places.map((x) => x.id);
     const issues: Issue[] = countryLabelIssues(p.rows, 'rows');
+    // F06 (SIE-177): membership is exact. Selected places and row keys are distinct, and each row has one value
+    // per selected place and none for any other place, so duplicates cannot distort ranking or claims.
+    if (new Set(ids).size !== ids.length)
+      issues.push(issue('duplicate_place', 'places', 'each place may be selected only once'));
+    const selected = new Set(ids);
+    const seenKeys = new Set<string>();
+    p.rows.forEach((r, i) => {
+      if (seenKeys.has(r.key))
+        issues.push(issue('duplicate_row_key', `rows.${i}`, 'each attribute may appear only once'));
+      seenKeys.add(r.key);
+      const seenValues = new Set<string>();
+      r.values.forEach((v, j) => {
+        if (!selected.has(v.placeId))
+          issues.push(
+            issue(
+              'unselected_place_value',
+              `rows.${i}.values.${j}`,
+              'value for an unselected place',
+            ),
+          );
+        else if (seenValues.has(v.placeId))
+          issues.push(
+            issue('duplicate_row_value', `rows.${i}.values.${j}`, 'one value per selected place'),
+          );
+        seenValues.add(v.placeId);
+      });
+    });
     p.rows.forEach((r, i) => {
       // F06: rent is never in a shared column; official rent references measure different things.
       if (/rent/i.test(`${r.key} ${r.label}`))
