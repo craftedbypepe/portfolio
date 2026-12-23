@@ -262,7 +262,8 @@ export const GenerationTimeline = defineComponent({
     const seen = new Set<string>();
     return p.events.flatMap((e, i) => {
       const at = `events.${i}`;
-      const issues: { code: string; path: string; msg: string }[] = isToolFact(sources, e.sourceRef)
+      const trusted = isToolFact(sources, e.sourceRef);
+      const issues: { code: string; path: string; msg: string }[] = trusted
         ? []
         : [
             {
@@ -294,7 +295,8 @@ export const GenerationTimeline = defineComponent({
         ['sourceRef', e.sourceRef, recorded.sourceId],
       ] as const;
       for (const [field, got, want] of fields)
-        if (got !== want)
+        // An untrusted or unavailable source is already rejected above; skip only its redundant sourceRef diagnostic.
+        if (got !== want && !(field === 'sourceRef' && !trusted))
           issues.push({
             code: 'timeline_event_mismatch',
             path: `${at}.${field}`,

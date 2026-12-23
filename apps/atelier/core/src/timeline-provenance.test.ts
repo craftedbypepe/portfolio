@@ -108,4 +108,25 @@ describe('GenerationTimeline provenance (SIE-192)', () => {
       'event_without_tool_source',
     );
   });
+
+  it('rejects an untrusted substituted source with the existing diagnostic only', () => {
+    const e = byId('ev-miura-debut');
+    const untrusted = { ...sources[0]!, id: 'src_untrusted', trust: 'retrieved_untrusted' };
+    const r = issues([{ ...e, sourceRef: untrusted.id }], 'x', [
+      ...sources,
+      untrusted,
+    ] as typeof sources);
+    expect(r.map((i) => i.code)).toEqual(['event_without_tool_source']);
+  });
+
+  it('still checks id, date, type and label when the source is untrusted', () => {
+    const e = byId('ev-miura-debut');
+    const untrusted = { ...sources[0]!, id: 'src_untrusted', trust: 'retrieved_untrusted' };
+    const r = issues([{ ...e, sourceRef: untrusted.id, date: '1900', label: 'x' }], 'x', [
+      ...sources,
+      untrusted,
+    ] as typeof sources);
+    expect(r.map((i) => i.path)).toEqual(['events.0', 'events.0.date', 'events.0.label']);
+    expect(codes([e, e])).toEqual(['duplicate_timeline_event']);
+  });
 });
