@@ -449,10 +449,9 @@ export const ClimateProfile = defineComponent({
         .max(12),
       note: c.text.optional(),
     }),
-  check: (p) => {
+  check: (p, sources) => {
     // F05/F16: availability comes from the recorded data (getClimate), never from the model's own labels.
     const recorded = getClimate(p.placeId);
-    const recordedMonths = new Set(recorded?.months.map((m) => m.month));
     const out: Issue[] = [];
     if (!recorded || recorded.months.length === 0)
       out.push(issue('climate_place_unavailable', 'placeId', 'no recorded climate for this place'));
@@ -470,11 +469,36 @@ export const ClimateProfile = defineComponent({
     const recordedYear = recorded ? /^(\d{4}) only$/.exec(recorded.periodLabel)?.[1] : undefined;
     if (recorded && recorded.months.length > 0 && year !== recordedYear)
       out.push(issue('period_unrecorded', 'periodLabel', `only ${recordedYear} is recorded`));
+    const seen = new Set<string>();
     p.months.forEach((m, i) => {
       if (!m.month.startsWith(`${year}-`))
-        out.push(issue('month_outside_period', `months.${i}`, `month not in ${year}`));
-      else if (recorded && !recordedMonths.has(m.month))
-        out.push(issue('month_not_recorded', `months.${i}`, 'month not recorded for this place'));
+        return void out.push(issue('month_outside_period', `months.${i}`, `month not in ${year}`));
+      const row = recorded?.months.find((r) => r.month === m.month);
+      if (recorded && !row)
+        return void out.push(
+          issue('month_not_recorded', `months.${i}`, 'month not recorded for this place'),
+        );
+      if (!row) return;
+      // SIE-193: a recorded month must carry exactly the recorded values and source, once.
+      if (seen.has(m.month))
+        out.push(issue('climate_month_duplicate', `months.${i}`, 'each month appears once'));
+      seen.add(m.month);
+      if (m.rainMm !== row.rainMm)
+        out.push(issue('climate_rain_mismatch', `months.${i}.rainMm`, 'not the recorded rainfall'));
+      if (m.meanTempC !== row.meanTempC)
+        out.push(
+          issue('climate_temp_mismatch', `months.${i}.meanTempC`, 'not the recorded temperature'),
+        );
+      if (m.sourceRef !== row.sourceId)
+        out.push(
+          issue('climate_source_mismatch', `months.${i}.sourceRef`, 'not the recorded source'),
+        );
+      // Unavailable or unresolved sources are left to the generic provenance gate.
+      const src = sources.get(m.sourceRef);
+      if (src?.availability === 'available' && src.trust !== 'tool_fact')
+        out.push(
+          issue('climate_source_untrusted', `months.${i}.sourceRef`, 'needs a tool_fact source'),
+        );
     });
     return out;
   },

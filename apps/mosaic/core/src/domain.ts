@@ -175,6 +175,52 @@ export const EntityProfile = defineComponent({
       summary: c.text,
       sourceRef: c.sourceRef,
     }),
+  // F-03/F-09: identity and provenance must equal the recorded entity the profile names (exact ID, canonical name,
+  // kind, dates, source) and cite a genuine tool_fact source. The summary stays free-form grounded text: no text
+  // similarity is attempted. Generic availability/provenance gating is left to the runtime.
+  check: (p, sources) => {
+    const problems: { code: string; path: string; msg: string }[] = [];
+    const recorded = FACTS.entities.find((x) => x.id === p.entityId);
+    if (!recorded) {
+      problems.push({
+        code: 'entity_unknown_id',
+        path: 'entityId',
+        msg: 'entity id is not in the recorded fact set',
+      });
+      return problems;
+    }
+    if (p.name !== recorded.name)
+      problems.push({
+        code: 'entity_name_mismatch',
+        path: 'name',
+        msg: 'name must equal the recorded canonical name',
+      });
+    if (p.kind !== recorded.kind)
+      problems.push({
+        code: 'entity_kind_mismatch',
+        path: 'kind',
+        msg: `kind must equal the recorded kind (${recorded.kind})`,
+      });
+    if (p.dates !== recorded.dates)
+      problems.push({
+        code: 'entity_dates_mismatch',
+        path: 'dates',
+        msg: 'dates must equal the recorded dates',
+      });
+    if (p.sourceRef !== recorded.sourceId)
+      problems.push({
+        code: 'entity_source_mismatch',
+        path: 'sourceRef',
+        msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+      });
+    else if (sources.get(p.sourceRef)?.trust !== 'tool_fact')
+      problems.push({
+        code: 'entity_without_tool_source',
+        path: 'sourceRef',
+        msg: 'entity provenance needs a tool_fact source',
+      });
+    return problems;
+  },
 });
 
 export const WorkGallery = defineComponent({
