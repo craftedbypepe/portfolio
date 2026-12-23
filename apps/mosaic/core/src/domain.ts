@@ -37,7 +37,7 @@ export const RelationSchema = z.strictObject({
   tier: z.enum(['VERIFIED', 'REPORTED']),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -51,6 +51,54 @@ export const FactSetSchema = z.strictObject({
   entities: z.array(EntitySchema),
   works: z.array(WorkSchema),
   relations: z.array(RelationSchema),
+});
+
+/**
+ * Ingestion integrity: IDs are non-blank and unique within each collection, every sourceId resolves to a source, and
+ * relation endpoints resolve to entities. Work makerId/groupId are deliberately not checked: the fixture has some
+ * without entity records.
+ */
+export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
+  const collections = ['sources', 'entities', 'works', 'relations'] as const;
+  const known = Object.fromEntries(
+    collections.map((k) => [k, new Set<string>()] as const),
+  ) as Record<(typeof collections)[number], Set<string>>;
+  for (const key of collections) {
+    facts[key].forEach((item, i) => {
+      if (item.id.trim() === '') {
+        ctx.addIssue({ code: 'custom', path: [key, i, 'id'], message: `Blank ${key} id` });
+      } else if (known[key].has(item.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [key, i, 'id'],
+          message: `Duplicate ${key} id "${item.id}"`,
+        });
+      }
+      known[key].add(item.id);
+    });
+  }
+  for (const key of ['entities', 'works', 'relations'] as const) {
+    facts[key].forEach((item, i) => {
+      if (!known.sources.has(item.sourceId)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [key, i, 'sourceId'],
+          message: `Unknown source "${item.sourceId}"`,
+        });
+      }
+    });
+  }
+  facts.relations.forEach((r, i) => {
+    for (const end of ['from', 'to'] as const) {
+      if (!known.entities.has(r[end])) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['relations', i, end],
+          message: `Unresolved relation endpoint "${r[end]}"`,
+        });
+      }
+    }
+  });
 });
 export type Entity = z.infer<typeof EntitySchema>;
 export type Work = z.infer<typeof WorkSchema>;
