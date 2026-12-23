@@ -254,6 +254,51 @@ export const PlanOptions = defineComponent({
     ]),
 });
 
+const SUBTOTAL_LINES = ['admission', 'transport', 'dayTotal'] as const;
+
+/**
+ * F-06/F-04/F-23: a diff carries exactly one admission, transport and dayTotal row, in any order. Duplicate or
+ * missing rows are reported, not reconciled. With three unique rows, each side is rebuilt as a Cost and checked
+ * by costIssues; its line-named paths are mapped back to the row index and side that carry the problem.
+ */
+function subtotalIssues(
+  rows: { line: (typeof SUBTOTAL_LINES)[number]; before: CostLine; after: CostLine }[],
+): Issue[] {
+  const issues: Issue[] = [];
+  const index = new Map<string, number>();
+  rows.forEach((row, i) => {
+    if (index.has(row.line))
+      issues.push({
+        code: 'duplicate_subtotal',
+        path: `subtotals.${i}.line`,
+        msg: `more than one ${row.line} subtotal; each line appears exactly once`,
+      });
+    else index.set(row.line, i);
+  });
+  for (const line of SUBTOTAL_LINES)
+    if (!index.has(line))
+      issues.push({
+        code: 'missing_subtotal',
+        path: 'subtotals',
+        msg: `no ${line} subtotal; each line appears exactly once`,
+      });
+  if (issues.length) return issues;
+  const row = (line: (typeof SUBTOTAL_LINES)[number]) =>
+    rows[index.get(line) ?? -1] as (typeof rows)[number];
+  for (const side of ['before', 'after'] as const) {
+    const cost: Cost = {
+      admission: row('admission')[side],
+      transport: row('transport')[side],
+      dayTotal: row('dayTotal')[side],
+    };
+    for (const issue of costIssues(cost, side)) {
+      const line = issue.path.slice(side.length + 1) as (typeof SUBTOTAL_LINES)[number];
+      issues.push({ ...issue, path: `subtotals.${index.get(line)}.${side}` });
+    }
+  }
+  return issues;
+}
+
 export const ReplanDiff = defineComponent({
   type: 'ReplanDiff',
   version: '0.1.0',
@@ -296,6 +341,7 @@ export const ReplanDiff = defineComponent({
   check: (p) => {
     const locks = p.locks ?? [];
     return [
+      ...subtotalIssues(p.subtotals),
       ...p.removed
         .filter((s) => locks.some((l) => l.id === s.id))
         .map((s) => ({ code: 'lock_violated', path: 'removed', msg: `${s.id} is locked` })),
