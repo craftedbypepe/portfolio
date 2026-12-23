@@ -173,6 +173,28 @@ export const PlanOptions = defineComponent({
     }),
   check: (p, sources) =>
     p.options.flatMap((o, i) => [
+      ...o.stops.flatMap((s, j): Issue[] => {
+        // F-02/F-03/F-23: a rendered stop must be a recorded museum (not a generic place) with its exact
+        // canonical name. Order and repeated visits are not judged here.
+        const museum = FACTS.museums.find((m) => m.id === s.id);
+        if (!museum)
+          return [
+            {
+              code: 'unknown_museum_stop',
+              path: `options.${i}.stops.${j}.id`,
+              msg: 'a stop must be a recorded museum id',
+            },
+          ];
+        return museum.name === s.name
+          ? []
+          : [
+              {
+                code: 'stop_name_mismatch',
+                path: `options.${i}.stops.${j}.name`,
+                msg: 'a stop name must match the recorded museum name',
+              },
+            ];
+      }),
       ...costIssues(o.cost, `options.${i}.cost`),
       ...(o.budgetStatus === 'over'
         ? [
