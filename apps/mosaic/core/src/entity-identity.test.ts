@@ -51,6 +51,21 @@ describe('FactSetSchema alias integrity', () => {
     expect(issuePaths(f)).toBeNull();
   });
 
+  it('rejects primary ids that differ only by whitespace', () => {
+    const f = clone();
+    const first = f.entities[0]!;
+    const second = f.entities[1]!;
+    const oldId = second.id;
+    second.id = ` ${first.id} `;
+    for (const r of f.relations) {
+      if (r.from === oldId) r.from = second.id;
+      if (r.to === oldId) r.to = second.id;
+    }
+    const paths = issuePaths(f);
+    expect(paths).toContain('entities.1.id');
+    expect(paths).not.toContain('entities.0.id');
+  });
+
   it('rejects whitespace-only aliases', () => {
     const f = clone();
     f.entities[0]!.ids = ['  '];
