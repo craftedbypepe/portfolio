@@ -132,6 +132,33 @@ describe('checkItinerary (F-23 validator, F-04 cost engine)', () => {
   });
 });
 
+describe('checkItinerary stop validation (SIE-166)', () => {
+  const placeId = FACTS.places[0]!.id;
+  it('rejects a place-only stop instead of returning an empty itinerary', () => {
+    expect(checkItinerary({ ...base, stops: [placeId] })).toMatchObject({
+      error: expect.stringContaining(placeId),
+    });
+  });
+  it('rejects a mixed museum/place list instead of dropping the place', () => {
+    expect(checkItinerary({ ...base, stops: ['natural-history-museum', placeId] })).toMatchObject({
+      error: expect.stringContaining(placeId),
+    });
+  });
+  it('rejects an unknown stop id', () => {
+    expect(checkItinerary({ ...base, stops: ['natural-history-museum', 'nowhere'] })).toMatchObject(
+      {
+        error: expect.stringContaining('nowhere'),
+      },
+    );
+  });
+  it('a valid museum itinerary keeps its cost and return leg', () => {
+    const r = ok(checkItinerary(base));
+    expect(r.stops).toHaveLength(2);
+    expect(r.cost.transport).toMatchObject({ amount: 6, status: 'known' });
+    expect(r.cost.dayTotal).toMatchObject({ amount: 6, status: 'known' });
+  });
+});
+
 describe('replan (F-06)', () => {
   const plan = { ...base, stops: ['natural-history-museum', 'tate-modern'] };
 
