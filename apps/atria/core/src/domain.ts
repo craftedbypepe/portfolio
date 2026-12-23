@@ -232,7 +232,7 @@ export const PlanOptions = defineComponent({
     }),
   check: (p, sources) =>
     p.options.flatMap((o, i) => [
-      ...o.stops.flatMap((s, j): Issue[] => {
+      ...(o.stops ?? []).flatMap((s, j): Issue[] => {
         // F-02/F-03/F-23: a rendered stop must be a recorded museum (not a generic place) with its exact
         // canonical name. Order and repeated visits are not judged here.
         const museum = FACTS.museums.find((m) => m.id === s.id);

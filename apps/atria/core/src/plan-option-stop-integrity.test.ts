@@ -66,11 +66,20 @@ describe('PlanOptions stop integrity', () => {
     expect(codes(propsFor(req))).toEqual([]);
   });
 
-  it('accepts every recorded museum with its canonical name, in order', () => {
+  it('accepts every recorded museum with its canonical name, in order (chunks of at most four)', () => {
     const all = FACTS.museums.map((m) => m.id);
-    const p = propsFor({ ...req, stops: all.slice(0, 4) });
-    expect(p.options[0]!.stops.map((s) => s.id)).toEqual(all.slice(0, 4));
-    expect(codes(p)).toEqual([]);
+    const seen: string[] = [];
+    for (let k = 0; k < all.length; k += 4) {
+      const chunk = all.slice(k, k + 4);
+      const p = propsFor({ ...req, stops: chunk });
+      expect(p.options[0]!.stops.map((s) => s.id)).toEqual(chunk);
+      expect(p.options[0]!.stops.map((s) => s.name)).toEqual(
+        chunk.map((id) => FACTS.museums.find((m) => m.id === id)!.name),
+      );
+      expect(codes(p)).toEqual([]);
+      seen.push(...chunk);
+    }
+    expect(seen).toEqual(all);
   });
 
   it('accepts a legitimately repeated visit', () => {
