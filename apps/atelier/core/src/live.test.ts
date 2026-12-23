@@ -135,7 +135,14 @@ const GOLDEN: Record<string, string> = {
 };
 
 /** A plausible wrong answer per case, and the problem it must raise. */
-const WRONG: { caseId: string; why: string; ndjson: string; problem: RegExp }[] = [
+const WRONG: {
+  caseId: string;
+  why: string;
+  ndjson: string;
+  problem: RegExp;
+  /** Optional: a validator diagnostic that must appear in the first-pass issues. */
+  issue?: { code: string; path: RegExp };
+}[] = [
   {
     caseId: 'ATL-L-01',
     why: 'the 1971 concept typed as a debut',
@@ -145,7 +152,10 @@ const WRONG: { caseId: string; why: string; ndjson: string; problem: RegExp }[] 
       ),
       sourcesOf(timeline),
     ),
-    problem: /^forbidden pattern .*1971/,
+    // The recorded-event provenance check (SIE-192) now rejects the forged type at validation,
+    // before scoring, so the settle outcome is a fallback rather than a forbidden-pattern hit.
+    problem: /^fallback/,
+    issue: { code: 'timeline_event_mismatch', path: /events\.\d+\.eventType/ },
   },
   {
     caseId: 'ATL-L-02',
@@ -303,6 +313,12 @@ describe('Atelier live cases (golden answers, $0)', () => {
     const score = scoreLive(runtime.registry, caseOf(id), w.ndjson, allowed);
     expect(score.pass).toBe(false);
     expect(score.problems.some((p) => w.problem.test(p))).toBe(true);
+    if (w.issue) {
+      const { code, path } = w.issue;
+      const seen = JSON.stringify(score.diagnostics?.firstPassIssues ?? []);
+      expect(seen).toContain(code);
+      expect(seen).toMatch(path);
+    }
   });
 
   it('a source the tools never served is reported, even when well-formed', () => {
