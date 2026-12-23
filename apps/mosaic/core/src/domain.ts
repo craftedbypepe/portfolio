@@ -236,19 +236,46 @@ export const RelationList = defineComponent({
         .max(24),
       emptyText: c.text.optional(),
     }),
-  // F-06: a "documented" link must rest on a deterministic tool fact.
+  // F-06/PC-04: a "documented" link must rest on a deterministic tool fact, and every row must match the
+  // recorded relation it names (kind, tier, source), so a thematic/REPORTED link cannot be relabelled.
   check: (p, sources) =>
-    p.relations.flatMap((r, i) =>
-      r.kind === 'documented' && sources.get(r.sourceRef)?.trust !== 'tool_fact'
-        ? [
-            {
-              code: 'documented_without_tool_source',
-              path: `relations.${i}`,
-              msg: 'documented links need a tool_fact source',
-            },
-          ]
-        : [],
-    ),
+    p.relations.flatMap((r, i) => {
+      const problems: { code: string; path: string; msg: string }[] = [];
+      if (r.kind === 'documented' && sources.get(r.sourceRef)?.trust !== 'tool_fact')
+        problems.push({
+          code: 'documented_without_tool_source',
+          path: `relations.${i}`,
+          msg: 'documented links need a tool_fact source',
+        });
+      const recorded = FACTS.relations.find((x) => x.id === r.id);
+      if (!recorded) {
+        problems.push({
+          code: 'relation_unknown_id',
+          path: `relations.${i}.id`,
+          msg: 'relation id is not in the recorded fact set',
+        });
+        return problems;
+      }
+      if (r.kind !== recorded.kind)
+        problems.push({
+          code: 'relation_kind_mismatch',
+          path: `relations.${i}.kind`,
+          msg: `kind must equal the recorded kind (${recorded.kind})`,
+        });
+      if (r.tier !== recorded.tier)
+        problems.push({
+          code: 'relation_tier_mismatch',
+          path: `relations.${i}.tier`,
+          msg: `tier must equal the recorded tier (${recorded.tier})`,
+        });
+      if (r.sourceRef !== recorded.sourceId)
+        problems.push({
+          code: 'relation_source_mismatch',
+          path: `relations.${i}.sourceRef`,
+          msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+        });
+      return problems;
+    }),
 });
 
 export const ExhibitionBoard = defineComponent({
