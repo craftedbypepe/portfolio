@@ -402,7 +402,23 @@ export const PlanConflict = defineComponent({
         .max(4),
       sourceRef: c.sourceRef,
     }),
-  check: ({ admission, transport, dayTotal }) => costIssues({ admission, transport, dayTotal }, ''),
+  // F-03/F-04/F-23: cost lines need a tool_fact source. Missing or unavailable refs stay with the generic source
+  // gate; only a resolved, available non-tool_fact source is rejected here. This checks trust, not which fare.
+  check: ({ admission, transport, dayTotal, sourceRef }, sources) => {
+    const source = sources.get(sourceRef);
+    return [
+      ...costIssues({ admission, transport, dayTotal }, ''),
+      ...(source?.availability === 'available' && source.trust !== 'tool_fact'
+        ? [
+            {
+              code: 'cost_without_tool_source',
+              path: 'sourceRef',
+              msg: 'cost lines need a tool_fact source',
+            },
+          ]
+        : []),
+    ];
+  },
 });
 
 export const ATRIA_EXTENSIONS = [PlanOptions, ReplanDiff, PlanConflict];
