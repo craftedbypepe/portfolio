@@ -577,21 +577,41 @@ export function checkItinerary(req: ItineraryRequest) {
 }
 export type ItineraryResult = Exclude<ReturnType<typeof checkItinerary>, { error: string }>;
 
-export const ReplanInput = z.strictObject({
-  plan: ItineraryInput,
-  /** F-06: `slot` fixes museum and time; `museum` must stay, its time may move. */
-  locks: z
-    .array(z.strictObject({ museumId: z.string().max(64), kind: z.enum(['slot', 'museum']) }))
-    .max(4),
-  remove: z.string().max(64),
-  add: z.string().max(64),
-});
+/** F-06: a lock must name a stop in the plan, once. Returns the first problem, or null. */
+function lockIssue(stops: string[], locks: { museumId: string; kind: string }[]): string | null {
+  const seen = new Set<string>();
+  for (const l of locks) {
+    if (!stops.includes(l.museumId))
+      return `lock on ${l.museumId} rejected: it is not a stop in the plan`;
+    if (seen.has(l.museumId))
+      return `lock on ${l.museumId} rejected: more than one lock for the same museum`;
+    seen.add(l.museumId);
+  }
+  return null;
+}
+
+export const ReplanInput = z
+  .strictObject({
+    plan: ItineraryInput,
+    /** F-06: `slot` fixes museum and time; `museum` must stay, its time may move. */
+    locks: z
+      .array(z.strictObject({ museumId: z.string().max(64), kind: z.enum(['slot', 'museum']) }))
+      .max(4),
+    remove: z.string().max(64),
+    add: z.string().max(64),
+  })
+  .superRefine((req, ctx) => {
+    const issue = lockIssue(req.plan.stops, req.locks);
+    if (issue) ctx.addIssue({ code: 'custom', path: ['locks'], message: issue });
+  });
 export type ReplanRequest = z.infer<typeof ReplanInput>;
 
 /** F-06 swap: never removes a locked stop or moves a slot lock; returns the diff per stop and per cost line. */
 export function replan(req: ReplanRequest) {
   const { plan, locks } = req;
   const name = (id: string) => getMuseum(id)?.name ?? id;
+  const lockProblem = lockIssue(plan.stops, locks);
+  if (lockProblem) return { error: lockProblem };
   if (!plan.stops.includes(req.remove))
     return { error: `${req.remove} is not in the plan`, stops: plan.stops };
   if (!getMuseum(req.add)) return { error: `unknown museum id "${req.add}"` };
