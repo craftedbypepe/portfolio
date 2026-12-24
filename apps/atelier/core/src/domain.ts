@@ -91,7 +91,7 @@ export const MeasurementSchema = z.strictObject({
   confidence: z.enum(['high', 'medium', 'low']),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -109,6 +109,77 @@ export const FactSetSchema = z.strictObject({
   credits: z.array(CreditSchema),
   measurements: z.array(MeasurementSchema),
 });
+
+/**
+ * Ingestion integrity (F-04, F-12/PC-08): IDs are non-blank and unique per collection, every sourceId resolves to a
+ * source, vehicle/line/event/credit/measurement references resolve (credit ends may be people or vehicles), an event's
+ * vehicle belongs to its line, and (vehicleId, metric) is unique so a measurement lookup is never ambiguous.
+ */
+export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
+  const collections = [
+    'sources',
+    'lines',
+    'vehicles',
+    'events',
+    'people',
+    'credits',
+    'measurements',
+  ] as const;
+  const issue = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: 'custom', path, message });
+  const known = Object.fromEntries(
+    collections.map((k) => [k, new Set<string>()] as const),
+  ) as Record<(typeof collections)[number], Set<string>>;
+  for (const key of collections) {
+    facts[key].forEach((item, i) => {
+      if (item.id.trim() === '') issue([key, i, 'id'], `Blank ${key} id`);
+      else if (known[key].has(item.id)) issue([key, i, 'id'], `Duplicate ${key} id "${item.id}"`);
+      known[key].add(item.id);
+    });
+  }
+  for (const key of collections) {
+    if (key === 'sources') continue;
+    facts[key].forEach((item, i) => {
+      if (!known.sources.has(item.sourceId))
+        issue([key, i, 'sourceId'], `Unknown source "${item.sourceId}"`);
+    });
+  }
+  const lineOf = new Map(facts.vehicles.map((v) => [v.id, v.lineId] as const));
+  facts.vehicles.forEach((v, i) => {
+    if (!known.lines.has(v.lineId)) issue(['vehicles', i, 'lineId'], `Unknown line "${v.lineId}"`);
+  });
+  facts.events.forEach((e, i) => {
+    if (!known.lines.has(e.lineId)) issue(['events', i, 'lineId'], `Unknown line "${e.lineId}"`);
+    if (!known.vehicles.has(e.vehicleId))
+      issue(['events', i, 'vehicleId'], `Unknown vehicle "${e.vehicleId}"`);
+    else if (known.lines.has(e.lineId) && lineOf.get(e.vehicleId) !== e.lineId)
+      issue(
+        ['events', i, 'vehicleId'],
+        `Event vehicle "${e.vehicleId}" is not in line "${e.lineId}"`,
+      );
+  });
+  facts.credits.forEach((c, i) => {
+    for (const end of ['from', 'to'] as const)
+      if (!known.people.has(c[end]) && !known.vehicles.has(c[end]))
+        issue(['credits', i, end], `Unresolved credit endpoint "${c[end]}"`);
+    // F-07: honest status and dispute note, matching the LineageList render checks.
+    if (c.relation === 'disputed_credit' && c.status !== 'disputed')
+      issue(['credits', i, 'status'], `A disputed_credit must have status "disputed"`);
+    if (c.relation === 'documented_credit' && c.status === 'disputed')
+      issue(['credits', i, 'status'], `A documented_credit must not have status "disputed"`);
+    if (c.status === 'disputed' && (c.note ?? '').trim() === '')
+      issue(['credits', i, 'note'], `A disputed credit needs a non-blank note`);
+  });
+  const metricKeys = new Set<string>();
+  facts.measurements.forEach((m, i) => {
+    if (!known.vehicles.has(m.vehicleId))
+      issue(['measurements', i, 'vehicleId'], `Unknown vehicle "${m.vehicleId}"`);
+    const key = JSON.stringify([m.vehicleId, m.metric]);
+    if (metricKeys.has(key))
+      issue(['measurements', i, 'metric'], `Duplicate measurement ${m.vehicleId}/${m.metric}`);
+    metricKeys.add(key);
+  });
+});
 export type Vehicle = z.infer<typeof VehicleSchema>;
 export type Credit = z.infer<typeof CreditSchema>;
 export type Measurement = z.infer<typeof MeasurementSchema>;
@@ -119,6 +190,46 @@ export const FACTS: FactSet = FactSetSchema.parse(factsJson);
 // ---------- registry extensions (text-first; no images or diagrams in this harness) ----------
 
 const isToolFact = (sources: SourceLookup, ref: string) => sources.get(ref)?.trust === 'tool_fact';
+
+const vehicleIdentityIssues = (
+  p: { vehicleId: string; name: string; years: string; sourceRef: string },
+  sources: SourceLookup,
+): { code: string; path: string; msg: string }[] => {
+  const issues: { code: string; path: string; msg: string }[] = [];
+  const src = sources.get(p.sourceRef);
+  const untrusted = src?.availability === 'available' && src.trust !== 'tool_fact';
+  const trusted = src?.availability === 'available' && src.trust === 'tool_fact';
+  if (untrusted)
+    issues.push({
+      code: 'vehicle_without_tool_source',
+      path: 'sourceRef',
+      msg: 'a vehicle profile needs a tool_fact source',
+    });
+  const recorded = FACTS.vehicles.find((v) => v.id === p.vehicleId);
+  if (!recorded) {
+    issues.push({
+      code: 'unknown_vehicle',
+      path: 'vehicleId',
+      msg: 'vehicleId is not a recorded variant',
+    });
+    return issues;
+  }
+  const fields = [
+    ['name', p.name, recorded.name],
+    ['years', p.years, recorded.years],
+    ['sourceRef', p.sourceRef, recorded.sourceId],
+  ] as const;
+  for (const [field, got, want] of fields)
+    // A missing, unavailable or untrusted source is already rejected by the generic gate or above; skip only
+    // its redundant sourceRef diagnostic.
+    if (got !== want && !(field === 'sourceRef' && !trusted))
+      issues.push({
+        code: 'vehicle_profile_mismatch',
+        path: field,
+        msg: `vehicle ${field} must match the recorded variant`,
+      });
+  return issues;
+};
 
 export const VehicleProfile = defineComponent({
   type: 'VehicleProfile',
@@ -142,8 +253,12 @@ export const VehicleProfile = defineComponent({
       creditNote: c.text.optional(),
       sourceRef: c.sourceRef,
     }),
+  // F-03/F-12: vehicleId must be a recorded variant and name, years and sourceRef must repeat that record exactly.
+  // A resolved, available source must be tool_fact; missing or unavailable sources stay with the generic gate.
+  // summary, creditLine and creditNote stay free-form.
   // F-07: a credit always carries its status, and a disputed credit always shows the dispute.
-  check: (p) => [
+  check: (p, sources) => [
+    ...vehicleIdentityIssues(p, sources),
     ...(p.creditLine && !p.creditStatus
       ? [{ code: 'credit_without_status', path: 'creditStatus', msg: 'a credit needs its status' }]
       : []),
@@ -185,19 +300,55 @@ export const GenerationTimeline = defineComponent({
         .min(1)
         .max(24),
     }),
-  // F-05: every milestone has a date, an event type and a source.
-  check: (p, sources) =>
-    p.events.flatMap((e, i) =>
-      isToolFact(sources, e.sourceRef)
+  // F-05/F-12: every milestone has a date, an event type and a source, and each event ID resolves to a recorded
+  // FACTS.events entry whose date, eventType, label and sourceRef it repeats exactly. The title stays free-form.
+  check: (p, sources) => {
+    const seen = new Set<string>();
+    return p.events.flatMap((e, i) => {
+      const at = `events.${i}`;
+      const trusted = isToolFact(sources, e.sourceRef);
+      const issues: { code: string; path: string; msg: string }[] = trusted
         ? []
         : [
             {
               code: 'event_without_tool_source',
-              path: `events.${i}`,
+              path: at,
               msg: 'timeline events need a tool_fact source',
             },
-          ],
-    ),
+          ];
+      if (seen.has(e.id))
+        issues.push({
+          code: 'duplicate_timeline_event',
+          path: `${at}.id`,
+          msg: 'a timeline event may appear only once',
+        });
+      seen.add(e.id);
+      const recorded = FACTS.events.find((r) => r.id === e.id);
+      if (!recorded) {
+        issues.push({
+          code: 'unknown_timeline_event',
+          path: `${at}.id`,
+          msg: 'timeline event id is not a recorded event',
+        });
+        return issues;
+      }
+      const fields = [
+        ['date', e.date, recorded.date],
+        ['eventType', e.eventType, recorded.eventType],
+        ['label', e.label, recorded.label],
+        ['sourceRef', e.sourceRef, recorded.sourceId],
+      ] as const;
+      for (const [field, got, want] of fields)
+        // An untrusted or unavailable source is already rejected above; skip only its redundant sourceRef diagnostic.
+        if (got !== want && !(field === 'sourceRef' && !trusted))
+          issues.push({
+            code: 'timeline_event_mismatch',
+            path: `${at}.${field}`,
+            msg: `timeline event ${field} must match the recorded event`,
+          });
+      return issues;
+    });
+  },
 });
 
 export const DesignComparison = defineComponent({
@@ -235,9 +386,50 @@ export const DesignComparison = defineComponent({
     }),
   check: (p, sources) => {
     const subjects = new Set(p.subjects.map((s) => s.id));
-    return p.measures.flatMap((m, i) => {
-      const path = `measures.${i}`;
+    const seenSubjects = new Set<string>();
+    // F-02/F-04: every subject is an exact, known vehicle variant (not a person, studio or invented id), once.
+    const subjectIssues = p.subjects.flatMap((s, i) => {
+      const path = `subjects.${i}.id`;
+      const duplicate = seenSubjects.has(s.id);
+      seenSubjects.add(s.id);
       return [
+        ...(getVehicle(s.id) === null
+          ? [
+              {
+                code: 'unknown_comparison_subject',
+                path,
+                msg: 'subject id must be an exact known vehicle id',
+              },
+            ]
+          : []),
+        ...(duplicate
+          ? [
+              {
+                code: 'duplicate_comparison_subject',
+                path,
+                msg: 'each compared variant may appear only once',
+              },
+            ]
+          : []),
+      ];
+    });
+    // One row per (subjectId, metric), gaps included, so a variant never shows two answers for one metric.
+    const seenPairs = new Set<string>();
+    const measureIssues = p.measures.flatMap((m, i) => {
+      const path = `measures.${i}`;
+      const pair = JSON.stringify([m.subjectId, m.metric]);
+      const duplicatePair = seenPairs.has(pair);
+      seenPairs.add(pair);
+      return [
+        ...(duplicatePair
+          ? [
+              {
+                code: 'duplicate_measure',
+                path,
+                msg: 'each subject and metric pair may appear only once, gaps included',
+              },
+            ]
+          : []),
         ...(subjects.has(m.subjectId)
           ? []
           : [{ code: 'unknown_subject', path, msg: 'subjectId must be one of the subjects' }]),
@@ -253,6 +445,7 @@ export const DesignComparison = defineComponent({
           : []),
       ];
     });
+    return [...subjectIssues, ...measureIssues];
   },
 });
 
@@ -388,12 +581,35 @@ export function lineTimeline(query: string) {
 const LENGTHS = ['length', 'wheelbase', 'height', 'front_overhang', 'rear_overhang'] as const;
 const RANK = { high: 3, medium: 2, low: 1 } as const;
 
+const MIN_COMPARE = 2;
+const MAX_COMPARE = 4;
+
+/**
+ * F-04 input check, shared by the compare_proportions tool and direct callers: 2-4 distinct, known variant ids.
+ * Throws a descriptive error before any result is built; returns the vehicles in the requested order.
+ */
+function validateComparisonIds(ids: readonly string[]): Vehicle[] {
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string'))
+    throw new Error('compare_proportions: ids must be an array of variant id strings');
+  if (ids.length < MIN_COMPARE || ids.length > MAX_COMPARE)
+    throw new Error(
+      `compare_proportions: requires ${MIN_COMPARE}-${MAX_COMPARE} variant ids, received ${ids.length}`,
+    );
+  const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  if (duplicates.length)
+    throw new Error(`compare_proportions: duplicate variant ids: ${duplicates.join(', ')}`);
+  const unknown = ids.filter((id) => getVehicle(id) === null);
+  if (unknown.length)
+    throw new Error(`compare_proportions: unknown variant ids: ${unknown.join(', ')}`);
+  return ids.map((id) => getVehicle(id) as Vehicle);
+}
+
 /**
  * F-04: measured dimensions per variant plus the wheelbase/length ratio, computed here (never by the model).
  * A metric with no value comes back as a gap.
  */
 export function compareProportions(ids: readonly string[]) {
-  const vehicles = ids.map(getVehicle).filter((v): v is Vehicle => v !== null);
+  const vehicles = validateComparisonIds(ids);
   return {
     subjects: vehicles.map((v) => ({ id: v.id, name: v.name, sourceId: v.sourceId })),
     measures: vehicles.flatMap((v) => {
@@ -443,9 +659,33 @@ export function compareProportions(ids: readonly string[]) {
   };
 }
 
+const MIN_CREDIT_IDS = 1;
+const MAX_CREDIT_IDS = 4;
+
+/**
+ * F-07 input check, shared by the credits_for tool and direct callers: 1-4 distinct, exact, known vehicle ids.
+ * Person and studio ids are known facts but not vehicles, so they are rejected too. Throws a descriptive error
+ * before any filtering, so an unknown id is never confused with a known vehicle that has no credits.
+ */
+function validateCreditIds(ids: readonly string[]): readonly string[] {
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string'))
+    throw new Error('credits_for: ids must be an array of vehicle id strings');
+  if (ids.length < MIN_CREDIT_IDS || ids.length > MAX_CREDIT_IDS)
+    throw new Error(
+      `credits_for: requires ${MIN_CREDIT_IDS}-${MAX_CREDIT_IDS} vehicle ids, received ${ids.length}`,
+    );
+  const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  if (duplicates.length)
+    throw new Error(`credits_for: duplicate vehicle ids: ${duplicates.join(', ')}`);
+  const unknown = ids.filter((id) => getVehicle(id) === null);
+  if (unknown.length) throw new Error(`credits_for: unknown vehicle ids: ${unknown.join(', ')}`);
+  return ids;
+}
+
 /** F-07: credit edges for the given vehicles, plus studio affiliations of the people credited. */
 export function creditsFor(ids: readonly string[]) {
-  const credits = FACTS.credits.filter((c) => ids.includes(c.to));
+  const valid = validateCreditIds(ids);
+  const credits = FACTS.credits.filter((c) => valid.includes(c.to));
   const people = new Set(credits.map((c) => c.from));
   const affiliations = FACTS.credits.filter(
     (c) => c.relation === 'studio_affiliation' && people.has(c.from),
@@ -461,6 +701,30 @@ export function creditsFor(ids: readonly string[]) {
 
 const Ids = z.array(z.string().max(64)).min(1).max(4);
 
+/** F-04 at the schema boundary: 2-4 ids, distinct and known. `compareProportions` keeps its own guard. */
+const ComparisonIds = Ids.min(MIN_COMPARE).superRefine((ids, ctx) => {
+  const seen = new Set<string>();
+  ids.forEach((id, i) => {
+    if (seen.has(id))
+      ctx.addIssue({ code: 'custom', path: [i], message: `Duplicate variant id "${id}"` });
+    seen.add(id);
+    if (getVehicle(id) === null)
+      ctx.addIssue({ code: 'custom', path: [i], message: `Unknown variant id "${id}"` });
+  });
+});
+
+/** F-07 at the schema boundary: 1-4 ids, distinct and known vehicles. `creditsFor` keeps its own guard. */
+const CreditIds = Ids.min(MIN_CREDIT_IDS).superRefine((ids, ctx) => {
+  const seen = new Set<string>();
+  ids.forEach((id, i) => {
+    if (seen.has(id))
+      ctx.addIssue({ code: 'custom', path: [i], message: `Duplicate vehicle id "${id}"` });
+    seen.add(id);
+    if (getVehicle(id) === null)
+      ctx.addIssue({ code: 'custom', path: [i], message: `Unknown vehicle id "${id}"` });
+  });
+});
+
 export const TOOLS = {
   find_vehicles: {
     input: z.strictObject({ query: z.string().min(1).max(80) }),
@@ -475,11 +739,11 @@ export const TOOLS = {
     run: ({ query }: { query: string }) => lineTimeline(query),
   },
   compare_proportions: {
-    input: z.strictObject({ ids: Ids.min(2) }),
+    input: z.strictObject({ ids: ComparisonIds }),
     run: ({ ids }: { ids: string[] }) => compareProportions(ids),
   },
   credits_for: {
-    input: z.strictObject({ ids: Ids }),
+    input: z.strictObject({ ids: CreditIds }),
     run: ({ ids }: { ids: string[] }) => creditsFor(ids),
   },
 } as const;

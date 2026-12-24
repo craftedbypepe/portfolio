@@ -31,32 +31,75 @@ export const ClaimSchema = z.strictObject({
   approvalRef: z.string().optional(),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
-  note: z.string(),
-  sources: z.array(
-    z.strictObject({
-      id: z.string(),
-      provider: z.string(),
-      // Every fixture source says what it is (SIE-151 brief): repo-derived and unverified, or a placeholder.
-      title: z
-        .string()
-        .regex(/^Phase 4 fixture, (from repo docs, unverified|placeholder): /, 'unlabelled source'),
-      licence: z.string(),
-      retrievedAt: z.iso.date(),
-    }),
-  ),
-  collection: z.strictObject({ summary: z.string(), sourceId: z.string() }),
-  projects: z.array(ProjectSchema),
-  claims: z.array(
-    ClaimSchema.refine(
-      (c) => c.origin === 'PLACEHOLDER' || !!c.approvalRef,
-      'owner-approved claims need an approvalRef',
-    ).refine(
-      (c) => c.origin !== 'PLACEHOLDER' || /placeholder/i.test(c.text),
-      'placeholder claims must say so in their text',
+export const FactSetSchema = z
+  .strictObject({
+    note: z.string(),
+    sources: z.array(
+      z.strictObject({
+        id: z.string(),
+        provider: z.string(),
+        // Every fixture source says what it is (SIE-151 brief): repo-derived and unverified, or a placeholder.
+        title: z
+          .string()
+          .regex(
+            /^Phase 4 fixture, (from repo docs, unverified|placeholder): /,
+            'unlabelled source',
+          ),
+        licence: z.string(),
+        retrievedAt: z.iso.date(),
+      }),
     ),
-  ),
-});
+    collection: z.strictObject({ summary: z.string(), sourceId: z.string() }),
+    projects: z.array(ProjectSchema),
+    claims: z.array(
+      ClaimSchema.refine(
+        (c) => c.origin === 'PLACEHOLDER' || !!c.approvalRef,
+        'owner-approved claims need an approvalRef',
+      ).refine(
+        (c) => c.origin !== 'PLACEHOLDER' || /placeholder/i.test(c.text),
+        'placeholder claims must say so in their text',
+      ),
+    ),
+  })
+  .superRefine((facts, ctx) => {
+    // F-03/F-12 provenance integrity: unique, traceable ids and no dangling source references. Shape and
+    // placeholder rules stay in the schemas above.
+    const issue = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: 'custom', path, message });
+    const sourceIds = new Set<string>();
+    facts.sources.forEach((s, i) => {
+      if (!s.id.trim()) issue(['sources', i, 'id'], 'source id must not be blank');
+      else if (sourceIds.has(s.id)) issue(['sources', i, 'id'], `duplicate source id "${s.id}"`);
+      sourceIds.add(s.id);
+    });
+    const checkRef = (path: (string | number)[], sourceId: string) => {
+      if (!sourceIds.has(sourceId)) issue(path, `unknown sourceId "${sourceId}"`);
+    };
+    checkRef(['collection', 'sourceId'], facts.collection.sourceId);
+    const slugs = new Set<string>();
+    facts.projects.forEach((p, i) => {
+      if (slugs.has(p.slug)) issue(['projects', i, 'slug'], `duplicate project slug "${p.slug}"`);
+      slugs.add(p.slug);
+      checkRef(['projects', i, 'sourceId'], p.sourceId);
+    });
+    const claimIds = new Set<string>();
+    facts.claims.forEach((c, i) => {
+      if (!c.id.trim()) issue(['claims', i, 'id'], 'claim id must not be blank');
+      else if (claimIds.has(c.id)) issue(['claims', i, 'id'], `duplicate claim id "${c.id}"`);
+      claimIds.add(c.id);
+      checkRef(['claims', i, 'sourceId'], c.sourceId);
+      if (c.origin === 'owner-approved' && !c.approvalRef?.trim())
+        issue(['claims', i, 'approvalRef'], 'owner-approved claims need a non-blank approvalRef');
+      // F-03/F-12 origin integrity: a placeholder is never verified or self-reported and has no approvalRef,
+      // not even an empty or whitespace one. Only the claim's own fields are used, never source title strings.
+      if (c.origin === 'PLACEHOLDER') {
+        if (c.status !== 'pending' && c.status !== 'withdrawn')
+          issue(['claims', i, 'status'], 'PLACEHOLDER claims must be pending or withdrawn');
+        if (c.approvalRef !== undefined)
+          issue(['claims', i, 'approvalRef'], 'PLACEHOLDER claims must not have an approvalRef');
+      }
+    });
+  });
 export type Project = z.infer<typeof ProjectSchema>;
 export type Claim = z.infer<typeof ClaimSchema>;
 export type FactSet = z.infer<typeof FactSetSchema>;
@@ -69,14 +112,30 @@ export const ALLOWED_SOURCES: ReadonlySet<string> = new Set(FACTS.sources.map((s
 const isToolFact = (sources: SourceLookup, ref: string) => sources.get(ref)?.trust === 'tool_fact';
 const projectBySlug = (slug: string) => FACTS.projects.find((p) => p.slug === slug);
 
-/** F-10 and F-12 on project items: known project, code-derived demo state, tool-fact source. */
+/** F-05/F-17 on project items: each project at most once. F-02/F-12: a known slug carries its exact recorded name, status and (in comparison) focus. F-10 and F-12: known project, code-derived demo state, tool-fact source that is the record's own. */
 const checkProjects = (
-  items: readonly { slug: string; demoState: string; sourceRef: string }[],
+  items: readonly {
+    slug: string;
+    name: string;
+    status: string;
+    focus?: string;
+    demoState: string;
+    sourceRef: string;
+  }[],
   sources: SourceLookup,
 ) =>
   items.flatMap((it, i) => {
     const fact = projectBySlug(it.slug);
     return [
+      ...(items.findIndex((o) => o.slug === it.slug) < i
+        ? [
+            {
+              code: 'duplicate_project',
+              path: `projects.${i}.slug`,
+              msg: `project "${it.slug}" is already selected at projects.${items.findIndex((o) => o.slug === it.slug)}`,
+            },
+          ]
+        : []),
       ...(!fact
         ? [
             {
@@ -94,6 +153,33 @@ const checkProjects = (
               },
             ]
           : []),
+      ...(fact && fact.name !== it.name
+        ? [
+            {
+              code: 'project_name_mismatch',
+              path: `projects.${i}.name`,
+              msg: `project name is "${fact.name}" in the fact set`,
+            },
+          ]
+        : []),
+      ...(fact && fact.status !== it.status
+        ? [
+            {
+              code: 'project_status_mismatch',
+              path: `projects.${i}.status`,
+              msg: `project status is "${fact.status}" in the fact set`,
+            },
+          ]
+        : []),
+      ...(fact && it.focus !== undefined && fact.focus !== it.focus
+        ? [
+            {
+              code: 'project_focus_mismatch',
+              path: `projects.${i}.focus`,
+              msg: `project focus is "${fact.focus}" in the fact set`,
+            },
+          ]
+        : []),
       ...(isToolFact(sources, it.sourceRef)
         ? []
         : [
@@ -103,6 +189,15 @@ const checkProjects = (
               msg: 'project facts need a tool_fact source',
             },
           ]),
+      ...(fact && fact.sourceId !== it.sourceRef
+        ? [
+            {
+              code: 'project_source_mismatch',
+              path: `projects.${i}.sourceRef`,
+              msg: `project source is "${fact.sourceId}" in the fact set`,
+            },
+          ]
+        : []),
     ];
   });
 
@@ -195,12 +290,38 @@ export const CareerTimeline = defineComponent({
         .max(12),
     }),
   // F-03/F-12 provenance gate: an entry is a known claim with its recorded status; placeholders say so; withdrawn
-  // claims are never shown; every entry rests on a tool fact.
-  check: (p, sources) =>
-    p.entries.flatMap((e, i) => {
+  // claims are never shown; every entry rests on a tool fact, and it is the claim's own recorded source. Entry IDs
+  // and claim IDs are each unique within the timeline: the first occurrence passes, each repeat is flagged at its index.
+  check: (p, sources) => {
+    const seenEntryIds = new Set<string>();
+    const seenClaimIds = new Set<string>();
+    return p.entries.flatMap((e, i) => {
       const claim = FACTS.claims.find((x) => x.id === e.claimId);
       const path = `entries.${i}`;
-      if (!claim) return [{ code: 'unknown_claim', path, msg: 'not a claim in the fact set' }];
+      const identity = [
+        ...(seenEntryIds.has(e.id)
+          ? [
+              {
+                code: 'duplicate_entry_id',
+                path: `${path}.id`,
+                msg: 'entry ID already used in this timeline',
+              },
+            ]
+          : []),
+        ...(seenClaimIds.has(e.claimId)
+          ? [
+              {
+                code: 'duplicate_claim_id',
+                path: `${path}.claimId`,
+                msg: 'claim already shown in this timeline',
+              },
+            ]
+          : []),
+      ];
+      seenEntryIds.add(e.id);
+      seenClaimIds.add(e.claimId);
+      if (!claim)
+        return [{ code: 'unknown_claim', path, msg: 'not a claim in the fact set' }, ...identity];
       return [
         ...(claim.status !== e.status
           ? [{ code: 'claim_status_mismatch', path, msg: `claim status is "${claim.status}"` }]
@@ -214,8 +335,19 @@ export const CareerTimeline = defineComponent({
         ...(isToolFact(sources, e.sourceRef)
           ? []
           : [{ code: 'claim_without_tool_source', path, msg: 'claims need a tool_fact source' }]),
+        ...(claim.sourceId !== e.sourceRef
+          ? [
+              {
+                code: 'claim_source_mismatch',
+                path,
+                msg: `claim source is "${claim.sourceId}" in the fact set`,
+              },
+            ]
+          : []),
+        ...identity,
       ];
-    }),
+    });
+  },
 });
 
 export const PORTFOLIO_SITE_EXTENSIONS = [ProjectLauncher, ProjectComparison, CareerTimeline];

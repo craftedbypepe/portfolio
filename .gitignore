@@ -24,3 +24,6 @@ raw/
 # PR screenshots (published to the pr-assets branch, never committed here)
 .screenshots/
 dist-vercel/
+
+# Claude Code agent worktrees (local only)
+.claude/worktrees/

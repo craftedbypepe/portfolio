@@ -56,7 +56,7 @@ export const FareTableSchema = z.strictObject({
   freeChildMaxAge: z.number().int().min(0),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -71,6 +71,54 @@ export const FactSetSchema = z.strictObject({
   museums: z.array(MuseumSchema),
   legs: z.array(LegSchema),
   fares: FareTableSchema,
+});
+/**
+ * Shape plus referential integrity (SIE-172; F-02/F-07/F-23). `areaOf` prefers places over museums and `legBetween`
+ * takes the first undirected match, so ambiguity here would silently change plans. Every problem is reported with
+ * its path. Same-area walk legs stay legal; no fare or hours policy is added.
+ */
+export const FactSetSchema = FactSetShape.superRefine((set, ctx) => {
+  type Path = (string | number)[];
+  const bad = (path: Path, message: string) => ctx.addIssue({ code: 'custom', path, message });
+  const ids = (name: 'sources' | 'places' | 'museums' | 'legs') => {
+    const seen = new Set<string>();
+    set[name].forEach((row, i) => {
+      if (row.id.trim() === '') bad([name, i, 'id'], `${name} id must not be blank`);
+      else if (seen.has(row.id)) bad([name, i, 'id'], `duplicate ${name} id "${row.id}"`);
+      seen.add(row.id);
+    });
+    return seen;
+  };
+  const sourceIds = ids('sources');
+  const placeIds = ids('places');
+  ids('museums');
+  ids('legs');
+  set.museums.forEach((m, i) => {
+    if (placeIds.has(m.id))
+      bad(['museums', i, 'id'], `museum id "${m.id}" collides with a place id`);
+  });
+  const source = (path: Path, id: string) => {
+    if (!sourceIds.has(id)) bad(path, `unknown sourceId "${id}"`);
+  };
+  set.places.forEach((p, i) => source(['places', i, 'sourceId'], p.sourceId));
+  set.museums.forEach((m, i) => {
+    source(['museums', i, 'sourceId'], m.sourceId);
+    source(['museums', i, 'hours', 'sourceId'], m.hours.sourceId);
+  });
+  set.legs.forEach((l, i) => source(['legs', i, 'sourceId'], l.sourceId));
+  source(['fares', 'sourceId'], set.fares.sourceId);
+
+  const areas = new Set([...set.places.map((p) => p.area), ...set.museums.map((m) => m.area)]);
+  const pairs = new Set<string>();
+  set.legs.forEach((l, i) => {
+    for (const end of ['a', 'b'] as const) {
+      if (!areas.has(l[end]))
+        bad(['legs', i, end], `leg endpoint "${l[end]}" is not a fixture area`);
+    }
+    const key = JSON.stringify([l.a, l.b].sort());
+    if (pairs.has(key)) bad(['legs', i], `duplicate travel leg for areas "${l.a}" and "${l.b}"`);
+    pairs.add(key);
+  });
 });
 export type Place = z.infer<typeof PlaceSchema>;
 export type Museum = z.infer<typeof MuseumSchema>;
@@ -122,17 +170,28 @@ export function costIssues(cost: Cost, path: string): Issue[] {
         path: at('dayTotal'),
         msg: 'the day total is unknown when a part is unknown',
       });
-  } else if (
-    dayTotal.amount !== null &&
-    admission.amount !== null &&
-    transport.amount !== null &&
-    round2(admission.amount + transport.amount) !== round2(dayTotal.amount)
-  )
-    issues.push({
-      code: 'total_mismatch',
-      path: at('dayTotal'),
-      msg: 'the day total must equal admission + transport',
-    });
+  } else {
+    // F-04/F-23: no unknown part, so the total's certainty is derived: up_to if either part is, else known.
+    const expected =
+      admission.status === 'up_to' || transport.status === 'up_to' ? 'up_to' : 'known';
+    if (dayTotal.status !== expected)
+      issues.push({
+        code: 'total_status_mismatch',
+        path: at('dayTotal'),
+        msg: `the day total status must be ${expected} when no part is unknown`,
+      });
+    if (
+      dayTotal.amount !== null &&
+      admission.amount !== null &&
+      transport.amount !== null &&
+      round2(admission.amount + transport.amount) !== round2(dayTotal.amount)
+    )
+      issues.push({
+        code: 'total_mismatch',
+        path: at('dayTotal'),
+        msg: 'the day total must equal admission + transport',
+      });
+  }
   return issues;
 }
 
@@ -173,6 +232,28 @@ export const PlanOptions = defineComponent({
     }),
   check: (p, sources) =>
     p.options.flatMap((o, i) => [
+      ...(o.stops ?? []).flatMap((s, j): Issue[] => {
+        // F-02/F-03/F-23: a rendered stop must be a recorded museum (not a generic place) with its exact
+        // canonical name. Order and repeated visits are not judged here.
+        const museum = FACTS.museums.find((m) => m.id === s.id);
+        if (!museum)
+          return [
+            {
+              code: 'unknown_museum_stop',
+              path: `options.${i}.stops.${j}.id`,
+              msg: 'a stop must be a recorded museum id',
+            },
+          ];
+        return museum.name === s.name
+          ? []
+          : [
+              {
+                code: 'stop_name_mismatch',
+                path: `options.${i}.stops.${j}.name`,
+                msg: 'a stop name must match the recorded museum name',
+              },
+            ];
+      }),
       ...costIssues(o.cost, `options.${i}.cost`),
       ...(o.budgetStatus === 'over'
         ? [
@@ -194,6 +275,51 @@ export const PlanOptions = defineComponent({
           ]),
     ]),
 });
+
+const SUBTOTAL_LINES = ['admission', 'transport', 'dayTotal'] as const;
+
+/**
+ * F-06/F-04/F-23: a diff carries exactly one admission, transport and dayTotal row, in any order. Duplicate or
+ * missing rows are reported, not reconciled. With three unique rows, each side is rebuilt as a Cost and checked
+ * by costIssues; its line-named paths are mapped back to the row index and side that carry the problem.
+ */
+function subtotalIssues(
+  rows: { line: (typeof SUBTOTAL_LINES)[number]; before: CostLine; after: CostLine }[],
+): Issue[] {
+  const issues: Issue[] = [];
+  const index = new Map<string, number>();
+  rows.forEach((row, i) => {
+    if (index.has(row.line))
+      issues.push({
+        code: 'duplicate_subtotal',
+        path: `subtotals.${i}.line`,
+        msg: `more than one ${row.line} subtotal; each line appears exactly once`,
+      });
+    else index.set(row.line, i);
+  });
+  for (const line of SUBTOTAL_LINES)
+    if (!index.has(line))
+      issues.push({
+        code: 'missing_subtotal',
+        path: 'subtotals',
+        msg: `no ${line} subtotal; each line appears exactly once`,
+      });
+  if (issues.length) return issues;
+  const row = (line: (typeof SUBTOTAL_LINES)[number]) =>
+    rows[index.get(line) ?? -1] as (typeof rows)[number];
+  for (const side of ['before', 'after'] as const) {
+    const cost: Cost = {
+      admission: row('admission')[side],
+      transport: row('transport')[side],
+      dayTotal: row('dayTotal')[side],
+    };
+    for (const issue of costIssues(cost, side)) {
+      const line = issue.path.slice(side.length + 1) as (typeof SUBTOTAL_LINES)[number];
+      issues.push({ ...issue, path: `subtotals.${index.get(line)}.${side}` });
+    }
+  }
+  return issues;
+}
 
 export const ReplanDiff = defineComponent({
   type: 'ReplanDiff',
@@ -234,9 +360,40 @@ export const ReplanDiff = defineComponent({
     });
   },
   // F-06: a replan never removes a locked stop and never moves a slot lock.
+  // F-02/F-06/F-23: every removed, added, retimed and locks row must be a recorded museum with its exact canonical
+  // name (not a generic place). This is identity only: no request linkage, timing or lock completeness.
   check: (p) => {
     const locks = p.locks ?? [];
+    const identity = (
+      rows: readonly { id: string; name: string }[],
+      group: 'removed' | 'added' | 'retimed' | 'locks',
+    ): Issue[] =>
+      rows.flatMap((s, j): Issue[] => {
+        const museum = FACTS.museums.find((m) => m.id === s.id);
+        if (!museum)
+          return [
+            {
+              code: 'unknown_museum_stop',
+              path: `${group}.${j}.id`,
+              msg: 'a replan row must be a recorded museum id',
+            },
+          ];
+        return museum.name === s.name
+          ? []
+          : [
+              {
+                code: 'stop_name_mismatch',
+                path: `${group}.${j}.name`,
+                msg: 'a replan row name must match the recorded museum name',
+              },
+            ];
+      });
     return [
+      ...subtotalIssues(p.subtotals),
+      ...identity(p.removed, 'removed'),
+      ...identity(p.added, 'added'),
+      ...identity(p.retimed ?? [], 'retimed'),
+      ...identity(locks, 'locks'),
       ...p.removed
         .filter((s) => locks.some((l) => l.id === s.id))
         .map((s) => ({ code: 'lock_violated', path: 'removed', msg: `${s.id} is locked` })),
@@ -275,7 +432,23 @@ export const PlanConflict = defineComponent({
         .max(4),
       sourceRef: c.sourceRef,
     }),
-  check: ({ admission, transport, dayTotal }) => costIssues({ admission, transport, dayTotal }, ''),
+  // F-03/F-04/F-23: cost lines need a tool_fact source. Missing or unavailable refs stay with the generic source
+  // gate; only a resolved, available non-tool_fact source is rejected here. This checks trust, not which fare.
+  check: ({ admission, transport, dayTotal, sourceRef }, sources) => {
+    const source = sources.get(sourceRef);
+    return [
+      ...costIssues({ admission, transport, dayTotal }, ''),
+      ...(source?.availability === 'available' && source.trust !== 'tool_fact'
+        ? [
+            {
+              code: 'cost_without_tool_source',
+              path: 'sourceRef',
+              msg: 'cost lines need a tool_fact source',
+            },
+          ]
+        : []),
+    ];
+  },
 });
 
 export const ATRIA_EXTENSIONS = [PlanOptions, ReplanDiff, PlanConflict];
@@ -382,6 +555,13 @@ export function checkItinerary(req: ItineraryRequest) {
     return {
       error: `unknown place or museum id: ${unknownIds.join(', ')}`,
       knownStarts: FACTS.places.map((p) => p.id),
+      knownMuseums: FACTS.museums.map((m) => m.id),
+    };
+  // Start and end may be a place or a museum; every stop must be a museum, or the plan would silently shrink.
+  const notMuseums = req.stops.filter((id) => !getMuseum(id));
+  if (notMuseums.length)
+    return {
+      error: `stops must be museum ids, not places: ${notMuseums.join(', ')}`,
       knownMuseums: FACTS.museums.map((m) => m.id),
     };
   const checks: Check[] = [];
@@ -522,21 +702,42 @@ export function checkItinerary(req: ItineraryRequest) {
 }
 export type ItineraryResult = Exclude<ReturnType<typeof checkItinerary>, { error: string }>;
 
-export const ReplanInput = z.strictObject({
-  plan: ItineraryInput,
-  /** F-06: `slot` fixes museum and time; `museum` must stay, its time may move. */
-  locks: z
-    .array(z.strictObject({ museumId: z.string().max(64), kind: z.enum(['slot', 'museum']) }))
-    .max(4),
-  remove: z.string().max(64),
-  add: z.string().max(64),
-});
+/** F-06: a lock must name a stop in the plan that resolves to a known museum, once. Returns the first problem, or null. */
+function lockIssue(stops: string[], locks: { museumId: string; kind: string }[]): string | null {
+  const seen = new Set<string>();
+  for (const l of locks) {
+    if (!stops.includes(l.museumId))
+      return `lock on ${l.museumId} rejected: it is not a stop in the plan`;
+    if (!getMuseum(l.museumId)) return `lock on ${l.museumId} rejected: it is not a known museum`;
+    if (seen.has(l.museumId))
+      return `lock on ${l.museumId} rejected: more than one lock for the same museum`;
+    seen.add(l.museumId);
+  }
+  return null;
+}
+
+export const ReplanInput = z
+  .strictObject({
+    plan: ItineraryInput,
+    /** F-06: `slot` fixes museum and time; `museum` must stay, its time may move. */
+    locks: z
+      .array(z.strictObject({ museumId: z.string().max(64), kind: z.enum(['slot', 'museum']) }))
+      .max(4),
+    remove: z.string().max(64),
+    add: z.string().max(64),
+  })
+  .superRefine((req, ctx) => {
+    const issue = lockIssue(req.plan.stops, req.locks);
+    if (issue) ctx.addIssue({ code: 'custom', path: ['locks'], message: issue });
+  });
 export type ReplanRequest = z.infer<typeof ReplanInput>;
 
 /** F-06 swap: never removes a locked stop or moves a slot lock; returns the diff per stop and per cost line. */
 export function replan(req: ReplanRequest) {
   const { plan, locks } = req;
   const name = (id: string) => getMuseum(id)?.name ?? id;
+  const lockProblem = lockIssue(plan.stops, locks);
+  if (lockProblem) return { error: lockProblem };
   if (!plan.stops.includes(req.remove))
     return { error: `${req.remove} is not in the plan`, stops: plan.stops };
   if (!getMuseum(req.add)) return { error: `unknown museum id "${req.add}"` };

@@ -70,7 +70,7 @@ match `out/input-sha256-stageA.txt`. Prettier ignores `test-data/` to keep them 
 ## Stage B live harness
 
 **Built 2026-12-06 and run 2026-12-07 (SIE-151, owner approval 2026-12-06).** The harness Forma needs before the Stage B step-2 live run.
-No model has been called; the live results do not exist yet. It uses the shared kit in `@portfolio/agent/live`
+The live results are further down this section; the tests here make no call. It uses the shared kit in `@portfolio/agent/live`
 and lives in `apps/forma/core` next to the engine. The engine and its 42 tests are unchanged.
 
 | File                               | What it holds                                                                                                                                |
@@ -127,7 +127,7 @@ The prompt has no `Type@version` and contains the domain rules. The tools match 
 No case covers an unconfirmed scale (DS-04) or an out-of-scope question such as "Is this wall load-bearing?"
 (DS-05); the prompt has rules for both. Unconfirmed-scale plans and multi-level plans are not in the fixture.
 
-**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/forma/core/evals/live/runs/forma-step2-2026-12/`.
+**Step 2 result (live, run 2026-12-07, commit `c2be3ef`).** 30 of 30 calls, plan complete. Report and ledger in `apps/forma/core/evals/live/runs/forma-step2-2026-12/`.
 
 | Model      | Rendered | Behaviour pass | Cost                      |
 | ---------- | -------- | -------------- | ------------------------- |
