@@ -125,21 +125,26 @@ describe('ReplanDiff subtotal integrity', () => {
 
   it('still reports lock_violated and slot_lock_moved', () => {
     const locks = [
-      { id: 'a', name: 'A', kind: 'museum' },
-      { id: 'b', name: 'B', kind: 'slot' },
+      { id: 'natural-history-museum', name: 'Natural History Museum', kind: 'museum' },
+      { id: 'tate-modern', name: 'Tate Modern', kind: 'slot' },
     ];
     expect(
       run(rows(), {
         locks,
-        removed: [{ id: 'a', name: 'A' }],
-        retimed: [{ id: 'b', name: 'B', from: '10:00', to: '11:00' }],
+        removed: [{ id: 'natural-history-museum', name: 'Natural History Museum' }],
+        retimed: [{ id: 'tate-modern', name: 'Tate Modern', from: '10:00', to: '11:00' }],
       }),
     ).toEqual([
       ['lock_violated', 'removed'],
       ['slot_lock_moved', 'retimed'],
     ]);
     // lock issues are additive to subtotal issues
-    expect(run(rows().slice(0, 2), { locks, removed: [{ id: 'a', name: 'A' }] })).toEqual([
+    expect(
+      run(rows().slice(0, 2), {
+        locks,
+        removed: [{ id: 'natural-history-museum', name: 'Natural History Museum' }],
+      }),
+    ).toEqual([
       ['missing_subtotal', 'subtotals'],
       ['lock_violated', 'removed'],
     ]);

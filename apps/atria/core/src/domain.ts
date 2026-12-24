@@ -360,10 +360,40 @@ export const ReplanDiff = defineComponent({
     });
   },
   // F-06: a replan never removes a locked stop and never moves a slot lock.
+  // F-02/F-06/F-23: every removed, added, retimed and locks row must be a recorded museum with its exact canonical
+  // name (not a generic place). This is identity only: no request linkage, timing or lock completeness.
   check: (p) => {
     const locks = p.locks ?? [];
+    const identity = (
+      rows: readonly { id: string; name: string }[],
+      group: 'removed' | 'added' | 'retimed' | 'locks',
+    ): Issue[] =>
+      rows.flatMap((s, j): Issue[] => {
+        const museum = FACTS.museums.find((m) => m.id === s.id);
+        if (!museum)
+          return [
+            {
+              code: 'unknown_museum_stop',
+              path: `${group}.${j}.id`,
+              msg: 'a replan row must be a recorded museum id',
+            },
+          ];
+        return museum.name === s.name
+          ? []
+          : [
+              {
+                code: 'stop_name_mismatch',
+                path: `${group}.${j}.name`,
+                msg: 'a replan row name must match the recorded museum name',
+              },
+            ];
+      });
     return [
       ...subtotalIssues(p.subtotals),
+      ...identity(p.removed, 'removed'),
+      ...identity(p.added, 'added'),
+      ...identity(p.retimed ?? [], 'retimed'),
+      ...identity(locks, 'locks'),
       ...p.removed
         .filter((s) => locks.some((l) => l.id === s.id))
         .map((s) => ({ code: 'lock_violated', path: 'removed', msg: `${s.id} is locked` })),
