@@ -266,6 +266,31 @@ export const WorkGallery = defineComponent({
         });
         return problems;
       }
+      // SIE-203 (F-03/F-09): identity fields must equal the recorded work exactly (maker keeps its attribution qualifier).
+      if (w.title !== recorded.title)
+        problems.push({
+          code: 'work_title_mismatch',
+          path: `works.${i}.title`,
+          msg: 'title must equal the recorded title',
+        });
+      if (w.maker !== recorded.maker)
+        problems.push({
+          code: 'work_maker_mismatch',
+          path: `works.${i}.maker`,
+          msg: 'maker must equal the recorded maker, including any attribution qualifier',
+        });
+      if (w.year !== recorded.year)
+        problems.push({
+          code: 'work_year_mismatch',
+          path: `works.${i}.year`,
+          msg: `year must equal the recorded year (${recorded.year})`,
+        });
+      if (w.material !== recorded.material)
+        problems.push({
+          code: 'work_material_mismatch',
+          path: `works.${i}.material`,
+          msg: 'material must equal the recorded material',
+        });
       if (w.tier !== recorded.tier)
         problems.push({
           code: 'work_tier_mismatch',
