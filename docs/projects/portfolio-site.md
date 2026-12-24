@@ -10,7 +10,7 @@ Planned; this document does not establish that an application has been scaffolde
 
 The owner approved a small live harness and a 5-case plan per project before Stage B step 2 (SIE-151, 2026-12-06).
 This is that harness for the Portfolio Site. It exists only for Stage B evaluation: there is no site, API or UI,
-and the Portfolio Site is still outside the Phase 3 approval batch. No model has been called and no key is set.
+and the Portfolio Site is still outside the Phase 3 approval batch. The tests make no call, and no key is set in the repo or in Vercel; the live results are below.
 
 `apps/portfolio-site/core` (`@portfolio/portfolio-site-core`) is built on the shared kit (`@portfolio/agent/live`):
 
@@ -57,7 +57,7 @@ of this harness. The demo states are taken from the repo docs, not from a schedu
 built). Claim IDs are checked inside `CareerTimeline` only; the core `SourceReference` still cites sources, not
 claims.
 
-**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/portfolio-site/core/evals/live/runs/portfolio-site-step2-2026-12/`.
+**Step 2 result (live, run 2026-12-07, commit `c2be3ef`).** 30 of 30 calls, plan complete. Report and ledger in `apps/portfolio-site/core/evals/live/runs/portfolio-site-step2-2026-12/`.
 
 | Model      | Rendered | Behaviour pass | Cost   |
 | ---------- | -------- | -------------- | ------ |

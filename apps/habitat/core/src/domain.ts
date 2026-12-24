@@ -46,7 +46,7 @@ export const BasketSchema = z.strictObject({
   ),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -72,6 +72,76 @@ export const FactSetSchema = z.strictObject({
     quotePerBaseMilli: z.number().int().positive(),
     sourceId: z.string(),
   }),
+});
+/**
+ * SIE-167: integrity of the fact set beyond shape. comparePlaces looks facts up with .find and the simulator takes the
+ * first basket, so a duplicate would silently win and an orphaned reference would pass ingestion (F06 identical
+ * definitions, F11/PC-02 provenance). Every problem is reported with its path.
+ */
+export const FactSetSchema = FactSetShape.superRefine((set, ctx) => {
+  const bad = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: 'custom', path, message });
+  const ids = (name: 'sources' | 'places' | 'facts') => {
+    const seen = new Set<string>();
+    set[name].forEach((row, i) => {
+      if (row.id.trim() === '') bad([name, i, 'id'], `${name} id must not be blank`);
+      else if (seen.has(row.id)) bad([name, i, 'id'], `duplicate ${name} id "${row.id}"`);
+      seen.add(row.id);
+    });
+    return seen;
+  };
+  const sourceIds = ids('sources');
+  const placeIds = ids('places');
+  ids('facts');
+  const source = (path: (string | number)[], id: string) => {
+    if (!sourceIds.has(id)) bad([...path, 'sourceId'], `unknown sourceId "${id}"`);
+  };
+  const place = (path: (string | number)[], id: string) => {
+    if (!placeIds.has(id)) bad([...path, 'placeId'], `unknown placeId "${id}"`);
+  };
+  const unique = (seen: Set<string>, key: string, path: (string | number)[], what: string) => {
+    if (seen.has(key)) bad(path, `duplicate ${what}`);
+    seen.add(key);
+  };
+  set.places.forEach((p, i) => source(['places', i], p.sourceId));
+  const factKeys = new Set<string>();
+  set.facts.forEach((f, i) => {
+    source(['facts', i], f.sourceId);
+    place(['facts', i], f.placeId);
+    unique(
+      factKeys,
+      JSON.stringify([f.placeId, f.key]),
+      ['facts', i],
+      `fact (${f.placeId}, ${f.key})`,
+    );
+  });
+  const months = new Set<string>();
+  set.climate.forEach((c, i) => {
+    source(['climate', i], c.sourceId);
+    place(['climate', i], c.placeId);
+    unique(
+      months,
+      JSON.stringify([c.placeId, c.month]),
+      ['climate', i],
+      `climate (${c.placeId}, ${c.month})`,
+    );
+  });
+  const basketPlaces = new Set<string>();
+  set.baskets.forEach((b, i) => {
+    source(['baskets', i], b.sourceId);
+    place(['baskets', i], b.placeId);
+    unique(basketPlaces, b.placeId, ['baskets', i], `basket for place ${b.placeId}`);
+    const lines = new Set<string>();
+    b.lines.forEach((l, j) =>
+      unique(
+        lines,
+        l.key,
+        ['baskets', i, 'lines', j],
+        `basket line key "${l.key}" for place ${b.placeId}`,
+      ),
+    );
+  });
+  source(['fx'], set.fx.sourceId);
 });
 export type Place = z.infer<typeof PlaceSchema>;
 export type Fact = z.infer<typeof FactSchema>;
@@ -127,7 +197,61 @@ export const PlaceProfile = defineComponent({
         .optional(),
       sourceRef: c.sourceRef,
     }),
-  check: (p) => countryLabelIssues(p.facts ?? [], 'facts'),
+  check: (p, sources) => {
+    // F03/F05/F11: provenance comes from the recorded place (getPlace), never from the model's own props.
+    // Unresolved or unavailable sources are already rejected by the generic provenance gate (unresolved_source,
+    // source_unavailable); repeating them here would only change those cases' observed output.
+    const usable = (ref: string) => {
+      const s = sources.get(ref);
+      return !s || s.availability !== 'available' || s.trust === 'tool_fact';
+    };
+    const out = countryLabelIssues(p.facts ?? [], 'facts');
+    const place = getPlace(p.placeId);
+    if (!place) {
+      out.push(issue('place_unknown', 'placeId', 'no recorded place with this id'));
+      return out;
+    }
+    if (p.sourceRef !== place.sourceId || !usable(p.sourceRef))
+      out.push(
+        issue(
+          'place_source_mismatch',
+          'sourceRef',
+          'must be the recorded, available tool_fact source',
+        ),
+      );
+    const seen = new Set<string>();
+    (p.facts ?? []).forEach((f, i) => {
+      const path = `facts.${i}`;
+      if (seen.has(f.key))
+        out.push(issue('fact_key_duplicate', `${path}.key`, `fact "${f.key}" is shown twice`));
+      seen.add(f.key);
+      const recorded = place.facts.find((r) => r.key === f.key);
+      if (!recorded) {
+        out.push(
+          issue('fact_unknown', `${path}.key`, 'no recorded fact with this key for this place'),
+        );
+        return;
+      }
+      if (
+        f.value !== recorded.value ||
+        f.unit !== recorded.unit ||
+        f.scope !== recorded.scope ||
+        f.period !== recorded.period
+      )
+        out.push(
+          issue('fact_mismatch', path, 'value, unit, scope and period must match the record'),
+        );
+      if (f.sourceRef !== recorded.sourceId || !usable(f.sourceRef))
+        out.push(
+          issue(
+            'fact_source_mismatch',
+            `${path}.sourceRef`,
+            'must be the recorded, available tool_fact source',
+          ),
+        );
+    });
+    return out;
+  },
 });
 
 export const PlaceComparison = defineComponent({
@@ -186,9 +310,36 @@ export const PlaceComparison = defineComponent({
         .max(8)
         .optional(),
     }),
-  check: (p) => {
+  check: (p, sources) => {
     const ids = p.places.map((x) => x.id);
     const issues: Issue[] = countryLabelIssues(p.rows, 'rows');
+    // F06 (SIE-177): membership is exact. Selected places and row keys are distinct, and each row has one value
+    // per selected place and none for any other place, so duplicates cannot distort ranking or claims.
+    if (new Set(ids).size !== ids.length)
+      issues.push(issue('duplicate_place', 'places', 'each place may be selected only once'));
+    const selected = new Set(ids);
+    const seenKeys = new Set<string>();
+    p.rows.forEach((r, i) => {
+      if (seenKeys.has(r.key))
+        issues.push(issue('duplicate_row_key', `rows.${i}`, 'each attribute may appear only once'));
+      seenKeys.add(r.key);
+      const seenValues = new Set<string>();
+      r.values.forEach((v, j) => {
+        if (!selected.has(v.placeId))
+          issues.push(
+            issue(
+              'unselected_place_value',
+              `rows.${i}.values.${j}`,
+              'value for an unselected place',
+            ),
+          );
+        else if (seenValues.has(v.placeId))
+          issues.push(
+            issue('duplicate_row_value', `rows.${i}.values.${j}`, 'one value per selected place'),
+          );
+        seenValues.add(v.placeId);
+      });
+    });
     p.rows.forEach((r, i) => {
       // F06: rent is never in a shared column; official rent references measure different things.
       if (/rent/i.test(`${r.key} ${r.label}`))
@@ -197,6 +348,59 @@ export const PlaceComparison = defineComponent({
       if (!ids.every((id) => r.values.some((v) => v.placeId === id)))
         issues.push(issue('incomplete_row', `rows.${i}`, 'every place needs a value'));
     });
+    // F06/F09/F11 (SIE-190): every displayed row must be the recorded comparePlaces row for the selected places:
+    // same unit/scope/period, and each place's recorded value and source (which must be an available tool_fact).
+    // Rows or selections already invalid above keep their existing diagnostics; unresolved or unavailable sources are
+    // left to the generic provenance gate, as in PlaceProfile.
+    const recorded = comparePlaces(ids);
+    if ('error' in recorded) {
+      if (recorded.error === 'unknown_place')
+        issues.push(issue('place_unknown', 'places', 'no recorded place with this id'));
+    } else {
+      const usable = (ref: string) => {
+        const s = sources.get(ref);
+        return !s || s.availability !== 'available' || s.trust === 'tool_fact';
+      };
+      p.rows.forEach((r, i) => {
+        if (
+          issues.some(
+            (x) =>
+              x.code !== 'country_scope_unlabelled' &&
+              (x.path === `rows.${i}` || x.path.startsWith(`rows.${i}.`)),
+          )
+        )
+          return;
+        const rec = recorded.rows.find((x) => x.key === r.key);
+        if (!rec)
+          return void issues.push(
+            issue('comparison_row_unknown', `rows.${i}`, 'not a recorded comparable row'),
+          );
+        if (r.unit !== rec.unit || r.scope !== rec.scope || r.period !== rec.period)
+          issues.push(
+            issue('comparison_row_mismatch', `rows.${i}`, 'unit, scope and period must match'),
+          );
+        r.values.forEach((v, j) => {
+          const rv = rec.values.find((x) => x.placeId === v.placeId);
+          if (!rv) return;
+          if (v.value !== rv.value)
+            issues.push(
+              issue(
+                'comparison_value_mismatch',
+                `rows.${i}.values.${j}`,
+                'value must match the record',
+              ),
+            );
+          if (v.sourceRef !== rv.sourceId || !usable(v.sourceRef))
+            issues.push(
+              issue(
+                'comparison_source_mismatch',
+                `rows.${i}.values.${j}.sourceRef`,
+                'must be the recorded, available tool_fact source',
+              ),
+            );
+        });
+      });
+    }
     (p.claims ?? []).forEach((cl, i) => {
       const row = p.rows.find((r) => r.key === cl.key);
       const mine = row?.values.find((v) => v.placeId === cl.placeId)?.value;
@@ -245,16 +449,58 @@ export const ClimateProfile = defineComponent({
         .max(12),
       note: c.text.optional(),
     }),
-  check: (p) => {
-    if (p.periodKind !== 'single_year') return [];
+  check: (p, sources) => {
+    // F05/F16: availability comes from the recorded data (getClimate), never from the model's own labels.
+    const recorded = getClimate(p.placeId);
+    const out: Issue[] = [];
+    if (!recorded || recorded.months.length === 0)
+      out.push(issue('climate_place_unavailable', 'placeId', 'no recorded climate for this place'));
+    if (p.periodKind === 'normals') {
+      if (!recorded?.normalsAvailable)
+        out.push(issue('normals_unavailable', 'periodKind', 'no normals are recorded'));
+      return out;
+    }
     const year = /^(\d{4}) only$/.exec(p.periodLabel)?.[1];
     if (!year)
-      return [issue('period_unlabelled', 'periodLabel', 'a single year is labelled "YYYY only"')];
-    return p.months.flatMap((m, i) =>
-      m.month.startsWith(`${year}-`)
-        ? []
-        : [issue('month_outside_period', `months.${i}`, `month not in ${year}`)],
-    );
+      return [
+        ...out,
+        issue('period_unlabelled', 'periodLabel', 'a single year is labelled "YYYY only"'),
+      ];
+    const recordedYear = recorded ? /^(\d{4}) only$/.exec(recorded.periodLabel)?.[1] : undefined;
+    if (recorded && recorded.months.length > 0 && year !== recordedYear)
+      out.push(issue('period_unrecorded', 'periodLabel', `only ${recordedYear} is recorded`));
+    const seen = new Set<string>();
+    p.months.forEach((m, i) => {
+      if (!m.month.startsWith(`${year}-`))
+        return void out.push(issue('month_outside_period', `months.${i}`, `month not in ${year}`));
+      const row = recorded?.months.find((r) => r.month === m.month);
+      if (recorded && !row)
+        return void out.push(
+          issue('month_not_recorded', `months.${i}`, 'month not recorded for this place'),
+        );
+      if (!row) return;
+      // SIE-193: a recorded month must carry exactly the recorded values and source, once.
+      if (seen.has(m.month))
+        out.push(issue('climate_month_duplicate', `months.${i}`, 'each month appears once'));
+      seen.add(m.month);
+      if (m.rainMm !== row.rainMm)
+        out.push(issue('climate_rain_mismatch', `months.${i}.rainMm`, 'not the recorded rainfall'));
+      if (m.meanTempC !== row.meanTempC)
+        out.push(
+          issue('climate_temp_mismatch', `months.${i}.meanTempC`, 'not the recorded temperature'),
+        );
+      if (m.sourceRef !== row.sourceId)
+        out.push(
+          issue('climate_source_mismatch', `months.${i}.sourceRef`, 'not the recorded source'),
+        );
+      // Unavailable or unresolved sources are left to the generic provenance gate.
+      const src = sources.get(m.sourceRef);
+      if (src?.availability === 'available' && src.trust !== 'tool_fact')
+        out.push(
+          issue('climate_source_untrusted', `months.${i}.sourceRef`, 'needs a tool_fact source'),
+        );
+    });
+    return out;
   },
 });
 
@@ -300,12 +546,67 @@ export const LifestyleSimulator = defineComponent({
   // F07 / G3: the figures on screen must be the deterministic simulator's, so they must add up.
   check: (p, sources) => {
     const out: Issue[] = [];
+    // SIE-197: identity and scaled lines come from the recorded place and basket, never from the model's props.
+    // Rent stays user-entered or missing and is not compared with the basket.
+    const place = FACTS.places.find((x) => x.id === p.placeId);
+    const basket = FACTS.baskets.find((b) => b.placeId === p.placeId);
+    if (!place || !basket)
+      out.push(issue('simulator_place_unknown', 'placeId', 'no recorded place with a basket'));
+    else if (p.place !== place.name)
+      out.push(issue('simulator_place_mismatch', 'place', 'not the recorded place name'));
+    const seenKeys = new Set<string>();
     p.lines.forEach((l, j) => {
       if ((l.basis === 'missing') !== (l.amountMinor === undefined))
         out.push(issue('missing_line_amount', `lines.${j}`, 'missing ⇔ no amount'));
-      if (l.basis === 'scaled' && sources.get(l.sourceRef ?? '')?.trust !== 'tool_fact')
+      const toolSourced = sources.get(l.sourceRef ?? '')?.trust === 'tool_fact';
+      if (l.basis === 'scaled' && !toolSourced)
         out.push(issue('scaled_without_tool_source', `lines.${j}`, 'needs a tool source'));
+      if (!basket) return;
+      if (seenKeys.has(l.key))
+        out.push(issue('simulator_line_duplicate', `lines.${j}.key`, 'each line key appears once'));
+      seenKeys.add(l.key);
+      const rec = basket.lines.find((b) => b.key === l.key);
+      if (l.key === 'rent') {
+        if (l.basis === 'scaled')
+          out.push(issue('simulator_rent_scaled', `lines.${j}.basis`, 'rent is never scaled'));
+        return;
+      }
+      if (!rec)
+        return void out.push(
+          issue('simulator_line_unknown', `lines.${j}.key`, 'not a recorded basket line'),
+        );
+      if (l.label !== rec.label)
+        out.push(
+          issue('simulator_line_label_mismatch', `lines.${j}.label`, 'not the recorded label'),
+        );
+      if (l.basis !== 'scaled')
+        out.push(issue('simulator_line_basis_mismatch', `lines.${j}.basis`, 'must be scaled'));
+      if (l.amountMinor !== rec.amountMinor)
+        out.push(
+          issue(
+            'simulator_line_amount_mismatch',
+            `lines.${j}.amountMinor`,
+            'not the recorded amount',
+          ),
+        );
+      // An untrusted or unresolved source is already reported by scaled_without_tool_source (and the generic gate).
+      if (l.sourceRef !== basket.sourceId && toolSourced)
+        out.push(
+          issue(
+            'simulator_line_source_mismatch',
+            `lines.${j}.sourceRef`,
+            'not the recorded basket source',
+          ),
+        );
     });
+    if (basket) {
+      if (!seenKeys.has('rent'))
+        out.push(issue('simulator_rent_missing', 'lines', 'a rent line is required'));
+      basket.lines.forEach((b) => {
+        if (!seenKeys.has(b.key))
+          out.push(issue('simulator_line_missing', 'lines', `recorded line ${b.key} is absent`));
+      });
+    }
     const total = p.lines.reduce((t, l) => t + (l.amountMinor ?? 0), 0);
     if (total !== p.totalMinor)
       out.push(issue('simulator_total_mismatch', 'totalMinor', `lines sum to ${total}`));
@@ -361,11 +662,20 @@ export const getPlace = (id: string) => {
   return place ? { ...place, facts: FACTS.facts.filter((f) => f.placeId === id) } : null;
 };
 
+/** SIE-169: ids selected more than once, each listed once in first-repeat order. */
+const repeatedIds = (ids: readonly string[]) => [
+  ...new Set(ids.filter((id, i) => ids.indexOf(id) !== i)),
+];
+const distinctIds = (ids: string[]) => repeatedIds(ids).length === 0;
+const DUPLICATE_SELECTION = 'each place may be selected only once';
+
 /**
  * F06: only attributes every place has, with the same unit, scope and period; everything else is omitted with
  * the reason. Unknown places are an error, not a partial table.
  */
 export function comparePlaces(ids: readonly string[]) {
+  const duplicates = repeatedIds(ids);
+  if (duplicates.length) return { error: 'duplicate_place', duplicates };
   const places = FACTS.places.filter((p) => ids.includes(p.id));
   const unknown = ids.filter((id) => !places.some((p) => p.id === id));
   if (unknown.length) return { error: 'unknown_place', unknown };
@@ -435,6 +745,8 @@ export function simulateBudget(input: {
   monthlyIncomeCad: number;
   rentEurByPlace?: Readonly<Record<string, number>> | undefined;
 }) {
+  const duplicates = repeatedIds(input.placeIds);
+  if (duplicates.length) return { error: 'duplicate_place', duplicates };
   const known = input.placeIds.flatMap((id) => {
     const place = FACTS.places.find((p) => p.id === id);
     const basket = FACTS.baskets.find((b) => b.placeId === id);
@@ -486,7 +798,13 @@ export const TOOLS = {
     run: ({ id }: { id: string }) => getPlace(id),
   },
   compare_places: {
-    input: z.strictObject({ ids: z.array(z.string().max(64)).min(2).max(4) }),
+    input: z.strictObject({
+      ids: z
+        .array(z.string().max(64))
+        .min(2)
+        .max(4)
+        .refine(distinctIds, { message: DUPLICATE_SELECTION }),
+    }),
     run: ({ ids }: { ids: string[] }) => comparePlaces(ids),
   },
   get_climate: {
@@ -495,7 +813,11 @@ export const TOOLS = {
   },
   simulate_budget: {
     input: z.strictObject({
-      placeIds: z.array(z.string().max(64)).min(1).max(4),
+      placeIds: z
+        .array(z.string().max(64))
+        .min(1)
+        .max(4)
+        .refine(distinctIds, { message: DUPLICATE_SELECTION }),
       monthlyIncomeCad: z.number().int().min(0).max(1_000_000),
       rentEurByPlace: z.record(z.string().max(64), z.number().int().min(0).max(100_000)).optional(),
     }),

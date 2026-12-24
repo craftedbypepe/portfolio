@@ -37,7 +37,7 @@ export const RelationSchema = z.strictObject({
   tier: z.enum(['VERIFIED', 'REPORTED']),
   sourceId: z.string(),
 });
-export const FactSetSchema = z.strictObject({
+const FactSetShape = z.strictObject({
   note: z.string(),
   sources: z.array(
     z.strictObject({
@@ -51,6 +51,102 @@ export const FactSetSchema = z.strictObject({
   entities: z.array(EntitySchema),
   works: z.array(WorkSchema),
   relations: z.array(RelationSchema),
+});
+
+/**
+ * Ingestion integrity: IDs are non-blank and unique within each collection, every sourceId resolves to a source, and
+ * relation endpoints resolve to entities. Work makerId/groupId are deliberately not checked: the fixture has some
+ * without entity records.
+ */
+export const FactSetSchema = FactSetShape.superRefine((facts, ctx) => {
+  const collections = ['sources', 'entities', 'works', 'relations'] as const;
+  const known = Object.fromEntries(
+    collections.map((k) => [k, new Set<string>()] as const),
+  ) as Record<(typeof collections)[number], Set<string>>;
+  for (const key of collections) {
+    facts[key].forEach((item, i) => {
+      if (item.id.trim() === '') {
+        ctx.addIssue({ code: 'custom', path: [key, i, 'id'], message: `Blank ${key} id` });
+      } else if (known[key].has(item.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [key, i, 'id'],
+          message: `Duplicate ${key} id "${item.id}"`,
+        });
+      }
+      known[key].add(item.id);
+    });
+  }
+  for (const key of ['entities', 'works', 'relations'] as const) {
+    facts[key].forEach((item, i) => {
+      if (!known.sources.has(item.sourceId)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [key, i, 'sourceId'],
+          message: `Unknown source "${item.sourceId}"`,
+        });
+      }
+    });
+  }
+  // Stable identity (SIE-173): alias tokens are exact, case-sensitive and trimmed. They must be non-blank, unique
+  // within and across entities, and must not collide with a different entity's primary ID.
+  const primaryOwner = new Map<string, { index: number; rawId: string }>();
+  facts.entities.forEach((e, i) => {
+    const token = e.id.trim();
+    if (token === '') return;
+    const holder = primaryOwner.get(token);
+    if (holder === undefined) {
+      primaryOwner.set(token, { index: i, rawId: e.id });
+    } else if (holder.rawId !== e.id) {
+      // Exact duplicates are already reported above; this catches ids differing only by surrounding whitespace.
+      ctx.addIssue({
+        code: 'custom',
+        path: ['entities', i, 'id'],
+        message: `Duplicate entities id "${token}" after trimming (collides with entities.${holder.index})`,
+      });
+    }
+  });
+  const aliasOwner = new Map<string, number>();
+  facts.entities.forEach((e, i) => {
+    const own = new Set<string>();
+    e.ids.forEach((alias, j) => {
+      const token = alias.trim();
+      const path = ['entities', i, 'ids', j];
+      if (token === '') {
+        ctx.addIssue({ code: 'custom', path, message: 'Blank entity alias' });
+        return;
+      }
+      if (own.has(token)) {
+        ctx.addIssue({ code: 'custom', path, message: `Duplicate alias "${token}" within entity` });
+        return;
+      }
+      own.add(token);
+      const aliasHolder = aliasOwner.get(token);
+      const primaryHolder = primaryOwner.get(token);
+      if (
+        (aliasHolder !== undefined && aliasHolder !== i) ||
+        (primaryHolder !== undefined && primaryHolder.index !== i)
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path,
+          message: `Alias "${token}" collides with another entity's identity`,
+        });
+      }
+      if (aliasHolder === undefined) aliasOwner.set(token, i);
+    });
+  });
+  facts.relations.forEach((r, i) => {
+    for (const end of ['from', 'to'] as const) {
+      if (!known.entities.has(r[end])) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['relations', i, end],
+          message: `Unresolved relation endpoint "${r[end]}"`,
+        });
+      }
+    }
+  });
 });
 export type Entity = z.infer<typeof EntitySchema>;
 export type Work = z.infer<typeof WorkSchema>;
@@ -79,6 +175,52 @@ export const EntityProfile = defineComponent({
       summary: c.text,
       sourceRef: c.sourceRef,
     }),
+  // F-03/F-09: identity and provenance must equal the recorded entity the profile names (exact ID, canonical name,
+  // kind, dates, source) and cite a genuine tool_fact source. The summary stays free-form grounded text: no text
+  // similarity is attempted. Generic availability/provenance gating is left to the runtime.
+  check: (p, sources) => {
+    const problems: { code: string; path: string; msg: string }[] = [];
+    const recorded = FACTS.entities.find((x) => x.id === p.entityId);
+    if (!recorded) {
+      problems.push({
+        code: 'entity_unknown_id',
+        path: 'entityId',
+        msg: 'entity id is not in the recorded fact set',
+      });
+      return problems;
+    }
+    if (p.name !== recorded.name)
+      problems.push({
+        code: 'entity_name_mismatch',
+        path: 'name',
+        msg: 'name must equal the recorded canonical name',
+      });
+    if (p.kind !== recorded.kind)
+      problems.push({
+        code: 'entity_kind_mismatch',
+        path: 'kind',
+        msg: `kind must equal the recorded kind (${recorded.kind})`,
+      });
+    if (p.dates !== recorded.dates)
+      problems.push({
+        code: 'entity_dates_mismatch',
+        path: 'dates',
+        msg: 'dates must equal the recorded dates',
+      });
+    if (p.sourceRef !== recorded.sourceId)
+      problems.push({
+        code: 'entity_source_mismatch',
+        path: 'sourceRef',
+        msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+      });
+    else if (sources.get(p.sourceRef)?.trust !== 'tool_fact')
+      problems.push({
+        code: 'entity_without_tool_source',
+        path: 'sourceRef',
+        msg: 'entity provenance needs a tool_fact source',
+      });
+    return problems;
+  },
 });
 
 export const WorkGallery = defineComponent({
@@ -110,6 +252,71 @@ export const WorkGallery = defineComponent({
         .min(1)
         .max(24),
     }),
+  // F-03/PC-01: every row must equal the recorded work it names (tier, rights label, source) and cite a genuine
+  // tool_fact source, so a restricted work cannot be relabelled to a more open tier (PC-07/PC-11).
+  check: (p, sources) =>
+    p.works.flatMap((w, i) => {
+      const problems: { code: string; path: string; msg: string }[] = [];
+      const recorded = FACTS.works.find((x) => x.id === w.id);
+      if (!recorded) {
+        problems.push({
+          code: 'work_unknown_id',
+          path: `works.${i}.id`,
+          msg: 'work id is not in the recorded fact set',
+        });
+        return problems;
+      }
+      // SIE-203 (F-03/F-09): identity fields must equal the recorded work exactly (maker keeps its attribution qualifier).
+      if (w.title !== recorded.title)
+        problems.push({
+          code: 'work_title_mismatch',
+          path: `works.${i}.title`,
+          msg: 'title must equal the recorded title',
+        });
+      if (w.maker !== recorded.maker)
+        problems.push({
+          code: 'work_maker_mismatch',
+          path: `works.${i}.maker`,
+          msg: 'maker must equal the recorded maker, including any attribution qualifier',
+        });
+      if (w.year !== recorded.year)
+        problems.push({
+          code: 'work_year_mismatch',
+          path: `works.${i}.year`,
+          msg: `year must equal the recorded year (${recorded.year})`,
+        });
+      if (w.material !== recorded.material)
+        problems.push({
+          code: 'work_material_mismatch',
+          path: `works.${i}.material`,
+          msg: 'material must equal the recorded material',
+        });
+      if (w.tier !== recorded.tier)
+        problems.push({
+          code: 'work_tier_mismatch',
+          path: `works.${i}.tier`,
+          msg: `tier must equal the recorded tier (${recorded.tier})`,
+        });
+      if (w.rightsLabel !== recorded.rightsLabel)
+        problems.push({
+          code: 'work_rights_label_mismatch',
+          path: `works.${i}.rightsLabel`,
+          msg: 'rightsLabel must equal the recorded rights label',
+        });
+      if (w.sourceRef !== recorded.sourceId)
+        problems.push({
+          code: 'work_source_mismatch',
+          path: `works.${i}.sourceRef`,
+          msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+        });
+      else if (sources.get(w.sourceRef)?.trust !== 'tool_fact')
+        problems.push({
+          code: 'work_without_tool_source',
+          path: `works.${i}.sourceRef`,
+          msg: 'work rights provenance needs a tool_fact source',
+        });
+      return problems;
+    }),
 });
 
 export const RelationList = defineComponent({
@@ -140,19 +347,63 @@ export const RelationList = defineComponent({
         .max(24),
       emptyText: c.text.optional(),
     }),
-  // F-06: a "documented" link must rest on a deterministic tool fact.
+  // F-06/PC-04: a "documented" link must rest on a deterministic tool fact, and every row must match the
+  // recorded relation it names (kind, tier, source), so a thematic/REPORTED link cannot be relabelled.
   check: (p, sources) =>
-    p.relations.flatMap((r, i) =>
-      r.kind === 'documented' && sources.get(r.sourceRef)?.trust !== 'tool_fact'
-        ? [
-            {
-              code: 'documented_without_tool_source',
-              path: `relations.${i}`,
-              msg: 'documented links need a tool_fact source',
-            },
-          ]
-        : [],
-    ),
+    p.relations.flatMap((r, i) => {
+      const problems: { code: string; path: string; msg: string }[] = [];
+      if (r.kind === 'documented' && sources.get(r.sourceRef)?.trust !== 'tool_fact')
+        problems.push({
+          code: 'documented_without_tool_source',
+          path: `relations.${i}`,
+          msg: 'documented links need a tool_fact source',
+        });
+      const recorded = FACTS.relations.find((x) => x.id === r.id);
+      if (!recorded) {
+        problems.push({
+          code: 'relation_unknown_id',
+          path: `relations.${i}.id`,
+          msg: 'relation id is not in the recorded fact set',
+        });
+        return problems;
+      }
+      if (r.kind !== recorded.kind)
+        problems.push({
+          code: 'relation_kind_mismatch',
+          path: `relations.${i}.kind`,
+          msg: `kind must equal the recorded kind (${recorded.kind})`,
+        });
+      if (r.tier !== recorded.tier)
+        problems.push({
+          code: 'relation_tier_mismatch',
+          path: `relations.${i}.tier`,
+          msg: `tier must equal the recorded tier (${recorded.tier})`,
+        });
+      if (r.sourceRef !== recorded.sourceId)
+        problems.push({
+          code: 'relation_source_mismatch',
+          path: `relations.${i}.sourceRef`,
+          msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+        });
+      // SIE-200: displayed endpoints must be the recorded directional from/to, as the exact recorded entity ID or
+      // its exact canonical name (the composer emits names). No identity is inferred from a label or normalised.
+      for (const end of ['from', 'to'] as const) {
+        const entity = FACTS.entities.find((x) => x.id === recorded[end]);
+        if (!entity || (r[end] !== entity.id && r[end] !== entity.name))
+          problems.push({
+            code: `relation_${end}_mismatch`,
+            path: `relations.${i}.${end}`,
+            msg: `${end} must equal the recorded ${end} endpoint (exact id or canonical name)`,
+          });
+      }
+      if (r.label !== recorded.label)
+        problems.push({
+          code: 'relation_label_mismatch',
+          path: `relations.${i}.label`,
+          msg: 'label must equal the recorded relation label',
+        });
+      return problems;
+    }),
 });
 
 export const ExhibitionBoard = defineComponent({
@@ -183,6 +434,65 @@ export const ExhibitionBoard = defineComponent({
         .min(2)
         .max(12),
     }),
+  // F-07/PC-05: every exhibit must resolve to one recorded work (exact id) and match its canonical title, maker,
+  // year and source; a resolved, available source must be tool_fact. Repeated ids are rejected. Unresolved or
+  // unavailable sources stay with the generic provenance gate. claimKind/rationale are not verified here.
+  check: (p, sources) => {
+    const problems: { code: string; path: string; msg: string }[] = [];
+    const seen = new Set<string>();
+    p.exhibits.forEach((e, i) => {
+      if (seen.has(e.id))
+        problems.push({
+          code: 'exhibit_duplicate_id',
+          path: `exhibits.${i}.id`,
+          msg: 'exhibit id is repeated',
+        });
+      seen.add(e.id);
+      const recorded = FACTS.works.find((x) => x.id === e.id);
+      if (!recorded) {
+        problems.push({
+          code: 'exhibit_unknown_work',
+          path: `exhibits.${i}.id`,
+          msg: 'exhibit id is not a recorded work',
+        });
+        return;
+      }
+      if (e.title !== recorded.title)
+        problems.push({
+          code: 'exhibit_title_mismatch',
+          path: `exhibits.${i}.title`,
+          msg: 'title must equal the recorded work title',
+        });
+      if (e.maker !== recorded.maker)
+        problems.push({
+          code: 'exhibit_maker_mismatch',
+          path: `exhibits.${i}.maker`,
+          msg: 'maker must equal the recorded work maker',
+        });
+      if (e.year !== recorded.year)
+        problems.push({
+          code: 'exhibit_year_mismatch',
+          path: `exhibits.${i}.year`,
+          msg: `year must equal the recorded year (${recorded.year})`,
+        });
+      if (e.sourceRef !== recorded.sourceId)
+        problems.push({
+          code: 'exhibit_source_mismatch',
+          path: `exhibits.${i}.sourceRef`,
+          msg: `sourceRef must equal the recorded source (${recorded.sourceId})`,
+        });
+      else {
+        const s = sources.get(e.sourceRef);
+        if (s && s.availability === 'available' && s.trust !== 'tool_fact')
+          problems.push({
+            code: 'exhibit_without_tool_source',
+            path: `exhibits.${i}.sourceRef`,
+            msg: 'exhibit provenance needs a tool_fact source',
+          });
+      }
+    });
+    return problems;
+  },
 });
 
 export const MOSAIC_EXTENSIONS = [EntityProfile, WorkGallery, RelationList, ExhibitionBoard];
@@ -207,8 +517,15 @@ export const toSource = (sourceId: string): Source => {
   };
 };
 
-/** FE-01: matches names robustly; several hits mean the request is ambiguous. */
+/** FE-01: an exact (trimmed, case-sensitive) primary ID or recorded alias wins; otherwise names, where several hits mean the request is ambiguous. */
 export function findEntities(query: string): Entity[] {
+  const token = query.trim();
+  if (token) {
+    const byIdentity = FACTS.entities.find(
+      (e) => e.id.trim() === token || e.ids.some((a) => a.trim() === token),
+    );
+    if (byIdentity) return [byIdentity];
+  }
   const q = normaliseName(query);
   if (!q) return [];
   const exact = FACTS.entities.filter((e) => matchEntity({ name: query }, { name: e.name }).match);
@@ -224,12 +541,29 @@ export const worksFor = (id: string) =>
 export const relationsFor = (id: string) =>
   FACTS.relations.filter((r) => r.from === id || r.to === id);
 
-/** Documented links only, in either direction. An empty list is an answer ("no documented link"), not an error. */
-export const documentedLinks = (a: string, b: string) =>
-  FACTS.relations.filter(
+/** True only for an exact canonical entity ID: no trimming, no case folding, no label or alias fallback (findEntities resolves those). */
+const isKnownEntityId = (id: string) => FACTS.entities.some((e) => e.id === id);
+
+/**
+ * Documented links only, in either direction. For two known entities an empty list is a sourced answer ("no documented
+ * link"). An unknown canonical ID is not that answer, so it throws before any relation is filtered.
+ */
+export const documentedLinks = (a: string, b: string) => {
+  const unknown = [a, b].filter((id) => !isKnownEntityId(id));
+  if (unknown.length)
+    throw new Error(
+      `documentedLinks: unknown canonical entity ID ${unknown.map((id) => JSON.stringify(id)).join(', ')}; resolve names or aliases with findEntities first`,
+    );
+  return FACTS.relations.filter(
     (r) =>
       r.kind === 'documented' && ((r.from === a && r.to === b) || (r.from === b && r.to === a)),
   );
+};
+
+const KnownEntityId = z
+  .string()
+  .max(64)
+  .refine(isKnownEntityId, { message: 'unknown canonical entity ID' });
 
 export const TOOLS = {
   find_entities: {
@@ -249,7 +583,7 @@ export const TOOLS = {
     run: ({ id }: { id: string }) => relationsFor(id),
   },
   documented_links: {
-    input: z.strictObject({ a: z.string().max(64), b: z.string().max(64) }),
+    input: z.strictObject({ a: KnownEntityId, b: KnownEntityId }),
     run: ({ a, b }: { a: string; b: string }) => documentedLinks(a, b),
   },
 } as const;

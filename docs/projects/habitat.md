@@ -82,7 +82,7 @@ Clarify, Text and LimitationNotice components; rent is kept out of PlaceComparis
 user-entered row; official rent references, the scorer (F09 ranking), DiscoveryGallery, MobilityProfile, the map,
 and Wikidata QID matching are not built; places are matched by normalised name.
 
-**Step 2 result (live, run 2026-12-07, commit `40aa65a`).** 30 of 30 calls, plan complete. Report and ledger in `apps/habitat/core/evals/live/runs/habitat-step2-2026-12/`.
+**Step 2 result (live, run 2026-12-07, commit `c2be3ef`).** 30 of 30 calls, plan complete. Report and ledger in `apps/habitat/core/evals/live/runs/habitat-step2-2026-12/`.
 
 | Model      | Rendered | Behaviour pass | Cost   |
 | ---------- | -------- | -------------- | ------ |
