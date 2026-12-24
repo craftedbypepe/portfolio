@@ -191,6 +191,46 @@ export const FACTS: FactSet = FactSetSchema.parse(factsJson);
 
 const isToolFact = (sources: SourceLookup, ref: string) => sources.get(ref)?.trust === 'tool_fact';
 
+const vehicleIdentityIssues = (
+  p: { vehicleId: string; name: string; years: string; sourceRef: string },
+  sources: SourceLookup,
+): { code: string; path: string; msg: string }[] => {
+  const issues: { code: string; path: string; msg: string }[] = [];
+  const src = sources.get(p.sourceRef);
+  const untrusted = src?.availability === 'available' && src.trust !== 'tool_fact';
+  const trusted = src?.availability === 'available' && src.trust === 'tool_fact';
+  if (untrusted)
+    issues.push({
+      code: 'vehicle_without_tool_source',
+      path: 'sourceRef',
+      msg: 'a vehicle profile needs a tool_fact source',
+    });
+  const recorded = FACTS.vehicles.find((v) => v.id === p.vehicleId);
+  if (!recorded) {
+    issues.push({
+      code: 'unknown_vehicle',
+      path: 'vehicleId',
+      msg: 'vehicleId is not a recorded variant',
+    });
+    return issues;
+  }
+  const fields = [
+    ['name', p.name, recorded.name],
+    ['years', p.years, recorded.years],
+    ['sourceRef', p.sourceRef, recorded.sourceId],
+  ] as const;
+  for (const [field, got, want] of fields)
+    // A missing, unavailable or untrusted source is already rejected by the generic gate or above; skip only
+    // its redundant sourceRef diagnostic.
+    if (got !== want && !(field === 'sourceRef' && !trusted))
+      issues.push({
+        code: 'vehicle_profile_mismatch',
+        path: field,
+        msg: `vehicle ${field} must match the recorded variant`,
+      });
+  return issues;
+};
+
 export const VehicleProfile = defineComponent({
   type: 'VehicleProfile',
   version: '0.1.0',
@@ -213,8 +253,12 @@ export const VehicleProfile = defineComponent({
       creditNote: c.text.optional(),
       sourceRef: c.sourceRef,
     }),
+  // F-03/F-12: vehicleId must be a recorded variant and name, years and sourceRef must repeat that record exactly.
+  // A resolved, available source must be tool_fact; missing or unavailable sources stay with the generic gate.
+  // summary, creditLine and creditNote stay free-form.
   // F-07: a credit always carries its status, and a disputed credit always shows the dispute.
-  check: (p) => [
+  check: (p, sources) => [
+    ...vehicleIdentityIssues(p, sources),
     ...(p.creditLine && !p.creditStatus
       ? [{ code: 'credit_without_status', path: 'creditStatus', msg: 'a credit needs its status' }]
       : []),
